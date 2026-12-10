@@ -1,6 +1,6 @@
 ﻿using BPUA.Application.Boot;
 using BPUA.Framework.FA.Abstractions;
-using BPUA.Application.NonFunctionalContracts;
+using BPUA.Framework.NFA.Abstractions;
 using BPUA.Application.Orchestration;
 using BPUA.Application.TestInfrastructure;
 using BPUA.Framework.FA.Abstractions;

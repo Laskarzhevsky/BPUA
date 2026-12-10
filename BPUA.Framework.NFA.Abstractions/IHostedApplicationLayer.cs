@@ -1,4 +1,4 @@
-﻿namespace BPUA.Application.NonFunctionalContracts
+﻿namespace BPUA.Framework.NFA.Abstractions
 {
     /// <summary>
     /// Defines hosted application layer functionality

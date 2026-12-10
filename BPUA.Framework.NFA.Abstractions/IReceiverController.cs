@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace BPUA.Application.NonFunctionalContracts
+namespace BPUA.Framework.NFA.Abstractions
 {
     /// <summary>
     /// Defines receiver controller functionality

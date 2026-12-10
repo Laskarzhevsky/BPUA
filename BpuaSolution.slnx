@@ -28,7 +28,7 @@
   </Folder>
   <Folder Name="/BPUA.Application/NFA/">
     <Project Path="BPUA.Application.Boot/BPUA.Application.Boot.csproj" />
-    <Project Path="BPUA.Application.NonFunctionalContracts/BPUA.Application.NonFunctionalContracts.csproj" />
+    <Project Path="BPUA.Framework.NFA.Abstractions/BPUA.Framework.NFA.Abstractions.csproj" />
     <Project Path="BPUA.Application.Orchestration/BPUA.Application.Orchestration.csproj" />
   </Folder>
   <Folder Name="/BPUA.Application/UseCases/" />

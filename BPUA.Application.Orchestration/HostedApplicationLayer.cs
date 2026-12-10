@@ -1,4 +1,4 @@
-﻿using BPUA.Application.NonFunctionalContracts;
+﻿using BPUA.Framework.NFA.Abstractions;
 
 namespace BPUA.Application.Orchestration
 {

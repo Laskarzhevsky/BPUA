@@ -1,5 +1,5 @@
 ﻿using BPUA.Framework.FA.Abstractions;
-using BPUA.Application.NonFunctionalContracts;
+using BPUA.Framework.NFA.Abstractions;
 using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.IData;

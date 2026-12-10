@@ -11,7 +11,7 @@
     <ProjectReference Include="..\..\PocoDataSet\PocoDataSet.SqlServerDataAdapter\PocoDataSet.SqlServerDataAdapter.csproj" />
     <ProjectReference Include="..\BPUA.Framework.FA.DataAccessLogic\BPUA.Framework.FA.DataAccessLogic.csproj" />
     <ProjectReference Include="..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
-    <ProjectReference Include="..\BPUA.Application.NonFunctionalContracts\BPUA.Application.NonFunctionalContracts.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.NFA.Abstractions\BPUA.Framework.NFA.Abstractions.csproj" />
     <ProjectReference Include="..\BPUA.InfrastructureServer.Contracts\BPUA.InfrastructureServer.Contracts.csproj" />
   </ItemGroup>
 
