@@ -2,7 +2,6 @@
 using System.Threading.Tasks;
 
 using BPUA.Framework.FA.Abstractions;
-using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Framework.FA.Services
 {

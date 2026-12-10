@@ -1,4 +1,4 @@
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.Tests.Infrastructure;
 
 namespace BPUA.Application.RoutingTests
 {

@@ -25,7 +25,7 @@
   <ItemGroup>
     <ProjectReference Include="..\BPUA.Framework.NFA.Boot\BPUA.Framework.NFA.Boot.csproj" />
     <ProjectReference Include="..\BPUA.Framework.Bridge.Orchestration\BPUA.Framework.Bridge.Orchestration.csproj" />
-    <ProjectReference Include="..\BPUA.Application.TestInfrastructure\BPUA.Application.TestInfrastructure.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.Tests.Infrastructure\BPUA.Framework.Tests.Infrastructure.csproj" />
     <ProjectReference Include="..\BPUA.InfrastructureServer.Contracts\BPUA.InfrastructureServer.Contracts.csproj" />
   </ItemGroup>
 </Project>

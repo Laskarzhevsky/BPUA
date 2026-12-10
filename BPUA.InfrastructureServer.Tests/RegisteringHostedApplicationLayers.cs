@@ -1,7 +1,7 @@
 ﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 

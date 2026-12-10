@@ -35,7 +35,7 @@
     <File Path="SharedBuildSettings.props" />
   </Folder>
   <Folder Name="/xUnitTesting/">
-    <Project Path="BPUA.Application.TestInfrastructure/BPUA.Application.TestInfrastructure.csproj" Id="d1726330-baea-49c8-8108-248a9f4f3529" />
+    <Project Path="BPUA.Framework.Tests.Infrastructure/BPUA.Framework.Tests.Infrastructure.csproj" Id="d1726330-baea-49c8-8108-248a9f4f3529" />
     <Project Path="BPUA.InfrastructureServer.Tests/BPUA.InfrastructureServer.Tests.csproj" Id="a5a3d3a6-8553-4923-bdc3-aec25050892e" />
   </Folder>
   <Project Path="../PocoDataSet/PocoDataSet.Data/PocoDataSet.Data.csproj" />

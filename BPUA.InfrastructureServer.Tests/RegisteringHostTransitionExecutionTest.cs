@@ -1,11 +1,7 @@
 ﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.NFA.Abstractions;
-using BPUA.Framework.Bridge.Orchestration;
-using BPUA.Application.TestInfrastructure;
-using BPUA.Framework.FA.Abstractions;
-
-using Microsoft.Data.SqlClient;
+using BPUA.Framework.Tests.Infrastructure;
 
 using BPUA.Framework.FA.PocoDataSetExtensions;
 using PocoDataSet.Extensions;
