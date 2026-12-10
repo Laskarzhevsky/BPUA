@@ -1,7 +1,7 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.FA.ProcessComponents;
 
-namespace BPUA.Application.BusinessLogic
+namespace BPUA.Framework.FA.BusinessLogic
 {
     /// <summary>
     /// Provides request handler functionality

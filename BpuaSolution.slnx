@@ -16,7 +16,7 @@
     <Project Path="BPUA.ApplicationServer.Configuration/BPUA.ApplicationServer.Configuration.csproj" />
   </Folder>
   <Folder Name="/BPUA.Application/FA/">
-    <Project Path="BPUA.Application.BusinessLogic/BPUA.Application.BusinessLogic.csproj" />
+    <Project Path="BPUA.Framework.FA.BusinessLogic/BPUA.Framework.FA.BusinessLogic.csproj" />
     <Project Path="BPUA.Application.DataAccessLogic/BPUA.Application.DataAccessLogic.csproj" />
     <Project Path="BPUA.Application.DataProcessingLogic/BPUA.Application.DataProcessingLogic.csproj" />
     <Project Path="BPUA.Framework.FA.ProcessComponents/BPUA.Framework.FA.ProcessComponents.csproj" />

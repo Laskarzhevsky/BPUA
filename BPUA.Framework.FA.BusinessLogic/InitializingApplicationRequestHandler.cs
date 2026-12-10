@@ -7,7 +7,7 @@ using PocoDataSet.IData;
 
 using System.Threading.Tasks;
 
-namespace BPUA.Application.BusinessLogic
+namespace BPUA.Framework.FA.BusinessLogic
 {
     [RegisterAsBpuaService]
     public class InitializingApplicationRequestHandler : BusinessLogicRequestHandler, IBusinessLogicRequestHandler
