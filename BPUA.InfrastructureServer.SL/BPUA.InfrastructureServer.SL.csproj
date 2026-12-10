@@ -8,7 +8,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BPUA.Application.ProcessComponents\BPUA.Application.ProcessComponents.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.ProcessComponents\BPUA.Framework.FA.ProcessComponents.csproj" />
     <ProjectReference Include="..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
     <ProjectReference Include="..\BPUA.InfrastructureServer.Contracts\BPUA.InfrastructureServer.Contracts.csproj" />
   </ItemGroup>

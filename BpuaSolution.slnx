@@ -19,7 +19,7 @@
     <Project Path="BPUA.Application.BusinessLogic/BPUA.Application.BusinessLogic.csproj" />
     <Project Path="BPUA.Application.DataAccessLogic/BPUA.Application.DataAccessLogic.csproj" />
     <Project Path="BPUA.Application.DataProcessingLogic/BPUA.Application.DataProcessingLogic.csproj" />
-    <Project Path="BPUA.Application.ProcessComponents/BPUA.Application.ProcessComponents.csproj" />
+    <Project Path="BPUA.Framework.FA.ProcessComponents/BPUA.Framework.FA.ProcessComponents.csproj" />
     <Project Path="BPUA.Application.Services/BPUA.Application.Services.csproj" />
     <Project Path="BPUA.Application.Validation/BPUA.Application.Validation.csproj" />
     <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />

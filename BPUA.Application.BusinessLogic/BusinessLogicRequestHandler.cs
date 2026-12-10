@@ -1,5 +1,5 @@
 ﻿using BPUA.Framework.FA.Abstractions;
-using BPUA.Application.ProcessComponents;
+using BPUA.Framework.FA.ProcessComponents;
 
 namespace BPUA.Application.BusinessLogic
 {

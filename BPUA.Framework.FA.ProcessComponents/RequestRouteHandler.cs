@@ -7,7 +7,7 @@ using PocoDataSet.IData;
 using System;
 using System.Collections.Generic;
 
-namespace BPUA.Application.ProcessComponents
+namespace BPUA.Framework.FA.ProcessComponents
 {
 
     /// <summary>

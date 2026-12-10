@@ -1,6 +1,6 @@
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.NonFunctionalContracts;
-using BPUA.Application.ProcessComponents;
+using BPUA.Framework.FA.ProcessComponents;
 using BPUA.Application.Validation;
 using BPUA.Framework.FA.Abstractions;
 

@@ -2,7 +2,7 @@ using BPUA.Framework.FA.Abstractions;
 
 using System;
 
-namespace BPUA.Application.ProcessComponents
+namespace BPUA.Framework.FA.ProcessComponents
 {
 
     /// <summary>
