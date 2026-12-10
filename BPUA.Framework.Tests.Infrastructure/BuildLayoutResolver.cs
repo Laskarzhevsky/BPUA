@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace BPUA.Application.TestInfrastructure
+namespace BPUA.Framework.Tests.Infrastructure
 {
     public static class BuildLayoutResolver
     {

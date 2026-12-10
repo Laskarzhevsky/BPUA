@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace BPUA.Application.TestInfrastructure
+namespace BPUA.Framework.Tests.Infrastructure
 {
     /// <summary>
     /// Creates an isolated temporary bootstrap environment for a test case.

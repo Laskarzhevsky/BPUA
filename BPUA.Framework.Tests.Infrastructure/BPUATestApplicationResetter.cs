@@ -3,7 +3,7 @@ using System.Reflection;
 
 using BPUA.Framework.Bridge.Orchestration;
 
-namespace BPUA.Application.TestInfrastructure
+namespace BPUA.Framework.Tests.Infrastructure
 {
     public static class BPUATestApplicationResetter
     {

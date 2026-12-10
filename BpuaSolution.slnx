@@ -11,14 +11,11 @@
     <Project Path="BPUA.InfrastructureServer.RequestRouteHandlers/BPUA.InfrastructureServer.RequestRouteHandlers.csproj" Id="4244859d-77e0-4b42-b171-b4d10b4fb82d" />
     <Project Path="BPUA.InfrastructureServer.SL/BPUA.InfrastructureServer.SL.csproj" Id="8cb565ff-856c-400b-819e-a400686ab876" />
   </Folder>
-  <Folder Name="/BPUA.Application/" />
-  <Folder Name="/BPUA.Application/ApplicationServer/">
-    <Project Path="BPUA.ApplicationServer.Configuration/BPUA.ApplicationServer.Configuration.csproj" />
-  </Folder>
-  <Folder Name="/BPUA.Application/Bridge/">
+  <Folder Name="/Framework/" />
+  <Folder Name="/Framework/Bridge/">
     <Project Path="BPUA.Framework.Bridge.Orchestration/BPUA.Framework.Bridge.Orchestration.csproj" />
   </Folder>
-  <Folder Name="/BPUA.Application/FA/">
+  <Folder Name="/Framework/FA/">
     <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />
     <Project Path="BPUA.Framework.FA.BusinessLogic/BPUA.Framework.FA.BusinessLogic.csproj" />
     <Project Path="BPUA.Framework.FA.DataAccessLogic/BPUA.Framework.FA.DataAccessLogic.csproj" />
@@ -29,17 +26,16 @@
     <Project Path="BPUA.Framework.FA.StateLogic/BPUA.Framework.FA.StateLogic.csproj" Id="457ac41b-766a-44b3-a410-d3adc9161f64" />
     <Project Path="BPUA.Framework.FA.Validation/BPUA.Framework.FA.Validation.csproj" />
   </Folder>
-  <Folder Name="/BPUA.Application/NFA/">
-    <Project Path="BPUA.Framework.NFA.Boot/BPUA.Framework.NFA.Boot.csproj" />
+  <Folder Name="/Framework/NFA/">
     <Project Path="BPUA.Framework.NFA.Abstractions/BPUA.Framework.NFA.Abstractions.csproj" />
+    <Project Path="BPUA.Framework.NFA.Boot/BPUA.Framework.NFA.Boot.csproj" />
   </Folder>
-  <Folder Name="/BPUA.Application/UseCases/" />
   <Folder Name="/Solution Items/">
     <File Path="SharedBuildSettings.props" />
   </Folder>
-  <Folder Name="/xUnitTesting/">
-    <Project Path="BPUA.Application.TestInfrastructure/BPUA.Application.TestInfrastructure.csproj" Id="d1726330-baea-49c8-8108-248a9f4f3529" />
-    <Project Path="BPUA.InfrastructureServer.Tests/BPUA.InfrastructureServer.Tests.csproj" Id="a5a3d3a6-8553-4923-bdc3-aec25050892e" />
+  <Folder Name="/Testing/">
+    <Project Path="BPUA.Framework.Tests.Infrastructure/BPUA.Framework.Tests.Infrastructure.csproj" Id="d1726330-baea-49c8-8108-248a9f4f3529" />
+    <Project Path="E:/VSTS/BPUA/BPUA.InfrastructureServer.Tests/BPUA.InfrastructureServer.Tests.csproj" />
   </Folder>
   <Project Path="../PocoDataSet/PocoDataSet.Data/PocoDataSet.Data.csproj" />
   <Project Path="../PocoDataSet/PocoDataSet.Extensions/PocoDataSet.Extensions.csproj" />

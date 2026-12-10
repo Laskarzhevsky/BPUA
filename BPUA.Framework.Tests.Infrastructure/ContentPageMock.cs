@@ -2,7 +2,7 @@
 
 using System.Threading.Tasks;
 
-namespace BPUA.Application.TestInfrastructure
+namespace BPUA.Framework.Tests.Infrastructure
 {
     public class ContentPageMock
     {
