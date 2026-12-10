@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
 
-using BPUA.Application.Orchestration;
+using BPUA.Framework.Bridge.Orchestration;
 
 namespace BPUA.Application.TestInfrastructure
 {

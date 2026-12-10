@@ -8,7 +8,7 @@
 
 
   <ItemGroup>
-    <ProjectReference Include="..\BPUA.Application.Orchestration\BPUA.Application.Orchestration.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.Bridge.Orchestration\BPUA.Framework.Bridge.Orchestration.csproj" />
   </ItemGroup>
 
 </Project>

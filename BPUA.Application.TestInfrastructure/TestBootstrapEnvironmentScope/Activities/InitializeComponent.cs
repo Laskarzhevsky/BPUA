@@ -27,7 +27,7 @@ namespace BPUA.Application.TestInfrastructure
             AppSettingsSchemaJson = appSettingsSchemaJson;
             OriginalCurrentDirectory = Directory.GetCurrentDirectory();
             OriginalAspNetCoreEnvironment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
-            RootPath = Path.Combine(Path.GetTempPath(), "BPUA.Application.BootTests", Guid.NewGuid().ToString("N"));
+            RootPath = Path.Combine(Path.GetTempPath(), "BPUA.Framework.NFA.BootTests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(RootPath);
         }
         #endregion

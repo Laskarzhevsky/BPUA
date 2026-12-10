@@ -15,8 +15,10 @@
   <Folder Name="/BPUA.Application/ApplicationServer/">
     <Project Path="BPUA.ApplicationServer.Configuration/BPUA.ApplicationServer.Configuration.csproj" />
   </Folder>
+  <Folder Name="/BPUA.Application/Bridge/">
+    <Project Path="BPUA.Framework.Bridge.Orchestration/BPUA.Framework.Bridge.Orchestration.csproj" />
+  </Folder>
   <Folder Name="/BPUA.Application/FA/">
-    <Project Path="BPUA.Framework.FA.Validation/BPUA.Framework.FA.Validation.csproj" />
     <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />
     <Project Path="BPUA.Framework.FA.BusinessLogic/BPUA.Framework.FA.BusinessLogic.csproj" />
     <Project Path="BPUA.Framework.FA.DataAccessLogic/BPUA.Framework.FA.DataAccessLogic.csproj" />
@@ -25,11 +27,11 @@
     <Project Path="BPUA.Framework.FA.ProcessComponents/BPUA.Framework.FA.ProcessComponents.csproj" />
     <Project Path="BPUA.Framework.FA.Services/BPUA.Framework.FA.Services.csproj" />
     <Project Path="BPUA.Framework.FA.StateLogic/BPUA.Framework.FA.StateLogic.csproj" Id="457ac41b-766a-44b3-a410-d3adc9161f64" />
+    <Project Path="BPUA.Framework.FA.Validation/BPUA.Framework.FA.Validation.csproj" />
   </Folder>
   <Folder Name="/BPUA.Application/NFA/">
-    <Project Path="BPUA.Application.Boot/BPUA.Application.Boot.csproj" />
+    <Project Path="BPUA.Framework.NFA.Boot/BPUA.Framework.NFA.Boot.csproj" />
     <Project Path="BPUA.Framework.NFA.Abstractions/BPUA.Framework.NFA.Abstractions.csproj" />
-    <Project Path="BPUA.Application.Orchestration/BPUA.Application.Orchestration.csproj" />
   </Folder>
   <Folder Name="/BPUA.Application/UseCases/" />
   <Folder Name="/Solution Items/">
