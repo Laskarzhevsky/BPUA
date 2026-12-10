@@ -3,7 +3,7 @@
 using BPUA.Framework.FA.PocoDataSetExtensions;
 using PocoDataSet.IData;
 
-namespace BPUA.Application.Validation
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
     /// Verifies that specified number of rows must exist in data table.

@@ -16,14 +16,14 @@
     <Project Path="BPUA.ApplicationServer.Configuration/BPUA.ApplicationServer.Configuration.csproj" />
   </Folder>
   <Folder Name="/BPUA.Application/FA/">
+    <Project Path="BPUA.Framework.FA.Validation/BPUA.Framework.FA.Validation.csproj" />
+    <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />
     <Project Path="BPUA.Framework.FA.BusinessLogic/BPUA.Framework.FA.BusinessLogic.csproj" />
     <Project Path="BPUA.Framework.FA.DataAccessLogic/BPUA.Framework.FA.DataAccessLogic.csproj" />
-    <Project Path="BPUA.Framework.FA.ProcessComponents/BPUA.Framework.FA.ProcessComponents.csproj" />
     <Project Path="BPUA.Framework.FA.DataProcessingLogic/BPUA.Framework.FA.DataProcessingLogic.csproj" />
-    <Project Path="BPUA.Framework.FA.Services/BPUA.Framework.FA.Services.csproj" />
-    <Project Path="BPUA.Application.Validation/BPUA.Application.Validation.csproj" />
-    <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />
     <Project Path="BPUA.Framework.FA.PocoDataSetExtensions/BPUA.Framework.FA.PocoDataSetExtensions.csproj" Id="2739bf15-9f72-4107-9248-4167dcb24b22" />
+    <Project Path="BPUA.Framework.FA.ProcessComponents/BPUA.Framework.FA.ProcessComponents.csproj" />
+    <Project Path="BPUA.Framework.FA.Services/BPUA.Framework.FA.Services.csproj" />
     <Project Path="BPUA.Framework.FA.StateLogic/BPUA.Framework.FA.StateLogic.csproj" Id="457ac41b-766a-44b3-a410-d3adc9161f64" />
   </Folder>
   <Folder Name="/BPUA.Application/NFA/">

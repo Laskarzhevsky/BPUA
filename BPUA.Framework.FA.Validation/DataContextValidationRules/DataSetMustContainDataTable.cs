@@ -3,12 +3,12 @@
 using BPUA.Framework.FA.PocoDataSetExtensions;
 using PocoDataSet.IData;
 
-namespace BPUA.Application.Validation
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
-    /// Verifies that one row only must exist in data table.
+    /// Verifies that data set contains data table.
     /// </summary>
-    public class OneOnlyRowMustExistInDataTable : ValidationRule
+    public class DataSetMustContainDataTable : ValidationRule
     {
         #region Constructors
         /// <summary>
@@ -16,7 +16,7 @@ namespace BPUA.Application.Validation
         /// </summary>
         /// <param name="dataTableName">Data table name</param>
         /// <param name="requestHandlerTypeFullName">Request handler type full name</param>
-        public OneOnlyRowMustExistInDataTable(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
+        public DataSetMustContainDataTable(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
         {
         }
         #endregion
@@ -35,15 +35,9 @@ namespace BPUA.Application.Validation
                 return false;
             }
 
-            DataSetMustContainDataTable dataSetMustContainDataTable = new(DataTableName, RequestHandlerTypeFullName);
-            if (!dataSetMustContainDataTable.Validate(dataContext))
+            if (!dataContext.Tables.ContainsKey(DataTableName))
             {
-                return false;
-            }
-
-            if (dataContext.Tables[DataTableName].Rows.Count != 1)
-            {
-                dataContext.AddMessage(MessageType.Error, $"{this.GetType().Name}_{DataTableName}", $"Data table {DataTableName} must have one row only at transition handler {RequestHandlerTypeFullName}");
+                dataContext.AddMessage(MessageType.Error, $"{this.GetType().Name}_{DataTableName}", $"Data table {DataTableName} is not found at transition handler {RequestHandlerTypeFullName}");
                 return false;
             }
 

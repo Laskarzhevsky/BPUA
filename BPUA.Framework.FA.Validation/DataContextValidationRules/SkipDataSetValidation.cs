@@ -1,6 +1,6 @@
 ﻿using PocoDataSet.IData;
 
-namespace BPUA.Application.Validation
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
     /// Skips data set validation

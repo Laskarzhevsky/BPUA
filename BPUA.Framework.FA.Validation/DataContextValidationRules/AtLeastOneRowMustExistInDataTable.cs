@@ -3,12 +3,12 @@
 using BPUA.Framework.FA.PocoDataSetExtensions;
 using PocoDataSet.IData;
 
-namespace BPUA.Application.Validation
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
-    /// Verifies that data set is empty.
+    /// Verifies that at least one row must exist in data table.
     /// </summary>
-    public class DataSetMustBeEmpty : ValidationRule
+    public class AtLeastOneRowMustExistInDataTable : ValidationRule
     {
         #region Constructors
         /// <summary>
@@ -16,7 +16,7 @@ namespace BPUA.Application.Validation
         /// </summary>
         /// <param name="dataTableName">Data table name</param>
         /// <param name="requestHandlerTypeFullName">Request handler type full name</param>
-        public DataSetMustBeEmpty(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
+        public AtLeastOneRowMustExistInDataTable(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
         {
         }
         #endregion
@@ -35,9 +35,15 @@ namespace BPUA.Application.Validation
                 return false;
             }
 
-            if (dataContext.Tables.Count > 0)
+            DataSetMustContainDataTable dataSetMustContainDataTable = new(DataTableName, RequestHandlerTypeFullName);
+            if (!dataSetMustContainDataTable.Validate(dataContext))
             {
-                dataContext.AddMessage(MessageType.Error, $"{this.GetType().Name}", $"Data set must be empty at transition handler {RequestHandlerTypeFullName}");
+                return false;
+            }
+
+            if (dataContext.Tables[DataTableName].Rows.Count == 0)
+            {
+                dataContext.AddMessage(MessageType.Error, $"{this.GetType().Name}_{DataTableName}", $"At least one row must exist in data table {DataTableName} at transition handler {RequestHandlerTypeFullName}");
                 return false;
             }
 

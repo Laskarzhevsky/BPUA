@@ -1,14 +1,12 @@
-﻿using BPUA.Framework.FA.Abstractions;
+﻿using PocoDataSet.IData;
 
-using BPUA.Framework.FA.PocoDataSetExtensions;
-using PocoDataSet.IData;
-
-namespace BPUA.Application.Validation
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
-    /// Verifies that at least one row must exist in data table.
+    /// Verifies that any number of rows may exist in data table.
+    /// This rule is used when there is no requirement for the number of rows in the data table, but the data table itself is required.
     /// </summary>
-    public class AtLeastOneRowMustExistInDataTable : ValidationRule
+    public class AnyNumberOfRowsMayExistInDataTable : ValidationRule
     {
         #region Constructors
         /// <summary>
@@ -16,7 +14,7 @@ namespace BPUA.Application.Validation
         /// </summary>
         /// <param name="dataTableName">Data table name</param>
         /// <param name="requestHandlerTypeFullName">Request handler type full name</param>
-        public AtLeastOneRowMustExistInDataTable(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
+        public AnyNumberOfRowsMayExistInDataTable(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
         {
         }
         #endregion
@@ -38,12 +36,6 @@ namespace BPUA.Application.Validation
             DataSetMustContainDataTable dataSetMustContainDataTable = new(DataTableName, RequestHandlerTypeFullName);
             if (!dataSetMustContainDataTable.Validate(dataContext))
             {
-                return false;
-            }
-
-            if (dataContext.Tables[DataTableName].Rows.Count == 0)
-            {
-                dataContext.AddMessage(MessageType.Error, $"{this.GetType().Name}_{DataTableName}", $"At least one row must exist in data table {DataTableName} at transition handler {RequestHandlerTypeFullName}");
                 return false;
             }
 

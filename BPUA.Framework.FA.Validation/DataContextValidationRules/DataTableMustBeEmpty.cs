@@ -1,12 +1,14 @@
-﻿using PocoDataSet.IData;
+﻿using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Application.Validation
+using BPUA.Framework.FA.PocoDataSetExtensions;
+using PocoDataSet.IData;
+
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
-    /// Verifies that any number of rows may exist in data table.
-    /// This rule is used when there is no requirement for the number of rows in the data table, but the data table itself is required.
+    /// Verifies that data table is empty.
     /// </summary>
-    public class AnyNumberOfRowsMayExistInDataTable : ValidationRule
+    public class DataTableMustBeEmpty : ValidationRule
     {
         #region Constructors
         /// <summary>
@@ -14,7 +16,7 @@ namespace BPUA.Application.Validation
         /// </summary>
         /// <param name="dataTableName">Data table name</param>
         /// <param name="requestHandlerTypeFullName">Request handler type full name</param>
-        public AnyNumberOfRowsMayExistInDataTable(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
+        public DataTableMustBeEmpty(string dataTableName, string requestHandlerTypeFullName) : base(dataTableName, requestHandlerTypeFullName)
         {
         }
         #endregion
@@ -36,6 +38,12 @@ namespace BPUA.Application.Validation
             DataSetMustContainDataTable dataSetMustContainDataTable = new(DataTableName, RequestHandlerTypeFullName);
             if (!dataSetMustContainDataTable.Validate(dataContext))
             {
+                return false;
+            }
+
+            if (dataContext.Tables[DataTableName].Rows.Count > 0)
+            {
+                dataContext.AddMessage(MessageType.Error, $"{this.GetType().Name}_{DataTableName}", $"Data table {DataTableName} must be empty at transition handler {RequestHandlerTypeFullName}");
                 return false;
             }
 

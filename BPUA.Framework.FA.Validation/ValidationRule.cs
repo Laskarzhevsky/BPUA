@@ -1,7 +1,7 @@
 using BPUA.Framework.FA.Abstractions;
 using PocoDataSet.IData;
 
-namespace BPUA.Application.Validation
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
     /// Base class for validation rules.

@@ -4,7 +4,7 @@ using PocoDataSet.IData;
 
 using System.Collections.Generic;
 
-namespace BPUA.Application.Validation
+namespace BPUA.Framework.FA.Validation
 {
     /// <summary>
     /// Provides data context validator functionality

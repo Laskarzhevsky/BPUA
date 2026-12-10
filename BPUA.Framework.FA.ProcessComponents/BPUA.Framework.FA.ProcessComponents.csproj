@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
-    <ProjectReference Include="..\BPUA.Application.Validation\BPUA.Application.Validation.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.Validation\BPUA.Framework.FA.Validation.csproj" />
     <ProjectReference Include="..\BPUA.Framework.FA.PocoDataSetExtensions\BPUA.Framework.FA.PocoDataSetExtensions.csproj" />
   </ItemGroup>
 </Project>
