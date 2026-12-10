@@ -9,7 +9,7 @@ namespace BPUA.InfrastructureServer.DPL
     /// RegisteringHost service handler
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class RegisteringHostRequestHandler : BPUA.Application.DataProcessingLogic.DataProcessingLogicRequestHandler
+    public partial class RegisteringHostRequestHandler : BPUA.Framework.FA.DataProcessingLogic.DataProcessingLogicRequestHandler
     {
         #region Identification
         /// <summary>

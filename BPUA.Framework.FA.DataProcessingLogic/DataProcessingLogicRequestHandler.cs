@@ -6,7 +6,7 @@ using PocoDataSet.IData;
 
 using System.Threading.Tasks;
 
-namespace BPUA.Application.DataProcessingLogic
+namespace BPUA.Framework.FA.DataProcessingLogic
 {
     /// <summary>
     /// Provides request route handler functionality

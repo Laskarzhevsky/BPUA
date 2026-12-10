@@ -18,8 +18,8 @@
   <Folder Name="/BPUA.Application/FA/">
     <Project Path="BPUA.Framework.FA.BusinessLogic/BPUA.Framework.FA.BusinessLogic.csproj" />
     <Project Path="BPUA.Framework.FA.DataAccessLogic/BPUA.Framework.FA.DataAccessLogic.csproj" />
-    <Project Path="BPUA.Application.DataProcessingLogic/BPUA.Application.DataProcessingLogic.csproj" />
     <Project Path="BPUA.Framework.FA.ProcessComponents/BPUA.Framework.FA.ProcessComponents.csproj" />
+    <Project Path="BPUA.Framework.FA.DataProcessingLogic/BPUA.Framework.FA.DataProcessingLogic.csproj" />
     <Project Path="BPUA.Application.Services/BPUA.Application.Services.csproj" />
     <Project Path="BPUA.Application.Validation/BPUA.Application.Validation.csproj" />
     <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />

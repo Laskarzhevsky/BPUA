@@ -7,7 +7,7 @@ using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.IData;
 
-namespace BPUA.Application.DataProcessingLogic
+namespace BPUA.Framework.FA.DataProcessingLogic
 {
     [RegisterAsBpuaService]
     public class InitializingApplicationRequestHandler : DataProcessingLogicRequestHandler, IDataProcessingLogicRequestHandler
