@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Services;
 
-using PocoDataSet.BpuaExtensions;
+using BPUA.Framework.FA.PocoDataSetExtensions;
 using PocoDataSet.IData;
 
 namespace BPUA.Application.Orchestration

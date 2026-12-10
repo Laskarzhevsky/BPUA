@@ -5,7 +5,7 @@ using PocoDataSet.IData;
 
 using System.Collections.Generic;
 
-namespace PocoDataSet.BpuaExtensions
+namespace BPUA.Framework.FA.PocoDataSetExtensions
 {
     /// <summary>
     /// Contains data set extension methods

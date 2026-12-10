@@ -7,7 +7,7 @@ using BPUA.Framework.FA.Abstractions;
 
 using Microsoft.Data.SqlClient;
 
-using PocoDataSet.BpuaExtensions;
+using BPUA.Framework.FA.PocoDataSetExtensions;
 using PocoDataSet.Extensions;
 using PocoDataSet.IData;
 

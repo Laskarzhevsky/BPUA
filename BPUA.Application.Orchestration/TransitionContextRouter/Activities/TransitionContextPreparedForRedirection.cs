@@ -1,6 +1,6 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-using PocoDataSet.BpuaExtensions;
+using BPUA.Framework.FA.PocoDataSetExtensions;
 
 using System;
 using System.Threading.Tasks;

@@ -1,6 +1,6 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-using PocoDataSet.BpuaExtensions;
+using BPUA.Framework.FA.PocoDataSetExtensions;
 using PocoDataSet.IData;
 
 namespace BPUA.Application.Validation

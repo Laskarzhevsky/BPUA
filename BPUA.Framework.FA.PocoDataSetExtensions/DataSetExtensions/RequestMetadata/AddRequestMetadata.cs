@@ -4,7 +4,7 @@ using BPUA.Framework.FA.Abstractions;
 using PocoDataSet.Extensions;
 using PocoDataSet.IData;
 
-namespace PocoDataSet.BpuaExtensions
+namespace BPUA.Framework.FA.PocoDataSetExtensions
 {
     /// <summary>
     /// Contains data set extension methods

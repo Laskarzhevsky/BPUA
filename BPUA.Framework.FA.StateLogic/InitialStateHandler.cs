@@ -1,4 +1,4 @@
-﻿namespace BPUA.Application.StateLogic
+﻿namespace BPUA.Framework.FA.StateLogic
 {
     public class InitialStateHandler
     {

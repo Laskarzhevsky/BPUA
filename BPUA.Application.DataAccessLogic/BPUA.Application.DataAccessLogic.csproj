@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BPUA.Application.ProcessComponents\BPUA.Application.ProcessComponents.csproj" />
-    <ProjectReference Include="..\PocoDataSet.BpuaExtensions\PocoDataSet.BpuaExtensions.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.PocoDataSetExtensions\BPUA.Framework.FA.PocoDataSetExtensions.csproj" />
   </ItemGroup>
 
 </Project>

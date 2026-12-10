@@ -2,7 +2,7 @@
 using BPUA.Application.ProcessComponents;
 using BPUA.Framework.FA.Abstractions;
 
-using PocoDataSet.BpuaExtensions;
+using BPUA.Framework.FA.PocoDataSetExtensions;
 
 namespace BPUA.InfrastructureServer.SL
 {
