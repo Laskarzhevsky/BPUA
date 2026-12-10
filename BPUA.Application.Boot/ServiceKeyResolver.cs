@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 
-using BPUA.Application.Services;
+using BPUA.Framework.FA.Services;
 
 namespace BPUA.Application.Boot
 {

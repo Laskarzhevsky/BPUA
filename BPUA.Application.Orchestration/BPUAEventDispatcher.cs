@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using BPUA.Framework.FA.Abstractions;
-using BPUA.Application.Services;
+using BPUA.Framework.FA.Services;
 
 namespace BPUA.Application.Orchestration
 {

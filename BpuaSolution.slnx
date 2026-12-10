@@ -20,7 +20,7 @@
     <Project Path="BPUA.Framework.FA.DataAccessLogic/BPUA.Framework.FA.DataAccessLogic.csproj" />
     <Project Path="BPUA.Framework.FA.ProcessComponents/BPUA.Framework.FA.ProcessComponents.csproj" />
     <Project Path="BPUA.Framework.FA.DataProcessingLogic/BPUA.Framework.FA.DataProcessingLogic.csproj" />
-    <Project Path="BPUA.Application.Services/BPUA.Application.Services.csproj" />
+    <Project Path="BPUA.Framework.FA.Services/BPUA.Framework.FA.Services.csproj" />
     <Project Path="BPUA.Application.Validation/BPUA.Application.Validation.csproj" />
     <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />
     <Project Path="BPUA.Framework.FA.PocoDataSetExtensions/BPUA.Framework.FA.PocoDataSetExtensions.csproj" Id="2739bf15-9f72-4107-9248-4167dcb24b22" />

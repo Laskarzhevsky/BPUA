@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Application.Services
+namespace BPUA.Framework.FA.Services
 {
     /// <summary>
     /// Provides BPUA service functionality
