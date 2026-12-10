@@ -12,7 +12,7 @@
         void LoadStaticAssemblies()
         {
             ListOfLoadedAssemblies.Add(typeof(BPUA.Framework.FA.BusinessLogic.AssemblyReference).Assembly);
-            ListOfLoadedAssemblies.Add(typeof(BPUA.Application.DataAccessLogic.AssemblyReference).Assembly);
+            ListOfLoadedAssemblies.Add(typeof(BPUA.Framework.FA.DataAccessLogic.AssemblyReference).Assembly);
             ListOfLoadedAssemblies.Add(typeof(BPUA.Application.DataProcessingLogic.AssemblyReference).Assembly);
             ListOfLoadedAssemblies.Add(typeof(BPUA.Application.Orchestration.AssemblyReference).Assembly);
             //            ListOfLoadedAssemblies.Add(typeof(BPUA.SqlServer.EventHandlers.AssemblyReference).Assembly);

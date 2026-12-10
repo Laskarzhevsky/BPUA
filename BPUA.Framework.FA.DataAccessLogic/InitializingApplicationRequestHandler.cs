@@ -7,7 +7,7 @@ using PocoDataSet.IData;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace BPUA.Application.DataAccessLogic
+namespace BPUA.Framework.FA.DataAccessLogic
 {
     [RegisterAsBpuaService]
     public class InitializingApplicationRequestHandler : DataAccessLogicRequestHandler, IDataAccessLogicRequestHandler

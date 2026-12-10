@@ -15,7 +15,7 @@ namespace BPUA.InfrastructureServer.DAL
     /// RegisteringHost service handler
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class RegisteringHostRequestHandler : BPUA.Application.DataAccessLogic.DataAccessLogicRequestHandler
+    public partial class RegisteringHostRequestHandler : BPUA.Framework.FA.DataAccessLogic.DataAccessLogicRequestHandler
     {
         #region Identification
         /// <summary>
