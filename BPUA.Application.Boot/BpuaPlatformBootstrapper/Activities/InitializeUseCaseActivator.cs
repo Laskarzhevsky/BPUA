@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Orchestration;
 
 namespace BPUA.Application.Boot
@@ -18,7 +18,7 @@ namespace BPUA.Application.Boot
             useCaseActivator.ListOfAssemblyProcessors = ListOfAssemblyProcessors;
             useCaseActivator.PathToFolderWithDynamicAssemblies = PathToFolderWithDynamicAssemblies;
 
-            IServiceRegistry serviceRegistry = BPUA.Application.Contracts.BpuaApplication.Instance.ServiceRegistry;
+            IServiceRegistry serviceRegistry = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance.ServiceRegistry;
             serviceRegistry.RegisterObject(typeof(IUseCaseActivator).Name, useCaseActivator);
         }
         #endregion

@@ -3,7 +3,7 @@
     /// <summary>
     /// Defines state names
     /// </summary>
-    public class StateNames : BPUA.Application.Contracts.StateNames
+    public class StateNames : BPUA.Framework.FA.Abstractions.StateNames
     {
     }
 }

@@ -3,7 +3,7 @@
     /// <summary>
     /// Defines use case names
     /// </summary>
-    public class UseCaseName : BPUA.Application.Contracts.UseCaseNames
+    public class UseCaseName : BPUA.Framework.FA.Abstractions.UseCaseNames
     {
         /// <summary>
         /// Infrastructure server use case name

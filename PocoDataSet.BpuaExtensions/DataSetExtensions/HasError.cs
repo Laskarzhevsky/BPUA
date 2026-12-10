@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.Extensions;
 using PocoDataSet.IData;
@@ -23,9 +23,9 @@ namespace PocoDataSet.BpuaExtensions
                 return false;
             }
 
-            if (dataSet.Tables.ContainsKey(BPUA.Application.Contracts.TableNames.MESSAGE))
+            if (dataSet.Tables.ContainsKey(BPUA.Framework.FA.Abstractions.TableNames.MESSAGE))
             {
-                IDataTable messageDataTable = dataSet.Tables[BPUA.Application.Contracts.TableNames.MESSAGE];
+                IDataTable messageDataTable = dataSet.Tables[BPUA.Framework.FA.Abstractions.TableNames.MESSAGE];
                 foreach (IDataRow messageDataRow in messageDataTable.Rows)
                 {
                     IMessage? message = messageDataRow.AsInterface<IMessage>();

@@ -1,6 +1,6 @@
 ﻿using System;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Application.Orchestration
 {
@@ -19,7 +19,7 @@ namespace BPUA.Application.Orchestration
             BpuaApplication!.ServiceRegistry.TryGetRegisteredRequestRouteType(BpuIdentifier, out requestRouteType);
             if (requestRouteType == null)
             {
-                BpuIdentifier.RequestName = BPUA.Application.Contracts.RequestNames.ANY;
+                BpuIdentifier.RequestName = BPUA.Framework.FA.Abstractions.RequestNames.ANY;
                 BpuaApplication!.ServiceRegistry.TryGetRegisteredRequestRouteType(BpuIdentifier, out requestRouteType);
             }
 

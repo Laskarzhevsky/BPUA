@@ -1,6 +1,6 @@
 ﻿using System.Threading.Tasks;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Orchestration;
 
 namespace BPUA.Application.Boot
@@ -16,7 +16,7 @@ namespace BPUA.Application.Boot
         /// </summary>
         async Task InitializeHostedApplicationLayers()
         {
-            IBpuaApplication application = BPUA.Application.Contracts.BpuaApplication.Instance;
+            IBpuaApplication application = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance;
             await application.InitializeHostedApplicationLayers();
         }
         #endregion

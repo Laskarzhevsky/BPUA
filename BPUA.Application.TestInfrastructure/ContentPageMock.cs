@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 
 using System.Threading.Tasks;
 
@@ -35,7 +35,7 @@ namespace BPUA.Application.TestInfrastructure
         /// </summary>
         public async Task OnInitializedAsync()
         {
-            object? locatedBpuaService = await BPUA.Application.Contracts.BpuaApplication.GetBpuaServiceAsync(CurrentPath);
+            object? locatedBpuaService = await BPUA.Framework.FA.Abstractions.BpuaApplication.GetBpuaServiceAsync(CurrentPath);
             if (locatedBpuaService != null && locatedBpuaService is IStateHandler)
             {
                 StateHandler = (IStateHandler)locatedBpuaService;

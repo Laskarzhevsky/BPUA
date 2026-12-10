@@ -1,5 +1,5 @@
 ﻿using BPUA.Application.Orchestration;
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Application.Boot
 {
@@ -16,7 +16,7 @@ namespace BPUA.Application.Boot
         {
             BPUA.Application.Orchestration.BpuaApplication application = new BPUA.Application.Orchestration.BpuaApplication();
             application.Initialize(ApplicationConfiguration, PathToFolderWithDynamicAssemblies);
-            BPUA.Application.Contracts.BpuaApplication.Initialize(application);
+            BPUA.Framework.FA.Abstractions.BpuaApplication.Initialize(application);
         }
         #endregion
     }

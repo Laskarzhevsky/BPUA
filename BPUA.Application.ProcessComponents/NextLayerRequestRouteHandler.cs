@@ -1,4 +1,4 @@
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
 
 using System;
 
@@ -30,13 +30,13 @@ namespace BPUA.Application.ProcessComponents
             switch (nextRequestHandlerBpuIdentifier.ApplicationLayerName)
             {
                 case "SL":
-                    nextRequestHandlerBpuIdentifier.ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.BL;
+                    nextRequestHandlerBpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
                     break;
                 case "BL":
-                    nextRequestHandlerBpuIdentifier.ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.DPL;
+                    nextRequestHandlerBpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.DPL;
                     break;
                 case "DPL":
-                    nextRequestHandlerBpuIdentifier.ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.DAL;
+                    nextRequestHandlerBpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.DAL;
                     break;
                 default:
                     throw new InvalidOperationException($"Unsupported application layer: {nextRequestHandlerBpuIdentifier.ApplicationLayerName}");

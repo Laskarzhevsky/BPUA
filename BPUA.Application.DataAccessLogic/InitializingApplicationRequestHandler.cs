@@ -1,5 +1,5 @@
-﻿using BPUA.Application.Contracts;
-using BPUA.Core;
+﻿using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.BpuaExtensions;
 using PocoDataSet.IData;
@@ -13,11 +13,11 @@ namespace BPUA.Application.DataAccessLogic
     public class InitializingApplicationRequestHandler : DataAccessLogicRequestHandler, IDataAccessLogicRequestHandler
     {
         #region Identification
-        public static string DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
-        public static string UseCaseName = BPUA.Application.Contracts.UseCaseNames.APPLICATION;
-        public static string ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.DAL;
+        public static string DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
+        public static string UseCaseName = BPUA.Framework.FA.Abstractions.UseCaseNames.APPLICATION;
+        public static string ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.DAL;
         public static string StateName = default!;
-        public static string TransitionName = BPUA.Application.Contracts.TransitionsNames.INITIALIZING_APPLICATION;
+        public static string TransitionName = BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_APPLICATION;
 
         /// <summary>
         /// Gets service key
@@ -79,7 +79,7 @@ namespace BPUA.Application.DataAccessLogic
                     else
                     {
                         string breadcrumbs = Breadcrumbs.Append(requestMetadata.Breadcrumbs, directoryInfo.Name);
-                        requestTransitionContext.AddRequestMetadata(requestMetadata.DomainName, requestMetadata.UseCaseName, requestMetadata.ApplicationLayerName, requestMetadata.StateName, BPUA.Application.Contracts.TransitionsNames.SWITCHING_TO_USE_CASE, breadcrumbs);
+                        requestTransitionContext.AddRequestMetadata(requestMetadata.DomainName, requestMetadata.UseCaseName, requestMetadata.ApplicationLayerName, requestMetadata.StateName, BPUA.Framework.FA.Abstractions.TransitionsNames.SWITCHING_TO_USE_CASE, breadcrumbs);
                     }
                 }
             }

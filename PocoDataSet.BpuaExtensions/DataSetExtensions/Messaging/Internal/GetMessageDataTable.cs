@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.Extensions;
 using PocoDataSet.IData;
@@ -24,10 +24,10 @@ namespace PocoDataSet.BpuaExtensions
             }
 
             IDataTable? messageDataTable = null;
-            dataSet.TryGetTable(BPUA.Application.Contracts.TableNames.MESSAGE, out messageDataTable);
+            dataSet.TryGetTable(BPUA.Framework.FA.Abstractions.TableNames.MESSAGE, out messageDataTable);
             if (messageDataTable == null)
             {
-                messageDataTable = dataSet.AddNewTableFromPocoInterface(BPUA.Application.Contracts.TableNames.MESSAGE, typeof(IMessage));
+                messageDataTable = dataSet.AddNewTableFromPocoInterface(BPUA.Framework.FA.Abstractions.TableNames.MESSAGE, typeof(IMessage));
             }
 
             return messageDataTable;

@@ -1,6 +1,6 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.ProcessComponents;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.BpuaExtensions;
 
@@ -13,10 +13,10 @@ namespace BPUA.InfrastructureServer.SL
     public class WaitingForApplicationLoadStateHandler : StateHandler
     {
         #region Identification
-        public static string DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
+        public static string DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
         public static string UseCaseName = BPUA.InfrastructureServer.Contracts.UseCaseName.INFRASTRUCTURE_SERVER;
-        public static string ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.SL;
-        public static string StateName = BPUA.Application.Contracts.StateNames.WAITING_FOR_APPLICATION_LOAD;
+        public static string ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.SL;
+        public static string StateName = BPUA.Framework.FA.Abstractions.StateNames.WAITING_FOR_APPLICATION_LOAD;
 
         /// <summary>
         /// Gets service keys

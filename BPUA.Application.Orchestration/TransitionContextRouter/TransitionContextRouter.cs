@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Services;
 
 using PocoDataSet.BpuaExtensions;

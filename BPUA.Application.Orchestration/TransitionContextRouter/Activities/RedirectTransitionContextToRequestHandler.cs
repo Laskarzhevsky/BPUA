@@ -17,14 +17,14 @@ namespace BPUA.Application.Orchestration
             RequestHandler.BpuaApplication = BpuaApplication!;
             await using (RequestHandler as IAsyncDisposable)
             {
-                ((BPUA.Application.Contracts.BpuaApplication)BpuaApplication!).SignInToRequestHandlerRequestServiceEvent(RequestHandler);
+                ((BPUA.Framework.FA.Abstractions.BpuaApplication)BpuaApplication!).SignInToRequestHandlerRequestServiceEvent(RequestHandler);
                 ResponseTransitionContext = await RequestHandler.HandleRequestAsync(RequestTransitionContext);
                 if (ResponseTransitionContext == null)
                 {
                     throw new System.Exception("Transition handler did not return a response transition context.");
                 }
 
-                ((BPUA.Application.Contracts.BpuaApplication)BpuaApplication!).SignOutFromRequestHandlerRequestServiceEvent(RequestHandler);
+                ((BPUA.Framework.FA.Abstractions.BpuaApplication)BpuaApplication!).SignOutFromRequestHandlerRequestServiceEvent(RequestHandler);
             }
         }
         #endregion

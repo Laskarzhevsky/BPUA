@@ -1,5 +1,5 @@
 ﻿using BPUA.Application.Boot;
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Orchestration;
 using BPUA.Application.TestInfrastructure;
 
@@ -58,7 +58,7 @@ namespace BPUA.InfrastructureServer.Tests
             BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
             await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
-            IBpuaApplication bpuaApplication = BPUA.Application.Contracts.BpuaApplication.Instance;
+            IBpuaApplication bpuaApplication = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance;
 
             IEnumerable<HostedApplicationLayer> hostedApplicationLayers = bpuaApplication.ServiceRegistry.EnumerateObjectsByType<HostedApplicationLayer>();
             List<HostedApplicationLayer> hostedApplicationLayersList = new List<HostedApplicationLayer>(hostedApplicationLayers);

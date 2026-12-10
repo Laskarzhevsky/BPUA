@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Threading.Tasks;
 
-using BPUA.Application.Contracts;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Application.Services
 {

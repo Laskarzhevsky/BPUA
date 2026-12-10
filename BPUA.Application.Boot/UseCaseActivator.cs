@@ -5,8 +5,8 @@ using System.IO;
 using System.Reflection;
 using System.Threading.Tasks;
 
-using BPUA.Application.Contracts;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Application.Boot
 {
@@ -143,7 +143,7 @@ namespace BPUA.Application.Boot
             string relativeAssemblyPath = string.Empty;
             string pathToDynamicAssembly = string.Empty;
 
-            IBpuaApplication application = BPUA.Application.Contracts.BpuaApplication.Instance;
+            IBpuaApplication application = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance;
             pluginRoot = application.PathToFolderWithDynamicAssemblies;
             if (string.IsNullOrEmpty(pluginRoot))
             {

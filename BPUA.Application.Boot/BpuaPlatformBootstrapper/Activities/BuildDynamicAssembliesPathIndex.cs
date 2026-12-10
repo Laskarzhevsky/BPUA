@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Orchestration;
 
 namespace BPUA.Application.Boot
@@ -14,7 +14,7 @@ namespace BPUA.Application.Boot
         /// </summary>
         void BuildDynamicAssembliesPathIndex()
         {
-            IBpuaApplication application = BPUA.Application.Contracts.BpuaApplication.Instance;
+            IBpuaApplication application = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance;
             DynamicAssemblyPathIndexBuilder.BuildAssemblyPathIndex(application.PathToFolderWithDynamicAssemblies, application.ServiceRegistry);
         }
         #endregion

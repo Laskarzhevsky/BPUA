@@ -1,6 +1,6 @@
 ﻿/*
-using BPUA.Application.Contracts;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.BpuaExtensions;
 using PocoDataSet.IData;
@@ -13,11 +13,11 @@ namespace BPUA.Application.BusinessLogic
     public class InitializingApplicationRequestHandler : BusinessLogicRequestHandler, IBusinessLogicRequestHandler
     {
         #region Identification
-        public static string DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
-        public static string UseCaseName = BPUA.Application.Contracts.UseCaseNames.APPLICATION;
-        public static string ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.BL;
+        public static string DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
+        public static string UseCaseName = BPUA.Framework.FA.Abstractions.UseCaseNames.APPLICATION;
+        public static string ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
         public static string StateName = default!;
-        public static string TransitionName = BPUA.Application.Contracts.TransitionsNames.INITIALIZING_APPLICATION;
+        public static string TransitionName = BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_APPLICATION;
 
         /// <summary>
         /// Gets service key
@@ -54,7 +54,7 @@ namespace BPUA.Application.BusinessLogic
             }
 
             RouteTransitionContextEventArgs routeTransitionContextEventArgs = new RouteTransitionContextEventArgs(requestTransitionContext);
-            await RaiseServiceRequestEventAsync(routeTransitionContextEventArgs, BPUA.Application.Contracts.RequestNames.INITIALIZING_APPLICATION);
+            await RaiseServiceRequestEventAsync(routeTransitionContextEventArgs, BPUA.Framework.FA.Abstractions.RequestNames.INITIALIZING_APPLICATION);
 
             IDataSet? responseTransitionContext = routeTransitionContextEventArgs.TransitionContext;
             if (responseTransitionContext == null)

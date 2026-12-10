@@ -1,6 +1,6 @@
 ﻿using System;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 
 
 namespace BPUA.Application.Boot
@@ -16,7 +16,7 @@ namespace BPUA.Application.Boot
         /// </summary>
         void ThrowIfAlreadyBootstrapped()
         {
-            if (BPUA.Application.Contracts.BpuaApplication.IsInitialized)
+            if (BPUA.Framework.FA.Abstractions.BpuaApplication.IsInitialized)
             {
                 throw new InvalidOperationException("BPUA platform has already been bootstrapped.");
             }

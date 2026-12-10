@@ -1,4 +1,4 @@
-﻿using BPUA.Core;
+﻿using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.InfrastructureServer.Contracts.DPL.RequestHandlers
 {
@@ -17,9 +17,9 @@ namespace BPUA.InfrastructureServer.Contracts.DPL.RequestHandlers
             {
                 BpuIdentifier bpuIdentifier = new BpuIdentifier();
 
-                bpuIdentifier.DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
+                bpuIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
                 bpuIdentifier.UseCaseName = BPUA.InfrastructureServer.Contracts.UseCaseName.INFRASTRUCTURE_SERVER;
-                bpuIdentifier.ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.DPL;
+                bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.DPL;
                 bpuIdentifier.TransitionName = BPUA.InfrastructureServer.Contracts.TransitionsNames.REGISTERING_HOST;
 
                 return bpuIdentifier;

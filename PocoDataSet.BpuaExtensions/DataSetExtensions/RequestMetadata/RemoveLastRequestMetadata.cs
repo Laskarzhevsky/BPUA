@@ -1,5 +1,5 @@
-﻿using BPUA.Application.Contracts;
-using BPUA.Core;
+﻿using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.Extensions;
 using PocoDataSet.IData;
@@ -36,7 +36,7 @@ if (requestMetadataDataTable.Rows.Count > 0)
     bpuIdentifier.TransitionName = currentRequestMetadata.TransitionName;
     bpuIdentifier.UseCaseName = currentRequestMetadata.UseCaseName;
 
-    dataSet.RemoveRow(BPUA.Application.Contracts.TableNames.REQUEST_METADATA, requestMetadataDataTable.Rows.Count - 1);
+    dataSet.RemoveRow(BPUA.Framework.FA.Abstractions.TableNames.REQUEST_METADATA, requestMetadataDataTable.Rows.Count - 1);
 
     // Propagate current use case matadata to previous for BL layer
     if (bpuIdentifier.ApplicationLayerName == ApplicationLayersNames.BL)

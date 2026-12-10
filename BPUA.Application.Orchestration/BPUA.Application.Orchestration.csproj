@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BPUA.Application.Contracts\BPUA.Application.Contracts.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
     <ProjectReference Include="..\BPUA.Application.NonFunctionalContracts\BPUA.Application.NonFunctionalContracts.csproj" />
     <ProjectReference Include="..\BPUA.Application.Services\BPUA.Application.Services.csproj" />
     <ProjectReference Include="..\PocoDataSet.BpuaExtensions\PocoDataSet.BpuaExtensions.csproj" />

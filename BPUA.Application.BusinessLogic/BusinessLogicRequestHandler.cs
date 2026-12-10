@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.ProcessComponents;
 
 namespace BPUA.Application.BusinessLogic
@@ -49,7 +49,7 @@ namespace BPUA.Application.BusinessLogic
 
                     for (int i = 0; i < listOfUseCaseStateTransitionNames.Count; i++)
                     {
-                        if (listOfUseCaseStateTransitionNames[i] == BPUA.Application.Contracts.TransitionsNames.INITIALIZING_USE_CASE)
+                        if (listOfUseCaseStateTransitionNames[i] == BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_USE_CASE)
                         {
                             continue;
                         }

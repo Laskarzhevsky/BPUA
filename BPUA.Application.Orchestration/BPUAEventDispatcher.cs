@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Services;
 
 namespace BPUA.Application.Orchestration
@@ -31,7 +31,7 @@ namespace BPUA.Application.Orchestration
         /// <returns>A task that completes once all handlers have processed the event.</returns>
         public static async Task Dispatch<TEvent>(TEvent e, IServiceRegistry serviceRegistry) where TEvent : EventArgs
         {
-            IBpuaApplication app = BPUA.Application.Contracts.BpuaApplication.Instance;
+            IBpuaApplication app = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance;
 
             // Enumerate all registered types
             IEnumerable<KeyValuePair<string, Type>> allTypes = serviceRegistry.EnumerateTypesByPrefix(string.Empty);

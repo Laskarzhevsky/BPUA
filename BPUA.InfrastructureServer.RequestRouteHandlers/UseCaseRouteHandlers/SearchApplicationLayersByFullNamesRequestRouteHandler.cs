@@ -1,8 +1,8 @@
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.NonFunctionalContracts;
 using BPUA.Application.ProcessComponents;
 using BPUA.Application.Validation;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.InfrastructureServer.RequestRouteHandlers
 {

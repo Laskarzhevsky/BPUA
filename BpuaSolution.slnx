@@ -17,7 +17,7 @@
   </Folder>
   <Folder Name="/BPUA.Application/FA/">
     <Project Path="BPUA.Application.BusinessLogic/BPUA.Application.BusinessLogic.csproj" />
-    <Project Path="BPUA.Application.Contracts/BPUA.Application.Contracts.csproj" />
+    <Project Path="BPUA.Framework.FA.Abstractions/BPUA.Framework.FA.Abstractions.csproj" />
     <Project Path="BPUA.Application.DataAccessLogic/BPUA.Application.DataAccessLogic.csproj" />
     <Project Path="BPUA.Application.DataProcessingLogic/BPUA.Application.DataProcessingLogic.csproj" />
     <Project Path="BPUA.Application.ProcessComponents/BPUA.Application.ProcessComponents.csproj" />
@@ -32,7 +32,6 @@
   </Folder>
   <Folder Name="/BPUA.Application/UseCases/" />
   <Folder Name="/Framework/">
-    <Project Path="BPUA.Core/BPUA.Core.csproj" />
     <Project Path="PocoDataSet.BpuaExtensions/PocoDataSet.BpuaExtensions.csproj" Id="2739bf15-9f72-4107-9248-4167dcb24b22" />
   </Folder>
   <Folder Name="/Solution Items/">

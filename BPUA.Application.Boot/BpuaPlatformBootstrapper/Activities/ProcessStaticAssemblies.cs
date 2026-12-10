@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Orchestration;
 
 namespace BPUA.Application.Boot
@@ -16,7 +16,7 @@ namespace BPUA.Application.Boot
         /// </summary>
         void ProcessStaticAssemblies()
         {
-            IServiceRegistry serviceRegistry = BPUA.Application.Contracts.BpuaApplication.Instance.ServiceRegistry;
+            IServiceRegistry serviceRegistry = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance.ServiceRegistry;
 
             for (int i = 0; i < ListOfLoadedAssemblies.Count; i++)
             {

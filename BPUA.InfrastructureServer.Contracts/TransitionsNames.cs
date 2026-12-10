@@ -3,7 +3,7 @@
     /// <summary>
     /// Defines transition names
     /// </summary>
-    public class TransitionsNames : BPUA.Application.Contracts.TransitionsNames
+    public class TransitionsNames : BPUA.Framework.FA.Abstractions.TransitionsNames
     {
         /// <summary>
         /// RegisteringHost transition name

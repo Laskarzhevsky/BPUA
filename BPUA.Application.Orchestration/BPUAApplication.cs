@@ -1,5 +1,5 @@
-﻿using BPUA.Application.Contracts;
-using BPUA.Core;
+﻿using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 using Microsoft.Extensions.Configuration;
 
@@ -13,7 +13,7 @@ namespace BPUA.Application.Orchestration
     /// Represents the runtime application coordinator that listens to service requests
     /// and dispatches them to the appropriate event bus handler.
     /// </summary>
-    public class BpuaApplication : BPUA.Application.Contracts.BpuaApplication
+    public class BpuaApplication : BPUA.Framework.FA.Abstractions.BpuaApplication
     {
         #region Data Fields
         /// <summary>
@@ -92,7 +92,7 @@ namespace BPUA.Application.Orchestration
         /// <returns>BPUA application</returns>
         public static IBpuaApplication GetInstance()
         {
-            return BPUA.Application.Contracts.BpuaApplication.Instance;
+            return BPUA.Framework.FA.Abstractions.BpuaApplication.Instance;
         }
 
         /// <summary>

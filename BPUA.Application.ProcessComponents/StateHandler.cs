@@ -1,5 +1,5 @@
-﻿using BPUA.Application.Contracts;
-using BPUA.Core;
+﻿using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.BpuaExtensions;
 using PocoDataSet.Extensions;
@@ -77,7 +77,7 @@ namespace BPUA.Application.ProcessComponents
                 return ResponseTransitionContext;
             }
 
-            requestMetadata.StateName = BPUA.Application.Contracts.StateNames.INITIAL;
+            requestMetadata.StateName = BPUA.Framework.FA.Abstractions.StateNames.INITIAL;
 
             return ResponseTransitionContext;
         }

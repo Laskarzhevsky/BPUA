@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 
 using System.Collections.Generic;
 using System.IO;
@@ -51,7 +51,7 @@ namespace BPUA.Application.Boot
                     continue;
                 }
 
-                if (!LoadedAssembly.IsDefined(typeof(BPUA.Application.Contracts.RegisterAsBPUARouteHandlerAssemblyAttribute), inherit: false))
+                if (!LoadedAssembly.IsDefined(typeof(BPUA.Framework.FA.Abstractions.RegisterAsBPUARouteHandlerAssemblyAttribute), inherit: false))
                 {
                     continue;
                 }

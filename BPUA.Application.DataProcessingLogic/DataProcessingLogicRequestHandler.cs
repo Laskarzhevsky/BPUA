@@ -1,6 +1,6 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.ProcessComponents;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.IData;
 

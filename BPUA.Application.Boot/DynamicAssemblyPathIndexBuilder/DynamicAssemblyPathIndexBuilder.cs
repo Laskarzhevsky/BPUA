@@ -1,4 +1,4 @@
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 
 using System;
 using System.IO;

@@ -2,7 +2,7 @@
 using System.Reflection;
 using System.Threading.Tasks;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Application.Boot
 {

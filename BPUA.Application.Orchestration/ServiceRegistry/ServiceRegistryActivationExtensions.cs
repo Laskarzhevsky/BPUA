@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.Services;
 
 namespace BPUA.Application.Orchestration
@@ -85,7 +85,7 @@ namespace BPUA.Application.Orchestration
             var instance = Activator.CreateInstance(type) as IBpuaService;
             if (instance != null)
             {
-                instance.InitializeComponent(BPUA.Application.Contracts.BpuaApplication.Instance);
+                instance.InitializeComponent(BPUA.Framework.FA.Abstractions.BpuaApplication.Instance);
             }
             return instance;
         }

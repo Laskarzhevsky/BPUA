@@ -3,7 +3,7 @@
     /// <summary>
     /// Defines request names
     /// </summary>
-    public class RequestNames : BPUA.Application.Contracts.RequestNames
+    public class RequestNames : BPUA.Framework.FA.Abstractions.RequestNames
     {
         /// <summary>
         /// RegisterHost request name

@@ -1,4 +1,4 @@
-﻿using BPUA.Core;
+﻿using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.BpuaExtensions;
 

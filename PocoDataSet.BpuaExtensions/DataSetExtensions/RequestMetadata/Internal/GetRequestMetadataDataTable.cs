@@ -1,4 +1,4 @@
-﻿using BPUA.Application.Contracts;
+﻿using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.Extensions;
 using PocoDataSet.IData;
@@ -24,10 +24,10 @@ if (dataSet == null)
 }
 
 IDataTable? requestMetadataDataTable = null;
-dataSet.TryGetTable(BPUA.Application.Contracts.TableNames.REQUEST_METADATA, out requestMetadataDataTable);
+dataSet.TryGetTable(BPUA.Framework.FA.Abstractions.TableNames.REQUEST_METADATA, out requestMetadataDataTable);
 if (requestMetadataDataTable == null)
 {
-    requestMetadataDataTable = dataSet.AddNewTableFromPocoInterface(BPUA.Application.Contracts.TableNames.REQUEST_METADATA, typeof(IRequestMetadata));
+    requestMetadataDataTable = dataSet.AddNewTableFromPocoInterface(BPUA.Framework.FA.Abstractions.TableNames.REQUEST_METADATA, typeof(IRequestMetadata));
 }
 
 return requestMetadataDataTable;

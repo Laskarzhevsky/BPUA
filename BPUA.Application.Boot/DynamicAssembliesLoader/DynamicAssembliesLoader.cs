@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Application.Boot
 {

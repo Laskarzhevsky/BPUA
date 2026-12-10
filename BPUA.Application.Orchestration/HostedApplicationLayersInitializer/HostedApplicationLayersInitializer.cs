@@ -1,5 +1,5 @@
-using BPUA.Application.Contracts;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 using Microsoft.Extensions.Configuration;
 
@@ -45,7 +45,7 @@ namespace BPUA.Application.Orchestration
             foreach (HostedApplicationLayer hostedApplicationLayer in bpuaApplication.ServiceRegistry.EnumerateObjectsByType<HostedApplicationLayer>())
             {
                 IBpuIdentifier bpuIdentifier = new BpuIdentifier(hostedApplicationLayer.DomainName, hostedApplicationLayer.UseCaseName, hostedApplicationLayer.ApplicationLayerName, null, null);
-                if (bpuIdentifier.ApplicationLayerName == BPUA.Application.Contracts.ApplicationLayersNames.SL && hostedApplicationLayer.IsApplicationUseCaseLayer)
+                if (bpuIdentifier.ApplicationLayerName == BPUA.Framework.FA.Abstractions.ApplicationLayersNames.SL && hostedApplicationLayer.IsApplicationUseCaseLayer)
                 {
                     await bpuaApplication.ExecuteTransition(bpuIdentifier);
                 }

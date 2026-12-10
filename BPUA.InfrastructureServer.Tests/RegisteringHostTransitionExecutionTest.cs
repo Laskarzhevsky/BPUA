@@ -1,9 +1,9 @@
 ﻿using BPUA.Application.Boot;
-using BPUA.Application.Contracts;
+using BPUA.Framework.FA.Abstractions;
 using BPUA.Application.NonFunctionalContracts;
 using BPUA.Application.Orchestration;
 using BPUA.Application.TestInfrastructure;
-using BPUA.Core;
+using BPUA.Framework.FA.Abstractions;
 
 using Microsoft.Data.SqlClient;
 
@@ -60,7 +60,7 @@ namespace BPUA.InfrastructureServer.Tests
                 RouteTransitionContextEventArgs routeTransitionContextEventArgs = new RouteTransitionContextEventArgs(requestTransitionContext);
                 ServiceRequestEventArgs serviceRequestEventArgs = new ServiceRequestEventArgs(routeTransitionContextEventArgs);
 
-                IBpuaApplication bpuaApplication = BPUA.Application.Contracts.BpuaApplication.Instance;
+                IBpuaApplication bpuaApplication = BPUA.Framework.FA.Abstractions.BpuaApplication.Instance;
                 await bpuaApplication.RequestHandler_RequestServiceEvent(null, serviceRequestEventArgs);
 
                 // To be continued: Verify that the hosted application layer was registered successfully.

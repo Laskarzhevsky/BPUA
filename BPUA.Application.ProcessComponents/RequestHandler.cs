@@ -1,5 +1,5 @@
-﻿using BPUA.Application.Contracts;
-using BPUA.Core;
+﻿using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.Abstractions;
 
 using PocoDataSet.BpuaExtensions;
 using PocoDataSet.IData;
@@ -167,7 +167,7 @@ namespace BPUA.Application.ProcessComponents
         /// </summary>
         protected virtual async Task SendRequestToApplicationNextLayer()
         {
-            await RaiseServiceRequestEventAsync(BPUA.Application.Contracts.RequestNames.SEND_REQUEST_TO_APPLICATION_NEXT_LAYER);
+            await RaiseServiceRequestEventAsync(BPUA.Framework.FA.Abstractions.RequestNames.SEND_REQUEST_TO_APPLICATION_NEXT_LAYER);
         }
 
         /// <summary>
@@ -175,7 +175,7 @@ namespace BPUA.Application.ProcessComponents
         /// </summary>
         protected virtual async Task SendRequestToNextHandler()
         {
-            await RaiseServiceRequestEventAsync(BPUA.Application.Contracts.RequestNames.SEND_REQUEST_TO_NEXT_HANDLER);
+            await RaiseServiceRequestEventAsync(BPUA.Framework.FA.Abstractions.RequestNames.SEND_REQUEST_TO_NEXT_HANDLER);
         }
         #endregion
 
