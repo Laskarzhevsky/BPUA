@@ -1,13 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.Contracts;
-using BPUA.Application.Orchestration;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
         /// Verifies that in non-development mode the bootstrapper treats the configured
@@ -24,10 +25,10 @@ namespace BPUA.Application.BootTests
             string executableRoot = scope.CreateDirectory("ExecutableRoot");
             Directory.CreateDirectory(Path.Combine(executableRoot, "Plugins", "Runtime"));
 
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
-            await bootstrapper.BootBPUAPlatform(executableRoot, false);
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
+            await bootstrapper.BootBpuaPlatform(executableRoot);
 
-            IBPUAApplication application = BPUAApplication.GetInstance();
+            IBpuaApplication application = BpuaApplication.Instance;
             string expectedPath = Path.GetFullPath(Path.Combine(executableRoot, "Plugins", "Runtime"));
 
             Assert.Equal(expectedPath, application.PathToFolderWithDynamicAssemblies);

@@ -12,7 +12,7 @@ namespace BPUA.Framework.Bridge.Orchestration
     /// Represents the runtime application coordinator that listens to service requests
     /// and dispatches them to the appropriate event bus handler.
     /// </summary>
-    public class BpuaApplication : BPUA.Framework.FA.Abstractions.BpuaApplication
+    public class BpuaApplicationInstance : BPUA.Framework.FA.Abstractions.BpuaApplication
     {
         #region Data Fields
         /// <summary>
@@ -25,7 +25,7 @@ namespace BPUA.Framework.Bridge.Orchestration
         /// <summary>
         /// Creates the runtime application. The bootstrapper publishes it through the Contracts BpuaApplication.
         /// </summary>
-        public BpuaApplication()
+        public BpuaApplicationInstance()
         {
             ServiceRegistry = new ServiceRegistry();
         }

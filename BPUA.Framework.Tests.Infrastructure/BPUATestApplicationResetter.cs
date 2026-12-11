@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
 
-using BPUA.Framework.Bridge.Orchestration;
+using BPUA.Framework.FA.Abstractions;
 
 namespace BPUA.Framework.Tests.Infrastructure
 {
@@ -10,7 +10,7 @@ namespace BPUA.Framework.Tests.Infrastructure
         public static void ResetSingleton()
         {
             Type applicationType = typeof(BpuaApplication);
-            FieldInfo? fieldInfo = applicationType.GetField("_bppApplication", BindingFlags.Static | BindingFlags.NonPublic);
+            FieldInfo? fieldInfo = applicationType.GetField("_bpuaApplication", BindingFlags.Static | BindingFlags.NonPublic);
             if (fieldInfo == null)
             {
                 throw new InvalidOperationException("Unable to locate BpuaApplication singleton field.");

@@ -1,9 +1,15 @@
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
 
-namespace BPUA.Application.BootTests
+using BPUA.Framework.Tests.Infrastructure;
+
+using Xunit;
+
+namespace BPUA.Framework.NFA.BootTests
 {
     /// <summary>
-    /// Groups hosted application layer loading tests and resets the BPUAApplication singleton
+    /// Groups hosted application layer loading tests and resets the BpuaApplication singleton
     /// before and after each test so bootstrap state does not leak across batch execution.
     /// </summary>
     public partial class HRApplicationLayersLoadingTests : IDisposable

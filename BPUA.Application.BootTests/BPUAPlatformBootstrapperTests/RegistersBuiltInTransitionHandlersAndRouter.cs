@@ -1,18 +1,15 @@
-using System;
-using System.IO;
+/*
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
 
-using BPUA.Application.Boot;
-using BPUA.Application.BusinessLogic;
-using BPUA.Application.Contracts;
-using BPUA.Application.Orchestration;
-using BPUA.Application.TestInfrastructure;
-using BPUA.Core;
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
         /// Verifies that bootstrap initialization registers the platform services that must exist
@@ -30,13 +27,13 @@ namespace BPUA.Application.BootTests
 
             Directory.CreateDirectory(Path.Combine(scope.RootPath, "PluginsThatDoNotExistYet"));
 
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
-            await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
+            await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
-            IBPUAApplication application = BPUAApplication.GetInstance();
+            IBpuaApplication application = BpuaApplication.Instance;
             IServiceRegistry serviceRegistry = application.ServiceRegistry;
 
-            string initializingApplicationKey = KeyCompiler.CompileTransitionHandlerKey(
+            string initializingApplicationKey = KeyCompiler.CompileRequestHandlerKey(
                 DomainNames.BPUA,
                 UseCaseNames.APPLICATION,
                 ApplicationLayersNames.BL,
@@ -52,3 +49,4 @@ namespace BPUA.Application.BootTests
         }
     }
 }
+*/

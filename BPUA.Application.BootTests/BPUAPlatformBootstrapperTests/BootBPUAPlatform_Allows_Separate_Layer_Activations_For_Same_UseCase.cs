@@ -1,38 +1,38 @@
-using BPUA.Application.Boot;
-using BPUA.Application.Contracts;
-using BPUA.Application.Orchestration;
-using BPUA.Core;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         [Fact]
         public async Task BootBPUAPlatform_Allows_Separate_Layer_Activations_For_Same_UseCase()
         {
             string buildFolder = Helpers.FindBuildFolder();
             string pluginFolderPath = Path.Combine(buildFolder, "PluginFolder");
-            string appSettingsJson = "{ \"PluginFolder\": \"" + Helpers.EscapeJson(pluginFolderPath) + "\" }";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"" + Helpers.EscapeJson(pluginFolderPath) + "\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
 
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
-            await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
+            await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
-            IBPUAApplication application = BPUAApplication.GetInstance();
+            IBpuaApplication application = BpuaApplication.Instance;
 
-            IBPUAIdentifier bpuaIdentifier = new BPUAIdentifier();
-            bpuaIdentifier.DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
+            IBpuIdentifier bpuaIdentifier = new BpuIdentifier();
+            bpuaIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
             bpuaIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
-            bpuaIdentifier.ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.BL;
+            bpuaIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
             bpuaIdentifier.StateName = default!;
-            bpuaIdentifier.TransitionName = BPUA.Application.Contracts.TransitionsNames.INITIALIZING_USE_CASE;
+            bpuaIdentifier.TransitionName = BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_USE_CASE;
             bpuaIdentifier.Breadcrumbs = "Libraries\\Setup\\Administration";
 
-            UseCaseActivationResult useCaseActivationResult = await ((BPUAApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
+            UseCaseActivationResult useCaseActivationResult = await ((BpuaApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
             Assert.True(useCaseActivationResult.Succeeded, string.Join(System.Environment.NewLine, useCaseActivationResult.Errors));
 
             IServiceRegistry serviceRegistry = application.ServiceRegistry;
@@ -40,14 +40,14 @@ namespace BPUA.Application.BootTests
             Assert.True(serviceRegistry.HasAssemblyFacet("BPUA.Account.BL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null", AssemblyFacet.Services));
             Assert.False(serviceRegistry.HasAssemblyFacet("BPUA.Account.DPL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null", AssemblyFacet.Services));
             Assert.False(serviceRegistry.HasAssemblyFacet("BPUA.Account.DAL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null", AssemblyFacet.Services));
-            bpuaIdentifier.DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
+            bpuaIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
             bpuaIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
             bpuaIdentifier.ApplicationLayerName = ApplicationLayersNames.DPL;
             bpuaIdentifier.StateName = default!;
-            bpuaIdentifier.TransitionName = BPUA.Application.Contracts.TransitionsNames.INITIALIZING_USE_CASE;
+            bpuaIdentifier.TransitionName = BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_USE_CASE;
             bpuaIdentifier.Breadcrumbs = @"Libraries\Setup\Administration";
 
-            useCaseActivationResult = await ((BPUAApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
+            useCaseActivationResult = await ((BpuaApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
             Assert.True(useCaseActivationResult.Succeeded, string.Join(System.Environment.NewLine, useCaseActivationResult.Errors));
 
             serviceRegistry = application.ServiceRegistry;
@@ -56,14 +56,14 @@ namespace BPUA.Application.BootTests
             Assert.True(serviceRegistry.HasAssemblyFacet("BPUA.Account.DPL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null", AssemblyFacet.Services));
             Assert.False(serviceRegistry.HasAssemblyFacet("BPUA.Account.DAL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null", AssemblyFacet.Services));
 
-            bpuaIdentifier.DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
+            bpuaIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
             bpuaIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
             bpuaIdentifier.ApplicationLayerName = ApplicationLayersNames.DAL;
             bpuaIdentifier.StateName = default!;
-            bpuaIdentifier.TransitionName = BPUA.Application.Contracts.TransitionsNames.INITIALIZING_USE_CASE;
+            bpuaIdentifier.TransitionName = BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_USE_CASE;
             bpuaIdentifier.Breadcrumbs = @"Libraries\Setup\Administration";
 
-            useCaseActivationResult = await ((BPUAApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
+            useCaseActivationResult = await ((BpuaApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
             Assert.True(useCaseActivationResult.Succeeded, string.Join(System.Environment.NewLine, useCaseActivationResult.Errors));
 
             serviceRegistry = application.ServiceRegistry;

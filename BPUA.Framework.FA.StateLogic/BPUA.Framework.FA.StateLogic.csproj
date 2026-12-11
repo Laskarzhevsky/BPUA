@@ -1,9 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\\SharedBuildSettings.props" />
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyDescriptionAttribute">
+      <_Parameter1>State logic components of BPUA Framework</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.ProcessComponents\BPUA.Framework.FA.ProcessComponents.csproj" />
+  </ItemGroup>
 
 </Project>

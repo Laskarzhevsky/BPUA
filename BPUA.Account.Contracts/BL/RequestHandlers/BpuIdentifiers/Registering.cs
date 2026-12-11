@@ -1,0 +1,30 @@
+﻿using BPUA.Framework.FA.Abstractions;
+
+namespace BPUA.Account.Contracts.BL.RequestHandlers
+{
+    /// <summary>
+    /// Defines Registering BPU identifier
+    /// </summary>
+    public static partial class BpuIdentifiers
+    {
+        #region Public Properties
+        /// <summary>
+        /// Gets Registering BPU identifier
+        /// </summary>
+        public static IBpuIdentifier Registering
+        {
+            get
+            {
+                BpuIdentifier bpuIdentifier = new BpuIdentifier();
+
+                bpuIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
+                bpuIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
+                bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
+                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.REGISTERING;
+                
+                return bpuIdentifier;
+            }
+        }
+        #endregion
+    }
+}

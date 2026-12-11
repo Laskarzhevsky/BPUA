@@ -47,6 +47,16 @@
         }
 
         /// <summary>
+        /// Compiles state handler key
+        /// </summary>
+        /// <param name="bpuIdentifier">BPU identifier</param>
+        /// <returns>Compiled state handler key</returns>
+        public static string CompileStateHandlerKey(IBpuIdentifier bpuIdentifier)
+        {
+            return $"{bpuIdentifier.DomainName}_{bpuIdentifier.UseCaseName}_{bpuIdentifier.ApplicationLayerName}_{bpuIdentifier.StateName}";
+        }
+
+        /// <summary>
         /// Compiles state handler keys
         /// </summary>
         /// <param name="domainName">Domain name</param>

@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BPUA.Account.Contracts\BPUA.Account.Contracts.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.ProcessComponents\BPUA.Framework.FA.ProcessComponents.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.Validation\BPUA.Framework.FA.Validation.csproj" />
+  </ItemGroup>
+
+</Project>

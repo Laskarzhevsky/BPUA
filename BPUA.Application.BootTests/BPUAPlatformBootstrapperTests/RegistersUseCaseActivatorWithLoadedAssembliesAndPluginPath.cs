@@ -1,13 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.Contracts;
-using BPUA.Application.Orchestration;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
         /// Verifies that the bootstrapper registers an <c>IUseCaseActivator</c> instance into the
@@ -24,10 +25,10 @@ namespace BPUA.Application.BootTests
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             scope.CreateDirectory("Plugins");
 
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
-            await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
+            await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
-            IBPUAApplication application = BPUAApplication.GetInstance();
+            IBpuaApplication application = BpuaApplication.Instance;
             IServiceRegistry serviceRegistry = application.ServiceRegistry;
             object? registeredObject;
             bool found = serviceRegistry.TryGetRegisteredObject(typeof(IUseCaseActivator).Name, out registeredObject);

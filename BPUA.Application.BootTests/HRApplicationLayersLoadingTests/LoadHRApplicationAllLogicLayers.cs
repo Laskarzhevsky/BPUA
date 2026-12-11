@@ -1,13 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.Contracts;
-using BPUA.Application.Orchestration;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
 using System.Text;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
     public partial class HRApplicationLayersLoadingTests
     {
@@ -51,10 +52,10 @@ namespace BPUA.Application.BootTests
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
 
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
-            await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
+            await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
-            IBPUAApplication bpuaApplication = BPUAApplication.GetInstance();
+            IBpuaApplication bpuaApplication = BpuaApplication.Instance;
             object? value = null;
             Assert.True(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_SL", out value));
             HostedApplicationLayer? hostedApplicationLayer = value as HostedApplicationLayer;

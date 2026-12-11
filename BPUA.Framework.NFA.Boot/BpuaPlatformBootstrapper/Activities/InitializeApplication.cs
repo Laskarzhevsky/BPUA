@@ -14,7 +14,7 @@ namespace BPUA.Framework.NFA.Boot
         /// </summary>
         void InitializeApplication()
         {
-            BPUA.Framework.Bridge.Orchestration.BpuaApplication application = new BPUA.Framework.Bridge.Orchestration.BpuaApplication();
+            BPUA.Framework.Bridge.Orchestration.BpuaApplicationInstance application = new BPUA.Framework.Bridge.Orchestration.BpuaApplicationInstance();
             application.Initialize(ApplicationConfiguration, PathToFolderWithDynamicAssemblies);
             BPUA.Framework.FA.Abstractions.BpuaApplication.Initialize(application);
         }

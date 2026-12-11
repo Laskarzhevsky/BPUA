@@ -1,11 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
         /// Verifies that platform boot is treated as a one-time operation.
@@ -21,12 +24,12 @@ namespace BPUA.Application.BootTests
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             scope.CreateDirectory("Plugins");
 
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
-            await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
+            await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
             await Assert.ThrowsAsync<InvalidOperationException>(async () =>
             {
-                await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+                await bootstrapper.BootBpuaPlatform(scope.RootPath);
             });
         }
     }

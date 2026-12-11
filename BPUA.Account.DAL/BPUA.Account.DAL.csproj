@@ -15,6 +15,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BPUA.Account.Contracts\BPUA.Account.Contracts.csproj" />
-    <ProjectReference Include="..\BPUA.Application.DataAccessLogic\BPUA.Application.DataAccessLogic.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.DataAccessLogic\BPUA.Framework.FA.DataAccessLogic.csproj" />
   </ItemGroup>
 </Project>

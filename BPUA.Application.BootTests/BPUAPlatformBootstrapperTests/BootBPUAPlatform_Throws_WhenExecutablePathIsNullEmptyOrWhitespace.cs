@@ -1,11 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
         /// Verifies that the bootstrapper rejects a missing or blank executable-root argument.
@@ -23,11 +26,11 @@ namespace BPUA.Application.BootTests
             string appSettingsJson = """{"PluginFolder": "Plugins"}""";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
 
             await Assert.ThrowsAnyAsync<ArgumentException>(async () =>
             {
-                await bootstrapper.BootBPUAPlatform(pathToFolderWithExecutableFile!, false);
+                await bootstrapper.BootBpuaPlatform(pathToFolderWithExecutableFile!);
             });
         }
     }

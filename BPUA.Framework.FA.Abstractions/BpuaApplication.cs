@@ -16,14 +16,14 @@ namespace BPUA.Framework.FA.Abstractions
         /// <summary>
         /// Holds reference to the instance of the BPUA application
         /// </summary>
-        private static BpuaApplication? _application;
+        private static BpuaApplication? _bpuaApplication;
 
         /// <summary>
         /// Gets whether an application has been assigned
         /// </summary>
         public static bool IsInitialized
         {
-            get { return Volatile.Read(ref _application) != null; }
+            get { return Volatile.Read(ref _bpuaApplication) != null; }
         }
 
         /// <summary>
@@ -56,7 +56,7 @@ namespace BPUA.Framework.FA.Abstractions
         {
             get
             {
-                BpuaApplication? application = Volatile.Read(ref _application);
+                BpuaApplication? application = Volatile.Read(ref _bpuaApplication);
                 if (application == null)
                 {
                     throw new InvalidOperationException("BPUA application has not been initialized. Boot the BPUA platform before accessing application services.");
@@ -74,7 +74,7 @@ namespace BPUA.Framework.FA.Abstractions
             {
                 throw new ArgumentNullException(nameof(application));
             }
-            BpuaApplication? existing = Interlocked.CompareExchange(ref _application, application, null);
+            BpuaApplication? existing = Interlocked.CompareExchange(ref _bpuaApplication, application, null);
             if (existing != null && !object.ReferenceEquals(existing, application))
             {
                 throw new InvalidOperationException("BPUA application has already been initialized with another application.");

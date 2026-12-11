@@ -1,14 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.Contracts;
-using BPUA.Application.Orchestration;
-using BPUA.Core;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         [Fact]
         public async Task Loads_Account_BusinessLogic_Assembly()
@@ -19,20 +19,20 @@ namespace BPUA.Application.BootTests
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
 
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
-            await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
+            await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
-            IBPUAApplication application = BPUAApplication.GetInstance();
+            IBpuaApplication application = BpuaApplication.Instance;
 
-            IBPUAIdentifier bpuaIdentifier = new BPUAIdentifier();
-            bpuaIdentifier.DomainName = BPUA.Application.Contracts.DomainNames.BPUA;
+            IBpuIdentifier bpuaIdentifier = new BpuIdentifier();
+            bpuaIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
             bpuaIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
-            bpuaIdentifier.ApplicationLayerName = BPUA.Application.Contracts.ApplicationLayersNames.BL;
+            bpuaIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
             bpuaIdentifier.StateName = default!;
-            bpuaIdentifier.TransitionName = BPUA.Application.Contracts.TransitionsNames.INITIALIZING_USE_CASE;
+            bpuaIdentifier.TransitionName = BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_USE_CASE;
             bpuaIdentifier.Breadcrumbs = "Libraries\\Setup\\Administration";
 
-            UseCaseActivationResult useCaseActivationResult = await ((BPUAApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
+            UseCaseActivationResult useCaseActivationResult = await ((BpuaApplication)application).ActivateUseCaseAsync(bpuaIdentifier);
             Assert.True(useCaseActivationResult.Succeeded, string.Join(System.Environment.NewLine, useCaseActivationResult.Errors));
 
             IServiceRegistry serviceRegistry = application.ServiceRegistry;

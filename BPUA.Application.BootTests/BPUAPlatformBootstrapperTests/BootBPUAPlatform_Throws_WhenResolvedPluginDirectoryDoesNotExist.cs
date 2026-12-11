@@ -1,11 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
         /// Verifies that boot fails fast when the configured plugin folder resolves to a directory
@@ -19,11 +22,11 @@ namespace BPUA.Application.BootTests
             string appSettingsJson = """{"PluginFolder": "Plugins/Missing"}""";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
 
             DirectoryNotFoundException exception = await Assert.ThrowsAsync<DirectoryNotFoundException>(async () =>
             {
-                await bootstrapper.BootBPUAPlatform(scope.RootPath, true);
+                await bootstrapper.BootBpuaPlatform(scope.RootPath);
             });
 
             Assert.Contains("Plugins", exception.Message, StringComparison.OrdinalIgnoreCase);

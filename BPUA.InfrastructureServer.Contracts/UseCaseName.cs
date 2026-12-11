@@ -1,7 +1,7 @@
 ﻿namespace BPUA.InfrastructureServer.Contracts
 {
     /// <summary>
-    /// Defines use case names
+    /// Defines use case name
     /// </summary>
     public class UseCaseName : BPUA.Framework.FA.Abstractions.UseCaseNames
     {

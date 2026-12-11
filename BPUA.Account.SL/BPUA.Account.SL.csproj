@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BPUA.Account.Contracts\BPUA.Account.Contracts.csproj" />
-    <ProjectReference Include="..\BPUA.Application.StateMachineComponents\BPUA.Application.StateMachineComponents.csproj" />
+    <ProjectReference Include="..\BPUA.Framework.FA.StateLogic\BPUA.Framework.FA.StateLogic.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

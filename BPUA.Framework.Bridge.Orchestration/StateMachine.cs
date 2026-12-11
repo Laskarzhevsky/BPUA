@@ -17,7 +17,7 @@ namespace BPUA.Framework.Bridge.Orchestration
         /// </summary>
         /// <param name="bpuaApplication">BPUA application instance</param>
         /// <param name="bpuIdentifier">BPU identifier</param>
-        public async Task ExecuteTransition(BpuaApplication bpuaApplication, IBpuIdentifier bpuIdentifier)
+        public async Task ExecuteTransition(BpuaApplicationInstance bpuaApplication, IBpuIdentifier bpuIdentifier)
         {
             UseCaseActivationResult useCaseActivationResult = await bpuaApplication.ActivateUseCaseAsync(bpuIdentifier);
             if (UseCaseActivationSucceeded(useCaseActivationResult))

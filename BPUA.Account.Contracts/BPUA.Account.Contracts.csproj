@@ -7,6 +7,10 @@
     </AssemblyAttribute>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
+  </ItemGroup>
+
   <PropertyGroup>
     <DomainName>BPUA</DomainName>
     <UseCaseName>Account</UseCaseName>

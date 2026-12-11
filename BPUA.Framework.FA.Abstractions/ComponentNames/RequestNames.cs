@@ -16,6 +16,11 @@
         public static string INITIALIZING_APPLICATION = "InitializingApplication";
 
         /// <summary>
+        /// Initializing use case request name
+        /// </summary>
+        public static string INITIALIZING_USE_CASE = "InitializingUseCase";
+
+        /// <summary>
         /// Send request to application next layer
         /// </summary>
         public static string SEND_REQUEST_TO_APPLICATION_NEXT_LAYER = "SendRequestToApplicationNextLayer";

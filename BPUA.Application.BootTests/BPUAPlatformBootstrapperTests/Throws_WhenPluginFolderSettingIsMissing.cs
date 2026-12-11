@@ -1,11 +1,14 @@
-using BPUA.Application.Boot;
-using BPUA.Application.TestInfrastructure;
+using BPUA.Framework.NFA.Boot;
+using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.Bridge.Orchestration;
+
+using BPUA.Framework.Tests.Infrastructure;
 
 using Xunit;
 
-namespace BPUA.Application.BootTests
+namespace BPUA.Framework.NFA.BootTests
 {
-    public partial class BPUAPlatformBootstrapperTests
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
         /// Verifies that boot fails fast when the required <c>PluginFolder</c> setting is missing.
@@ -17,11 +20,11 @@ namespace BPUA.Application.BootTests
         public async Task BootBPUAPlatform_Throws_WhenPluginFolderSettingIsMissing()
         {
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope("{}");
-            BPUAPlatformBootstrapper bootstrapper = new BPUAPlatformBootstrapper();
+            BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
 
             ArgumentOutOfRangeException exception = await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () =>
             {
-                await bootstrapper.BootBPUAPlatform(scope.RootPath, false);
+                await bootstrapper.BootBpuaPlatform(scope.RootPath);
             });
 
             Assert.Contains("PluginFolder", exception.Message, StringComparison.Ordinal);
