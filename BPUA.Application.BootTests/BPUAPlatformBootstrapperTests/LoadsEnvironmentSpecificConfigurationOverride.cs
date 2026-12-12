@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -16,7 +16,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// only the base <c>appsettings.json</c>, but correctly honors environment-specific settings,
         /// which is important when plugin locations differ across local, test, staging, and production.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task LoadsEnvironmentSpecificConfigurationOverride()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Base\" }";
@@ -31,7 +31,7 @@ namespace BPUA.Framework.NFA.BootTests
             IBpuaApplication application = BpuaApplication.Instance;
             string expectedPath = Path.GetFullPath(Path.Combine(scope.RootPath, "Plugins", "Tests"));
 
-            Assert.Equal(expectedPath, application.PathToFolderWithDynamicAssemblies);
+            Assert.AreEqual(expectedPath, application.PathToFolderWithDynamicAssemblies);
         }
     }
 }

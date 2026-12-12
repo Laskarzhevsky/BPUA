@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -16,7 +16,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// segments, yet downstream code should receive one stable absolute path instead of having
         /// to interpret every relative variant on its own.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task BootBPUAPlatform_NormalizesRelativePluginFolderPath()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"./Plugins/../Plugins/Normalized\" }";
@@ -30,7 +30,7 @@ namespace BPUA.Framework.NFA.BootTests
             IBpuaApplication application = BpuaApplication.Instance;
             string expectedPath = Path.GetFullPath(Path.Combine(scope.RootPath, "Plugins", "Normalized"));
 
-            Assert.Equal(expectedPath, application.PathToFolderWithDynamicAssemblies);
+            Assert.AreEqual(expectedPath, application.PathToFolderWithDynamicAssemblies);
         }
     }
 }

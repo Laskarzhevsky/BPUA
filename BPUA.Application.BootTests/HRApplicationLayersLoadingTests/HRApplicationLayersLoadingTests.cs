@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -12,12 +12,14 @@ namespace BPUA.Framework.NFA.BootTests
     /// Groups hosted application layer loading tests and resets the BpuaApplication singleton
     /// before and after each test so bootstrap state does not leak across batch execution.
     /// </summary>
-    public partial class HRApplicationLayersLoadingTests : IDisposable
+    [TestClass]
+    public partial class HRApplicationLayersLoadingTests
     {
         /// <summary>
-        /// Creates a new test instance and resets the singleton first.
+        /// Before each test, resets the singleton.
         /// </summary>
-        public HRApplicationLayersLoadingTests()
+        [TestInitialize]
+        public void InitializeTest()
         {
             BPUATestApplicationResetter.ResetSingleton();
         }
@@ -25,7 +27,8 @@ namespace BPUA.Framework.NFA.BootTests
         /// <summary>
         /// Performs test cleanup by resetting the singleton again.
         /// </summary>
-        public void Dispose()
+        [TestCleanup]
+        public void CleanupTest()
         {
             BPUATestApplicationResetter.ResetSingleton();
         }

@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -16,7 +16,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// hosts often redirect plugin locations without changing packaged configuration files,
         /// and the bootstrapper relies on <c>AddEnvironmentVariables()</c> for that last-mile override.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task EnvironmentVariableOverridesConfiguredPluginFolder()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Base\" }";
@@ -31,7 +31,7 @@ namespace BPUA.Framework.NFA.BootTests
             IBpuaApplication application = BpuaApplication.Instance;
             string expectedPath = Path.GetFullPath(Path.Combine(scope.RootPath, "Plugins", "EnvOverride"));
 
-            Assert.Equal(expectedPath, application.PathToFolderWithDynamicAssemblies);
+            Assert.AreEqual(expectedPath, application.PathToFolderWithDynamicAssemblies);
         }
     }
 }

@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -16,7 +16,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// This is the production deployment behavior: plugins are expected to be located next to,
         /// or underneath, the deployed application rather than the source content root.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task InProduction_CombinesExecutableFolderWithPluginFolder()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Runtime\" }";
@@ -32,7 +32,7 @@ namespace BPUA.Framework.NFA.BootTests
             IBpuaApplication application = BpuaApplication.Instance;
             string expectedPath = Path.GetFullPath(Path.Combine(executableRoot, "Plugins", "Runtime"));
 
-            Assert.Equal(expectedPath, application.PathToFolderWithDynamicAssemblies);
+            Assert.AreEqual(expectedPath, application.PathToFolderWithDynamicAssemblies);
         }
     }
 }

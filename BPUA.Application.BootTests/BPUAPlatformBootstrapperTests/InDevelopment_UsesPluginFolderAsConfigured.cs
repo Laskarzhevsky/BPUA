@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -17,7 +17,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// This protects the expected developer workflow where plugins live under the solution
         /// or web application root during local execution.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task InDevelopment_UsesPluginFolderAsConfigured()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/DevRoot\" }";
@@ -31,7 +31,7 @@ namespace BPUA.Framework.NFA.BootTests
             IBpuaApplication application = BpuaApplication.Instance;
             string expectedPath = Path.GetFullPath(Path.Combine(scope.RootPath, "Plugins", "DevRoot"));
 
-            Assert.Equal(expectedPath, application.PathToFolderWithDynamicAssemblies);
+            Assert.AreEqual(expectedPath, application.PathToFolderWithDynamicAssemblies);
         }
     }
 }

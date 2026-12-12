@@ -1,27 +1,23 @@
 using BPUA.Framework.Tests.Infrastructure;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace BPUA.Application.RoutingTests
+namespace BPUA.InfrastructureServer.Tests
 {
     /// <summary>
-    /// Groups routing and use-case activation tests that verify dynamic layer loading
-    /// through the bootstrapped platform runtime. These tests reset the application
-    /// singleton before and after execution because activation mutates global process state.
+    /// Isolates each infrastructure-server test from shared application runtime state.
+    /// This namespace must match the partial class containing the test methods.
     /// </summary>
-    public partial class InfrastructureServerTests : IDisposable
+    [TestClass]
+    public partial class InfrastructureServerTests
     {
-        /// <summary>
-        /// Creates a new routing test instance and resets the <c>BpuaApplication</c> singleton first.
-        /// This keeps every routing test isolated from previous bootstrap or activation activity.
-        /// </summary>
-        public InfrastructureServerTests()
+        [TestInitialize]
+        public void InitializeTest()
         {
             BPUATestApplicationResetter.ResetSingleton();
         }
 
-        /// <summary>
-        /// Performs routing test cleanup by resetting the <c>BpuaApplication</c> singleton again.
-        /// </summary>
-        public void Dispose()
+        [TestCleanup]
+        public void CleanupTest()
         {
             BPUATestApplicationResetter.ResetSingleton();
         }

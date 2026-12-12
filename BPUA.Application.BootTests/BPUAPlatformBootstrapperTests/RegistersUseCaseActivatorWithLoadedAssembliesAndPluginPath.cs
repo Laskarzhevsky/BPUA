@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -17,7 +17,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// and the resolved plugin folder so that later use case activation can continue from the
         /// exact runtime context established by the bootstrap phase.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task RegistersUseCaseActivatorWithProcessorsAndPluginPath()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins\" }";
@@ -33,11 +33,13 @@ namespace BPUA.Framework.NFA.BootTests
             object? registeredObject;
             bool found = serviceRegistry.TryGetRegisteredObject(typeof(IUseCaseActivator).Name, out registeredObject);
 
-            Assert.True(found);
-            UseCaseActivator useCaseActivator = Assert.IsType<UseCaseActivator>(registeredObject);
-            Assert.NotNull(useCaseActivator.ListOfAssemblyProcessors);
-            Assert.NotEmpty(useCaseActivator.ListOfAssemblyProcessors);
-            Assert.Equal(application.PathToFolderWithDynamicAssemblies, useCaseActivator.PathToFolderWithDynamicAssemblies);
+            Assert.IsTrue(found);
+            Assert.IsNotNull(registeredObject);
+            Assert.AreEqual(typeof(UseCaseActivator), registeredObject.GetType());
+            UseCaseActivator useCaseActivator = (UseCaseActivator)registeredObject;
+            Assert.IsNotNull(useCaseActivator.ListOfAssemblyProcessors);
+            Assert.IsTrue(useCaseActivator.ListOfAssemblyProcessors.Count > 0);
+            Assert.AreEqual(application.PathToFolderWithDynamicAssemblies, useCaseActivator.PathToFolderWithDynamicAssemblies);
         }
     }
 }

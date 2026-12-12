@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using System.Text;
 
@@ -12,7 +12,7 @@ namespace BPUA.Framework.NFA.BootTests
 {
     public partial class HRApplicationLayersLoadingTests
     {
-        [Fact]
+        [TestMethod]
         public async Task LoadHRApplicationDataAccessLogicLayer()
         {
             string buildFolder = Helpers.FindBuildFolder();
@@ -40,9 +40,9 @@ namespace BPUA.Framework.NFA.BootTests
             await bootstrapper.BootBpuaPlatform(scope.RootPath);
 
             IBpuaApplication bpuaApplication = BpuaApplication.Instance;
-            Assert.True(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_DAL", out object? value));
+            Assert.IsTrue(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_DAL", out object? value));
             HostedApplicationLayer? hostedApplicationLayer = value as HostedApplicationLayer;
-            Assert.NotNull(hostedApplicationLayer);
+            Assert.IsNotNull(hostedApplicationLayer);
         }
     }
 }

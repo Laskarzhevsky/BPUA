@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -13,14 +13,16 @@ namespace BPUA.Framework.NFA.BootTests
     /// loads configuration, calculates plugin paths, initializes the singleton application,
     /// and registers the minimal services required for the BPUA platform to start.
     /// </summary>
-    public partial class BpuaPlatformBootstrapperTests : IDisposable
+    [TestClass]
+    public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
-        /// Creates a new test instance and resets the <c>BpuaApplication</c> singleton first.
+        /// Before each test, resets the <c>BpuaApplication</c> singleton.
         /// This keeps every test isolated so that registrations performed by one bootstrap run
         /// do not leak into the next test and produce false positives or hidden coupling.
         /// </summary>
-        public BpuaPlatformBootstrapperTests()
+        [TestInitialize]
+        public void InitializeTest()
         {
             BPUATestApplicationResetter.ResetSingleton();
         }
@@ -30,7 +32,8 @@ namespace BPUA.Framework.NFA.BootTests
         /// The bootstrapper initializes global runtime state, so explicit teardown is required
         /// to keep the test suite deterministic and safe for repeated execution.
         /// </summary>
-        public void Dispose()
+        [TestCleanup]
+        public void CleanupTest()
         {
             BPUATestApplicationResetter.ResetSingleton();
         }

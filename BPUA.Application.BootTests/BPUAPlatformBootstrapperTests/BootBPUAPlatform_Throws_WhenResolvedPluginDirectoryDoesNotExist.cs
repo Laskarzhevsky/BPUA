@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -16,7 +16,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// platform cannot discover dynamic use-case assemblies from a missing location and should
         /// not continue in a partially booted state that hides the deployment problem.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task BootBPUAPlatform_Throws_WhenResolvedPluginDirectoryDoesNotExist()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Missing\" }";
@@ -24,12 +24,12 @@ namespace BPUA.Framework.NFA.BootTests
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
 
-            DirectoryNotFoundException exception = await Assert.ThrowsAsync<DirectoryNotFoundException>(async () =>
+            DirectoryNotFoundException exception = await Assert.ThrowsExactlyAsync<DirectoryNotFoundException>(async () =>
             {
                 await bootstrapper.BootBpuaPlatform(scope.RootPath);
             });
 
-            Assert.Contains("Plugins", exception.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.IsTrue(exception.Message.Contains("Plugins", StringComparison.OrdinalIgnoreCase), exception.Message);
         }
     }
 }

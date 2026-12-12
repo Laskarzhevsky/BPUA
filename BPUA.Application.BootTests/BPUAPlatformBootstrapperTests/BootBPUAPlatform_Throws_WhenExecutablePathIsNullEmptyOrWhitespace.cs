@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -17,10 +17,10 @@ namespace BPUA.Framework.NFA.BootTests
         /// a host-startup bug until a later and less understandable failure point.
         /// </summary>
         /// <param name="pathToFolderWithExecutableFile">Invalid executable-root value under test.</param>
-        [Theory]
-        [InlineData(null)]
-        [InlineData("")]
-        [InlineData("   ")]
+        [TestMethod]
+        [DataRow(null)]
+        [DataRow("")]
+        [DataRow("   ")]
         public async Task BootBPUAPlatform_Throws_WhenExecutablePathIsNullEmptyOrWhitespace(string? pathToFolderWithExecutableFile)
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins\" }";
@@ -28,7 +28,7 @@ namespace BPUA.Framework.NFA.BootTests
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();
 
-            await Assert.ThrowsAnyAsync<ArgumentException>(async () =>
+            await Assert.ThrowsAsync<ArgumentException>(async () =>
             {
                 await bootstrapper.BootBpuaPlatform(pathToFolderWithExecutableFile!);
             });

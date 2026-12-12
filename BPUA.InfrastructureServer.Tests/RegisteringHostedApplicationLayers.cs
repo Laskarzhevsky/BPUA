@@ -3,7 +3,7 @@ using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using System.Text;
 
@@ -14,7 +14,7 @@ namespace BPUA.InfrastructureServer.Tests
         /// <summary>
         /// Tests the registration of hosted application layers.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task RegisteringHostedApplicationLayers()
         {
             string buildFolder = Helpers.FindBuildFolder();
@@ -63,7 +63,7 @@ namespace BPUA.InfrastructureServer.Tests
 
             IEnumerable<HostedApplicationLayer> hostedApplicationLayers = bpuaApplication.ServiceRegistry.EnumerateObjectsByType<HostedApplicationLayer>();
             List<HostedApplicationLayer> hostedApplicationLayersList = new List<HostedApplicationLayer>(hostedApplicationLayers);
-            Assert.Equal(4, hostedApplicationLayersList.Count);
+            Assert.AreEqual(4, hostedApplicationLayersList.Count);
 
             bool foundSL = false;
             bool foundBL = false;
@@ -92,15 +92,15 @@ namespace BPUA.InfrastructureServer.Tests
                         break;
                 }
 
-                Assert.Equal("BPUA", hostedApplicationLayer.DomainName);
-                Assert.Equal("InfrastructureServer", hostedApplicationLayer.UseCaseName);
-                Assert.False(hostedApplicationLayer.IsApplicationUseCaseLayer);
+                Assert.AreEqual("BPUA", hostedApplicationLayer.DomainName);
+                Assert.AreEqual("InfrastructureServer", hostedApplicationLayer.UseCaseName);
+                Assert.IsFalse(hostedApplicationLayer.IsApplicationUseCaseLayer);
             }
 
-            Assert.True(foundSL);
-            Assert.True(foundBL);
-            Assert.True(foundDPL);
-            Assert.True(foundDAL);
+            Assert.IsTrue(foundSL);
+            Assert.IsTrue(foundBL);
+            Assert.IsTrue(foundDPL);
+            Assert.IsTrue(foundDAL);
         }
     }
 }

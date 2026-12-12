@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -15,7 +15,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// requiring external use-case assemblies, and that callers can resolve it
         /// through the RouteTransitionContextEventArgs service contract.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task RegistersBuiltInTransitionContextRouter()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"PluginsThatDoNotExistYet\" }";
@@ -31,11 +31,12 @@ namespace BPUA.Framework.NFA.BootTests
             IServiceRegistry serviceRegistry = application.ServiceRegistry;
 
             string routerKey = "RouteTransitionContext/" + typeof(TransitionContextRouter).FullName;
-            Assert.True(serviceRegistry.TryGetRegisteredType(routerKey, out Type registeredRouterType));
-            Assert.Equal(typeof(TransitionContextRouter), registeredRouterType);
+            Assert.IsTrue(serviceRegistry.TryGetRegisteredType(routerKey, out Type registeredRouterType));
+            Assert.AreEqual(typeof(TransitionContextRouter), registeredRouterType);
 
             IBpuaService? router = serviceRegistry.GetBpuaService(typeof(RouteTransitionContextEventArgs));
-            Assert.IsType<TransitionContextRouter>(router);
+            Assert.IsNotNull(router);
+            Assert.AreEqual(typeof(TransitionContextRouter), router.GetType());
             await using (router as IAsyncDisposable)
             {
                 // Resolution is sufficient; executing a transition needs a business context.

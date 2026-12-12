@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using System.Text;
 
@@ -12,7 +12,7 @@ namespace BPUA.Framework.NFA.BootTests
 {
     public partial class HRApplicationLayersLoadingTests
     {
-        [Fact]
+        [TestMethod]
         public async Task LoadHRApplicationAllLogicLayers
             ()
         {
@@ -58,21 +58,21 @@ namespace BPUA.Framework.NFA.BootTests
 
             IBpuaApplication bpuaApplication = BpuaApplication.Instance;
             object? value = null;
-            Assert.True(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_SL", out value));
+            Assert.IsTrue(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_SL", out value));
             HostedApplicationLayer? hostedApplicationLayer = value as HostedApplicationLayer;
-            Assert.NotNull(hostedApplicationLayer);
+            Assert.IsNotNull(hostedApplicationLayer);
 
-            Assert.True(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_BL", out value));
+            Assert.IsTrue(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_BL", out value));
             hostedApplicationLayer = value as HostedApplicationLayer;
-            Assert.NotNull(hostedApplicationLayer);
+            Assert.IsNotNull(hostedApplicationLayer);
 
-            Assert.True(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_DPL", out value));
+            Assert.IsTrue(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_DPL", out value));
             hostedApplicationLayer = value as HostedApplicationLayer;
-            Assert.NotNull(hostedApplicationLayer);
+            Assert.IsNotNull(hostedApplicationLayer);
 
-            Assert.True(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_DAL", out value));
+            Assert.IsTrue(bpuaApplication.ServiceRegistry.TryGetRegisteredObject("HR_Application_DAL", out value));
             hostedApplicationLayer = value as HostedApplicationLayer;
-            Assert.NotNull(hostedApplicationLayer);
+            Assert.IsNotNull(hostedApplicationLayer);
         }
     }
 }

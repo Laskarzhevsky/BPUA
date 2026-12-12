@@ -1,10 +1,10 @@
-using BPUA.Framework.NFA.Boot;
+﻿using BPUA.Framework.NFA.Boot;
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.Bridge.Orchestration;
 
 using BPUA.Framework.Tests.Infrastructure;
 
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BPUA.Framework.NFA.BootTests
 {
@@ -16,7 +16,7 @@ namespace BPUA.Framework.NFA.BootTests
         /// logic layers and orchestration services, so they must already be available before any
         /// dynamic use case activation begins.
         /// </summary>
-        [Fact]
+        [TestMethod]
         public async Task RegistersExpectedStaticAssembliesInServiceRegistry()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins\" }";
@@ -29,10 +29,10 @@ namespace BPUA.Framework.NFA.BootTests
 
             IBpuaApplication application = BpuaApplication.Instance;
             IServiceRegistry serviceRegistry = application.ServiceRegistry;
-            Assert.True(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.FA.BusinessLogic.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
-            Assert.True(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.FA.DataAccessLogic.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
-            Assert.True(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.FA.DataProcessingLogic.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
-            Assert.True(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.Bridge.Orchestration.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
+            Assert.IsTrue(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.FA.BusinessLogic.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
+            Assert.IsTrue(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.FA.DataAccessLogic.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
+            Assert.IsTrue(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.FA.DataProcessingLogic.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
+            Assert.IsTrue(serviceRegistry.HasAssemblyFacet(typeof(BPUA.Framework.Bridge.Orchestration.AssemblyReference).Assembly.FullName!, AssemblyFacet.Services));
         }
     }
 }
