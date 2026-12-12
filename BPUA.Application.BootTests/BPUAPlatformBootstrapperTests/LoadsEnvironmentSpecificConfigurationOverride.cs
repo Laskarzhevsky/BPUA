@@ -19,8 +19,8 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task LoadsEnvironmentSpecificConfigurationOverride()
         {
-            string appSettingsJson = "{\"PluginFolder\": \"Plugins/Base\"}";
-            string environmentSpecificJson = "{\"PluginFolder\": \"Plugins/Tests\"}";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Base\" }";
+            string environmentSpecificJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Tests\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson, "Integration", environmentSpecificJson);
             scope.CreateDirectory(Path.Combine("Plugins", "Tests"));

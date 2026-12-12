@@ -19,7 +19,7 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task BootBPUAPlatform_Throws_WhenCalledMoreThanOnce()
         {
-            string appSettingsJson = """{"PluginFolder": "Plugins"}""";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             scope.CreateDirectory("Plugins");

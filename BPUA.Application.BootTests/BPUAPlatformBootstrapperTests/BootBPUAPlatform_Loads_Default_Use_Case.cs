@@ -15,7 +15,7 @@ namespace BPUA.Framework.NFA.BootTests
         {
             string buildFolder = Helpers.FindBuildFolder();
             string pluginFolderPath = Path.Combine(buildFolder, "PluginFolder");
-            string appSettingsJson = "{ \"PluginFolder\": \"" + Helpers.EscapeJson(pluginFolderPath) + "\" }";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"" + Helpers.EscapeJson(pluginFolderPath) + "\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
 

@@ -20,6 +20,7 @@ namespace BPUA.Framework.NFA.BootTests
             StringBuilder stringBuilder = new StringBuilder();
 
             stringBuilder.AppendLine("{");
+            stringBuilder.AppendLine("  \"HostUrl\": \"http://localhost:5075\",");
             stringBuilder.AppendLine("  \"PluginFolder\": \"" + Helpers.EscapeJson(pluginFolderPath) + "\",");
             stringBuilder.AppendLine("  \"HostedApplicationLayers\":");
             stringBuilder.AppendLine("  [");

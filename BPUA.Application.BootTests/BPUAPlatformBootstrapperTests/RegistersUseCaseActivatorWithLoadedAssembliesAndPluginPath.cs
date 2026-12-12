@@ -20,7 +20,7 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task RegistersUseCaseActivatorWithProcessorsAndPluginPath()
         {
-            string appSettingsJson = "{\"PluginFolder\": \"Plugins\"}";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             scope.CreateDirectory("Plugins");

@@ -86,7 +86,7 @@ namespace BPUA.Framework.Bridge.Orchestration
 
             if (string.IsNullOrWhiteSpace(value))
             {
-                throw new InvalidOperationException("Required configuration value is missing.");
+                throw new InvalidOperationException("Required configuration value is missing: " + key);
             }
 
             return value;

@@ -19,7 +19,7 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task EnvironmentVariableOverridesConfiguredPluginFolder()
         {
-            string appSettingsJson = "{\"PluginFolder\": \"Plugins/Base\"}";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Base\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             scope.SetEnvironmentVariable("PluginFolder", "Plugins/EnvOverride");

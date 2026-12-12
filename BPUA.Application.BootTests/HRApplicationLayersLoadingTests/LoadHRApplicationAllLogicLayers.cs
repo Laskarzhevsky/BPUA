@@ -21,6 +21,7 @@ namespace BPUA.Framework.NFA.BootTests
             StringBuilder stringBuilder = new StringBuilder();
 
             stringBuilder.AppendLine("{");
+            stringBuilder.AppendLine("  \"HostUrl\": \"http://localhost:5075\",");
             stringBuilder.AppendLine("  \"PluginFolder\": \"" + Helpers.EscapeJson(pluginFolderPath) + "\",");
             stringBuilder.AppendLine("  \"HostedApplicationLayers\":");
             stringBuilder.AppendLine("  [");
@@ -33,17 +34,17 @@ namespace BPUA.Framework.NFA.BootTests
             stringBuilder.AppendLine("    {");
             stringBuilder.AppendLine("      \"DomainName\": \"HR\",");
             stringBuilder.AppendLine("      \"UseCaseName\": \"Application\",");
-            stringBuilder.AppendLine("      \"ApplicationLayerName\": \"BL\",");
+            stringBuilder.AppendLine("      \"ApplicationLayerName\": \"BL\"");
             stringBuilder.AppendLine("    },");
             stringBuilder.AppendLine("    {");
             stringBuilder.AppendLine("      \"DomainName\": \"HR\",");
             stringBuilder.AppendLine("      \"UseCaseName\": \"Application\",");
-            stringBuilder.AppendLine("      \"ApplicationLayerName\": \"DPL\",");
+            stringBuilder.AppendLine("      \"ApplicationLayerName\": \"DPL\"");
             stringBuilder.AppendLine("    },");
             stringBuilder.AppendLine("    {");
             stringBuilder.AppendLine("      \"DomainName\": \"HR\",");
             stringBuilder.AppendLine("      \"UseCaseName\": \"Application\",");
-            stringBuilder.AppendLine("      \"ApplicationLayerName\": \"DAL\",");
+            stringBuilder.AppendLine("      \"ApplicationLayerName\": \"DAL\"");
             stringBuilder.AppendLine("    }");
             stringBuilder.AppendLine("  ]");
             stringBuilder.AppendLine("}");

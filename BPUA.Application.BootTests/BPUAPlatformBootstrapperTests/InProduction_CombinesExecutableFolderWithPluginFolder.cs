@@ -19,10 +19,11 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task InProduction_CombinesExecutableFolderWithPluginFolder()
         {
-            string appSettingsJson = "{\"PluginFolder\": \"Plugins\\\\Runtime\"}";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Runtime\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             string executableRoot = scope.CreateDirectory("ExecutableRoot");
+            File.Copy(Path.Combine(scope.RootPath, "appsettings.json"), Path.Combine(executableRoot, "appsettings.json"));
             Directory.CreateDirectory(Path.Combine(executableRoot, "Plugins", "Runtime"));
 
             BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();

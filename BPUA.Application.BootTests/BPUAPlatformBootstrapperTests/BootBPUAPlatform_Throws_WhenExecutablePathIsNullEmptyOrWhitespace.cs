@@ -23,7 +23,7 @@ namespace BPUA.Framework.NFA.BootTests
         [InlineData("   ")]
         public async Task BootBPUAPlatform_Throws_WhenExecutablePathIsNullEmptyOrWhitespace(string? pathToFolderWithExecutableFile)
         {
-            string appSettingsJson = """{"PluginFolder": "Plugins"}""";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();

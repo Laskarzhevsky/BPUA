@@ -19,7 +19,7 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task BootBPUAPlatform_Throws_WhenResolvedPluginDirectoryDoesNotExist()
         {
-            string appSettingsJson = """{"PluginFolder": "Plugins/Missing"}""";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/Missing\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             BpuaPlatformBootstrapper bootstrapper = new BpuaPlatformBootstrapper();

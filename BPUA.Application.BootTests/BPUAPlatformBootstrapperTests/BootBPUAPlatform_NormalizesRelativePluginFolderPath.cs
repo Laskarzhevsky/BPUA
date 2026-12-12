@@ -19,7 +19,7 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task BootBPUAPlatform_NormalizesRelativePluginFolderPath()
         {
-            string appSettingsJson = """{"PluginFolder": "./Plugins/../Plugins/Normalized"}""";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"./Plugins/../Plugins/Normalized\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             scope.CreateDirectory(Path.Combine("Plugins", "Normalized"));

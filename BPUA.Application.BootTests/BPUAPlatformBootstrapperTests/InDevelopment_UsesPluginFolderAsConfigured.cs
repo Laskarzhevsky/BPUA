@@ -20,7 +20,7 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task InDevelopment_UsesPluginFolderAsConfigured()
         {
-            string appSettingsJson = "{\"PluginFolder\": \"Plugins/DevRoot\"}";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/DevRoot\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
             scope.CreateDirectory(Path.Combine("Plugins", "DevRoot"));

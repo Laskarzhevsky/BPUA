@@ -19,7 +19,7 @@ namespace BPUA.Framework.NFA.BootTests
         [Fact]
         public async Task BootBPUAPlatform_WhenEnvironmentSpecificSettingsFileIsMissing_UsesBaseConfiguration()
         {
-            string appSettingsJson = """{"PluginFolder": "Plugins/BaseOnly"}""";
+            string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"Plugins/BaseOnly\" }";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson, "Staging");
             scope.CreateDirectory(Path.Combine("Plugins", "BaseOnly"));
