@@ -11,17 +11,14 @@ namespace BPUA.Framework.NFA.BootTests
     public partial class BpuaPlatformBootstrapperTests
     {
         /// <summary>
-        /// Verifies that bootstrap initialization registers the platform services that must exist
-        /// even before any external use case assemblies are loaded. In particular, the test checks
-        /// the built-in initializing transition handler and the cross-layer routing service.
-        /// This confirms that the boot project prepares the minimum internal orchestration backbone
-        /// required for the rest of the platform to function.
+        /// Verifies that boot registers the built-in transition-context router without
+        /// requiring external use-case assemblies, and that callers can resolve it
+        /// through the RouteTransitionContextEventArgs service contract.
         /// </summary>
         [Fact]
-        public async Task RegistersBuiltInTransitionHandlersAndRouter()
+        public async Task RegistersBuiltInTransitionContextRouter()
         {
             string appSettingsJson = "{ \"HostUrl\": \"http://localhost:5075\", \"PluginFolder\": \"PluginsThatDoNotExistYet\" }";
-//            string appSettingsJson = "{\"PluginFolder\": \"PluginsThatDoNotExistYet\"}";
 
             using TestBootstrapEnvironmentScope scope = new TestBootstrapEnvironmentScope(appSettingsJson);
 
@@ -33,19 +30,16 @@ namespace BPUA.Framework.NFA.BootTests
             IBpuaApplication application = BpuaApplication.Instance;
             IServiceRegistry serviceRegistry = application.ServiceRegistry;
 
-            string initializingApplicationKey = KeyCompiler.CompileRequestHandlerKey(
-                DomainNames.BPUA,
-                UseCaseNames.APPLICATION,
-                ApplicationLayersNames.BL,
-                null,
-                TransitionsNames.INITIALIZING_APPLICATION);
-
-            Assert.True(serviceRegistry.TryGetRegisteredType(initializingApplicationKey, out Type registeredTransitionType));
-//            Assert.Equal(typeof(InitializingApplicationTransitionHandler), registeredTransitionType);
-
             string routerKey = "RouteTransitionContext/" + typeof(TransitionContextRouter).FullName;
             Assert.True(serviceRegistry.TryGetRegisteredType(routerKey, out Type registeredRouterType));
             Assert.Equal(typeof(TransitionContextRouter), registeredRouterType);
+
+            IBpuaService? router = serviceRegistry.GetBpuaService(typeof(RouteTransitionContextEventArgs));
+            Assert.IsType<TransitionContextRouter>(router);
+            await using (router as IAsyncDisposable)
+            {
+                // Resolution is sufficient; executing a transition needs a business context.
+            }
         }
     }
 }

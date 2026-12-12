@@ -7,7 +7,7 @@ namespace BPUA.Account.SL
     /// Provides functionality of the state handler for "WaitingForPasswordReset" state of the account use case in the state logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public class WaitingForPasswordResetStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler
+    public partial class WaitingForPasswordResetStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler
     {
         #region Identification
         /// <summary>

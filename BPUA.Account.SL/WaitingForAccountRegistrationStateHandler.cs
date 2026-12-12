@@ -4,10 +4,10 @@
 namespace BPUA.Account.SL
 {
     /// <summary>
-    /// Provides functionality of the state handler for "Registered" state of the account use case in the state logic application layer
+    /// Provides functionality of the state handler for "WaitingForAccountRegistration" state of the account use case in the state logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public class RegisteredStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler
+    public partial class WaitingForAccountRegistrationStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler
     {
         #region Identification
         /// <summary>
@@ -17,7 +17,7 @@ namespace BPUA.Account.SL
         {
             get
             {
-                return KeyCompiler.CompileStateHandlerKey(BPUA.Account.Contracts.SL.BpuIdentifiers.Registered);
+                return KeyCompiler.CompileStateHandlerKey(BPUA.Account.Contracts.SL.BpuIdentifiers.WaitingForAccountRegistration);
             }
         }
         #endregion
@@ -26,7 +26,7 @@ namespace BPUA.Account.SL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public RegisteredStateHandler() : base(ServiceKey)
+        public WaitingForAccountRegistrationStateHandler() : base(ServiceKey)
         {
         }
         #endregion

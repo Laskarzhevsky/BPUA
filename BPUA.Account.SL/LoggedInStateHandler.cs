@@ -4,10 +4,10 @@
 namespace BPUA.Account.SL
 {
     /// <summary>
-    /// Provides functionality of the state handler for "WaitingForPasswordChange" state of the account use case in the state logic application layer
+    /// Provides functionality of the state handler for "LoggedIn" state of the account use case in the state logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public class WaitingForPasswordChangeStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler
+    public partial class LoggedInStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler
     {
         #region Identification
         /// <summary>
@@ -17,7 +17,7 @@ namespace BPUA.Account.SL
         {
             get
             {
-                return KeyCompiler.CompileStateHandlerKey(BPUA.Account.Contracts.SL.BpuIdentifiers.WaitingForPasswordChange);
+                return KeyCompiler.CompileStateHandlerKey(BPUA.Account.Contracts.SL.BpuIdentifiers.LoggedIn);
             }
         }
         #endregion
@@ -26,7 +26,7 @@ namespace BPUA.Account.SL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public WaitingForPasswordChangeStateHandler() : base(ServiceKey)
+        public LoggedInStateHandler() : base(ServiceKey)
         {
         }
         #endregion
