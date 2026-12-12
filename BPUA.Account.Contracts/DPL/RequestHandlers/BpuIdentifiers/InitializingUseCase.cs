@@ -1,6 +1,6 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Account.Contracts.DPL.RequestHandlers
+namespace BPUA.Account.Contracts.DPL
 {
     /// <summary>
     /// Defines InitializingUseCase BPU identifier

@@ -19,7 +19,7 @@ namespace BPUA.Account.RequestRouteHandlers
         {
             get
             {
-                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.TransitionsNames.SWITCHING_TO_ACCOUNT_REGISTRATION, BPUA.Account.Contracts.DPL.RequestHandlers.BpuIdentifiers.SwitchingToAccountRegistration);
+                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.TransitionsNames.SWITCHING_TO_ACCOUNT_REGISTRATION, BPUA.Account.Contracts.DPL.BpuIdentifiers.SwitchingToAccountRegistration);
             }
         }
         #endregion
@@ -30,7 +30,7 @@ namespace BPUA.Account.RequestRouteHandlers
         /// </summary>
         public SwitchingToAccountRegistration_DPL() : base(RequestRouteKey)
         {
-            TargetRequestHandlerBpuIdentifier = BPUA.Account.Contracts.DAL.RequestHandlers.BpuIdentifiers.SwitchingToAccountRegistration;
+            TargetRequestHandlerBpuIdentifier = BPUA.Account.Contracts.DAL.BpuIdentifiers.SwitchingToAccountRegistration;
         }
         #endregion
 

@@ -1,17 +1,17 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Account.Contracts.BL.RequestHandlers
+namespace BPUA.Account.Contracts.BL
 {
     /// <summary>
-    /// Defines SwitchingToPasswordChange BPU identifier
+    /// Defines SwitchingToPasswordReset BPU identifier
     /// </summary>
     public static partial class BpuIdentifiers
     {
         #region Public Properties
         /// <summary>
-        /// Gets SwitchingToPasswordChange BPU identifier
+        /// Gets SwitchingToPasswordReset BPU identifier
         /// </summary>
-        public static IBpuIdentifier SwitchingToPasswordChange
+        public static IBpuIdentifier SwitchingToPasswordReset
         {
             get
             {
@@ -20,7 +20,7 @@ namespace BPUA.Account.Contracts.BL.RequestHandlers
                 bpuIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
                 bpuIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
                 bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
-                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.SWITCHING_TO_PASSWORD_CHANGE;
+                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.SWITCHING_TO_PASSWORD_RESET;
                 
                 return bpuIdentifier;
             }

@@ -17,7 +17,7 @@ namespace BPUA.Account.SL
         {
             get
             {
-                return KeyCompiler.CompileStateHandlerKey(BPUA.Account.Contracts.SL.StateHandlers.BpuIdentifiers.Initial);
+                return KeyCompiler.CompileStateHandlerKey(BPUA.Account.Contracts.SL.BpuIdentifiers.Initial);
             }
         }
         #endregion

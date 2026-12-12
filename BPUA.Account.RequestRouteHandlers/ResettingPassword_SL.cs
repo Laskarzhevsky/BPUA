@@ -19,7 +19,7 @@ namespace BPUA.Account.RequestRouteHandlers
         {
             get
             {
-                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.TransitionsNames.RESETTING_PASSWORD, BPUA.Account.Contracts.SL.StateHandlers.BpuIdentifiers.WaitingForPasswordReset);
+                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.TransitionsNames.RESETTING_PASSWORD, BPUA.Account.Contracts.SL.BpuIdentifiers.WaitingForPasswordReset);
             }
         }
         #endregion
@@ -30,7 +30,7 @@ namespace BPUA.Account.RequestRouteHandlers
         /// </summary>
         public ResettingPassword_SL() : base(RequestRouteKey)
         {
-            TargetRequestHandlerBpuIdentifier = BPUA.Account.Contracts.BL.RequestHandlers.BpuIdentifiers.ResettingPassword;
+            TargetRequestHandlerBpuIdentifier = BPUA.Account.Contracts.BL.BpuIdentifiers.ResettingPassword;
         }
         #endregion
 

@@ -1,6 +1,6 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Account.Contracts.SL.StateHandlers
+namespace BPUA.Account.Contracts.SL
 {
     /// <summary>
     /// Defines LoggedIn BPU identifier

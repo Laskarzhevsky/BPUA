@@ -3,22 +3,12 @@
     /// <summary>
     /// Defines request names
     /// </summary>
-    public class RequestNames
+    public class RequestNames : TransitionsNames
     {
         /// <summary>
         /// Defines any request name
         /// </summary>
         public static string ANY = "*";
-
-        /// <summary>
-        /// Initializing application request name
-        /// </summary>
-        public static string INITIALIZING_APPLICATION = "InitializingApplication";
-
-        /// <summary>
-        /// Initializing use case request name
-        /// </summary>
-        public static string INITIALIZING_USE_CASE = "InitializingUseCase";
 
         /// <summary>
         /// Send request to application next layer

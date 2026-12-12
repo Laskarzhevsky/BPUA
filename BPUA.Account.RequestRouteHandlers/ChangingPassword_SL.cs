@@ -19,7 +19,7 @@ namespace BPUA.Account.RequestRouteHandlers
         {
             get
             {
-                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.TransitionsNames.CHANGING_PASSWORD, BPUA.Account.Contracts.SL.StateHandlers.BpuIdentifiers.WaitingForPasswordChange);
+                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.TransitionsNames.CHANGING_PASSWORD, BPUA.Account.Contracts.SL.BpuIdentifiers.WaitingForPasswordChange);
             }
         }
         #endregion
@@ -30,7 +30,7 @@ namespace BPUA.Account.RequestRouteHandlers
         /// </summary>
         public ChangingPassword_SL() : base(RequestRouteKey)
         {
-            TargetRequestHandlerBpuIdentifier = BPUA.Account.Contracts.BL.RequestHandlers.BpuIdentifiers.ChangingPassword;
+            TargetRequestHandlerBpuIdentifier = BPUA.Account.Contracts.BL.BpuIdentifiers.ChangingPassword;
         }
         #endregion
 

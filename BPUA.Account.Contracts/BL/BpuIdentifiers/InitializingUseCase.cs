@@ -1,17 +1,17 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Account.Contracts.BL.RequestHandlers
+namespace BPUA.Account.Contracts.BL
 {
     /// <summary>
-    /// Defines ResettingPassword BPU identifier
+    /// Defines InitializingUseCase BPU identifier
     /// </summary>
     public static partial class BpuIdentifiers
     {
         #region Public Properties
         /// <summary>
-        /// Gets ResettingPassword BPU identifier
+        /// Gets InitializingUseCase BPU identifier
         /// </summary>
-        public static IBpuIdentifier ResettingPassword
+        public static IBpuIdentifier InitializingUseCase
         {
             get
             {
@@ -20,7 +20,7 @@ namespace BPUA.Account.Contracts.BL.RequestHandlers
                 bpuIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
                 bpuIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
                 bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
-                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.RESETTING_PASSWORD;
+                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.INITIALIZING_USE_CASE;
                 
                 return bpuIdentifier;
             }

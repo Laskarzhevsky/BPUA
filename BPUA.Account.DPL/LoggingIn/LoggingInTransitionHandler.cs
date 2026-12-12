@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 namespace BPUA.Account.DPL
 {
     /// <summary>
-    /// Provides functionality of the transition handler for "Logging In" transition of the account use case in the business logic application layer
+    /// Provides functionality of the transition handler for the "LoggingIn" transition of the account use case in the data processing logic application layer
     /// </summary>
     [RegisterAsBpuaService]
     public partial class LoggingInTransitionHandler : BPUA.Framework.FA.DataProcessingLogic.DataProcessingLogicRequestHandler
@@ -18,7 +18,7 @@ namespace BPUA.Account.DPL
         {
             get
             {
-                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.DPL.RequestHandlers.BpuIdentifiers.LoggingIn);
+                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.DPL.BpuIdentifiers.LoggingIn);
             }
         }
         #endregion

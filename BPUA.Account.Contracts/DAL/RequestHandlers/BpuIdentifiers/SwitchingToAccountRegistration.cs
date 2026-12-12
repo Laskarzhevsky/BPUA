@@ -1,6 +1,6 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Account.Contracts.DAL.RequestHandlers
+namespace BPUA.Account.Contracts.DAL
 {
     /// <summary>
     /// Defines SwitchingToAccountRegistration BPU identifier

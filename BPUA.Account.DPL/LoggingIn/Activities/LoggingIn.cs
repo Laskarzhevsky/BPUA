@@ -5,17 +5,17 @@ using System.Threading.Tasks;
 namespace BPUA.Account.DPL
 {
     /// <summary>
-    /// InitializingUseCase request handler
+    /// Provides functionality of the transition handler for the "LoggingIn" transition of the account use case in the data processing logic application layer
     /// </summary>
     public partial class LoggingInTransitionHandler
     {
         #region Private Methods
         /// <summary>
-        /// Initializes use case
+        /// Logging in request
         /// </summary>
         async Task LoggingIn()
         {
-            await RaiseServiceRequestEventAsync(TransitionsNames.LOGGING_IN);
+            await RaiseServiceRequestEventAsync(RequestNames.LOGGING_IN);
         }
         #endregion
     }

@@ -1,17 +1,17 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 
-namespace BPUA.Account.Contracts.BL.RequestHandlers
+namespace BPUA.Account.Contracts.BL
 {
     /// <summary>
-    /// Defines SwitchingToAccountRegistration BPU identifier
+    /// Defines LoggingIn BPU identifier
     /// </summary>
     public static partial class BpuIdentifiers
     {
         #region Public Properties
         /// <summary>
-        /// Gets SwitchingToAccountRegistration BPU identifier
+        /// Gets LoggingIn BPU identifier
         /// </summary>
-        public static IBpuIdentifier SwitchingToAccountRegistration
+        public static IBpuIdentifier LoggingIn
         {
             get
             {
@@ -20,7 +20,7 @@ namespace BPUA.Account.Contracts.BL.RequestHandlers
                 bpuIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
                 bpuIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
                 bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
-                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.SWITCHING_TO_ACCOUNT_REGISTRATION;
+                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.LOGGING_IN;
                 
                 return bpuIdentifier;
             }
