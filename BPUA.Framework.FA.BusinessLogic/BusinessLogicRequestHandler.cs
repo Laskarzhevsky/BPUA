@@ -1,6 +1,10 @@
 ﻿using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.FA.ProcessComponents;
 
+using PocoDataSet.IData;
+
+using System.Threading.Tasks;
+
 namespace BPUA.Framework.FA.BusinessLogic
 {
     /// <summary>
@@ -22,6 +26,28 @@ namespace BPUA.Framework.FA.BusinessLogic
         /// <param name="requestHandlerKey">Request handler key</param>
         public BusinessLogicRequestHandler(string requestHandlerKey) : base(requestHandlerKey)
         {
+        }
+        #endregion
+
+        #region Overridden Methods
+        /// <summary>
+        /// Handles request
+        /// </summary>
+        /// <param name="requestTransitionContext">Request transition context</param>
+        /// <returns>Response transition context</returns>
+        public override async Task<IDataSet?> HandleRequestAsync(IDataSet? requestTransitionContext)
+        {
+            RequestTransitionContext = requestTransitionContext;
+            ResponseTransitionContext = requestTransitionContext;
+            if (requestTransitionContext == null)
+            {
+                return ResponseTransitionContext;
+            }
+
+            ProcessRequest();
+            await ProcessRequestAsync();
+            FinalizeTransitionContextProcessing();
+            return ResponseTransitionContext;
         }
         #endregion
 

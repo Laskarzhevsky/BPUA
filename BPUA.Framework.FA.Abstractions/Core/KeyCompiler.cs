@@ -188,7 +188,13 @@
         /// <returns>Compiled request route key</returns>
         public static string CompileRequestRouteKey(string requestName, IBpuIdentifier bpuIdentifier)
         {
-            return $"{requestName}_{bpuIdentifier.DomainName}_{bpuIdentifier.UseCaseName}_{bpuIdentifier.ApplicationLayerName}_{bpuIdentifier.StateName}_{bpuIdentifier.TransitionName}";
+            string requestRouteKey = $"{requestName}_{bpuIdentifier.DomainName}_{bpuIdentifier.UseCaseName}_{bpuIdentifier.ApplicationLayerName}_{bpuIdentifier.StateName}";
+            if (!string.IsNullOrWhiteSpace(bpuIdentifier.TransitionName))
+            {
+                requestRouteKey = requestRouteKey + $"_{bpuIdentifier.TransitionName}";
+            }
+
+            return requestRouteKey;
         }
 
         /// <summary>
@@ -198,7 +204,13 @@
         /// <returns>Compiled request route key</returns>
         public static string CompileRequestRouteKey(IBpuIdentifier bpuIdentifier)
         {
-            return $"{bpuIdentifier.RequestName}_{bpuIdentifier.DomainName}_{bpuIdentifier.UseCaseName}_{bpuIdentifier.ApplicationLayerName}_{bpuIdentifier.StateName}_{bpuIdentifier.TransitionName}";
+            string requestRouteKey = $"{bpuIdentifier.RequestName}_{bpuIdentifier.DomainName}_{bpuIdentifier.UseCaseName}_{bpuIdentifier.ApplicationLayerName}_{bpuIdentifier.StateName}";
+            if(!string.IsNullOrWhiteSpace(bpuIdentifier.TransitionName))
+            {
+                requestRouteKey = requestRouteKey + $"_{bpuIdentifier.TransitionName}";
+            }
+
+            return requestRouteKey;
         }
 
         /// <summary>

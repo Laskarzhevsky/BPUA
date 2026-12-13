@@ -81,7 +81,13 @@
         /// <returns>String representation of BPU identifier</returns>
         public override string? ToString()
         {
-            return $"DomainName: {DomainName}, UseCaseName: {UseCaseName}, ApplicationLayerName: {ApplicationLayerName}, StateName: {StateName}, TransitionName: {TransitionName}";
+            string key = $"{DomainName}_{UseCaseName}_{ApplicationLayerName}_{StateName}";
+            if (!string.IsNullOrEmpty(TransitionName))
+            {
+                key = key + $"_{TransitionName}";
+            }
+
+            return key;
         }
         #endregion
 

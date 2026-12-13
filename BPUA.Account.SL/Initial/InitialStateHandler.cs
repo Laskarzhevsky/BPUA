@@ -1,5 +1,7 @@
 ﻿using BPUA.Framework.FA.Abstractions;
+using BPUA.Framework.FA.PocoDataSetExtensions;
 
+using System;
 using System.Threading.Tasks;
 
 
@@ -30,6 +32,25 @@ namespace BPUA.Account.SL
         /// </summary>
         public InitialStateHandler() : base(ServiceKey)
         {
+        }
+        #endregion
+
+        #region Overridden Methods
+        /// <summary>
+        /// Processes request asynchronously
+        /// </summary>
+        protected override async Task ProcessRequestAsync()
+        {
+            IRequestMetadata? requestMetadata = RequestTransitionContext.GetCurrentRequestMetadata();
+            if (requestMetadata == null)
+            {
+                throw new InvalidOperationException("Request metadata is not available in the current request context.");
+            }
+
+            if (requestMetadata.TransitionName == BPUA.Account.Contracts.TransitionsNames.SWITCHING_TO_ACCOUNT_REGISTRATION)
+            {
+                await SwitchingToAccountRegistration();
+            }
         }
         #endregion
 

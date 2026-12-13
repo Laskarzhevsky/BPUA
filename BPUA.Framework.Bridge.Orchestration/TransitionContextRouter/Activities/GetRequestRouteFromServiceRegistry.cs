@@ -17,9 +17,17 @@ namespace BPUA.Framework.Bridge.Orchestration
         {
             Type? requestRouteType = null;
             BpuaApplication!.ServiceRegistry.TryGetRegisteredRequestRouteType(BpuIdentifier, out requestRouteType);
+            string? cachedRequestName = BpuIdentifier.RequestName;
             if (requestRouteType == null)
             {
                 BpuIdentifier.RequestName = BPUA.Framework.FA.Abstractions.RequestNames.ANY;
+                BpuaApplication!.ServiceRegistry.TryGetRegisteredRequestRouteType(BpuIdentifier, out requestRouteType);
+            }
+
+            if (requestRouteType == null)
+            {
+                BpuIdentifier.RequestName = cachedRequestName;
+                BpuIdentifier.TransitionName = null;
                 BpuaApplication!.ServiceRegistry.TryGetRegisteredRequestRouteType(BpuIdentifier, out requestRouteType);
             }
 

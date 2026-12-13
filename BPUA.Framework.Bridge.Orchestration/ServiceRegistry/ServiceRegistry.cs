@@ -264,12 +264,12 @@ namespace BPUA.Framework.Bridge.Orchestration
                     {
                         continue;
                     }
-
+/*
                     if (!IsDefaultTransition(pair.Value))
                     {
                         continue;
                     }
-
+*/
                     if (found != null)
                     {
                         throw new InvalidOperationException(

@@ -31,6 +31,28 @@ namespace BPUA.Framework.FA.Abstractions
         /// </summary>
         /// <param name="bpuaServicekey">BPUA service key</param>
         /// <returns>BPUA service</returns>
+        public static async Task<IBpuaService?> GetBpuaServiceAsync(IBpuIdentifier bpuIdentifier)
+        {
+            UseCaseActivationResult useCaseActivationResult = await Instance.ActivateUseCaseAsync(bpuIdentifier);
+            if (useCaseActivationResult.Succeeded)
+            {
+                string? bpuaServicekey = bpuIdentifier.ToString();
+                if (string.IsNullOrEmpty(bpuaServicekey))
+                {
+                    throw new ArgumentException("BPUA service key cannot be null or empty.", nameof(bpuIdentifier));
+                }
+
+                return Instance.GetRequestHandler(bpuaServicekey);
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Gets BPUA service
+        /// </summary>
+        /// <param name="bpuaServicekey">BPUA service key</param>
+        /// <returns>BPUA service</returns>
         public static async Task<IBpuaService?> GetBpuaServiceAsync(string? bpuaServicekey)
         {
             if (string.IsNullOrEmpty(bpuaServicekey))
@@ -40,13 +62,8 @@ namespace BPUA.Framework.FA.Abstractions
 
             bpuaServicekey = bpuaServicekey.Trim('/');
             IBpuIdentifier bpuIdentifier = new BpuIdentifier(bpuaServicekey);
-            UseCaseActivationResult useCaseActivationResult = await Instance.ActivateUseCaseAsync(bpuIdentifier);
-            if (useCaseActivationResult.Succeeded)
-            {
-                return Instance.GetRequestHandler(bpuaServicekey);
-            }
 
-            return null;
+            return await GetBpuaServiceAsync(bpuIdentifier);    
         }
 
         /// <summary>

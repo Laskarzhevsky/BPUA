@@ -30,21 +30,22 @@
     <Project Path="S:/VSTS/BPUA/BPUA.Framework.NFA.Abstractions/BPUA.Framework.NFA.Abstractions.csproj" />
     <Project Path="S:/VSTS/BPUA/BPUA.Framework.NFA.Boot/BPUA.Framework.NFA.Boot.csproj" />
   </Folder>
-  <Folder Name="/Solution Items/">
-    <File Path="SharedBuildSettings.props" />
-  </Folder>
-  <Folder Name="/xUnitTesting/">
+  <Folder Name="/FrameworkTests/">
+    <Project Path="BPUA.Account.Tests/BPUA.Account.Tests.csproj" Id="fce09d30-ac62-4207-a34c-dfe8d21c914b" />
     <Project Path="S:/VSTS/BPUA/BPUA.Application.BootTests/BPUA.Application.BootTests.csproj" />
     <Project Path="S:/VSTS/BPUA/BPUA.Framework.Tests.Infrastructure/BPUA.Framework.Tests.Infrastructure.csproj" Id="d1726330-baea-49c8-8108-248a9f4f3529" />
     <Project Path="S:/VSTS/BPUA/BPUA.InfrastructureServer.Tests/BPUA.InfrastructureServer.Tests.csproj" Id="a5a3d3a6-8553-4923-bdc3-aec25050892e" />
   </Folder>
-  <Folder Name="/xUnitTesting/BPUAApplicationBootTestsDependencies/">
+  <Folder Name="/FrameworkTests/BPUAApplicationBootTestsDependencies/">
     <Project Path="BPUA.Account.RequestRouteHandlers/BPUA.Account.RequestRouteHandlers.csproj" Id="a7ebd7ff-e868-46e5-9f1f-a3b433975197" />
     <Project Path="S:/VSTS/BPUA/BPUA.Account.BL/BPUA.Account.BL.csproj" />
     <Project Path="S:/VSTS/BPUA/BPUA.Account.Contracts/BPUA.Account.Contracts.csproj" />
     <Project Path="S:/VSTS/BPUA/BPUA.Account.DAL/BPUA.Account.DAL.csproj" />
     <Project Path="S:/VSTS/BPUA/BPUA.Account.DPL/BPUA.Account.DPL.csproj" />
     <Project Path="S:/VSTS/BPUA/BPUA.Account.SL/BPUA.Account.SL.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="SharedBuildSettings.props" />
   </Folder>
   <Project Path="S:/VSTS/PocoDataSet/PocoDataSet.Data/PocoDataSet.Data.csproj" />
   <Project Path="S:/VSTS/PocoDataSet/PocoDataSet.Extensions/PocoDataSet.Extensions.csproj" />
