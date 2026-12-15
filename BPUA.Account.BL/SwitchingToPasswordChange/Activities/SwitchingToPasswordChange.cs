@@ -1,4 +1,4 @@
-﻿using BPUA.Account.Contracts;
+﻿using BPUA.Account.Contracts.BL;
 
 using System.Threading.Tasks;
 

@@ -8,6 +8,6 @@
         /// <summary>
         /// Account use case name
         /// </summary>
-        public static string ACCOUNT = "Account";
+        public const string ACCOUNT = "Account";
     }
 }

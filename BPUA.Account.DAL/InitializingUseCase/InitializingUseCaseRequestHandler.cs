@@ -8,17 +8,17 @@ namespace BPUA.Account.DAL
     /// Provides functionality of the transition handler for the "InitializingUseCase" transition of the account use case in the data access logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class InitializingUseCaseRequestHandler : BPUA.Framework.FA.DataAccessLogic.DataAccessLogicRequestHandler
+    public partial class InitializingUseCaseRequestHandler : BPUA.Framework.FA.DataAccessLogic.DataAccessLogicRequestHandler, IBpuService
     {
         #region Identification
         /// <summary>
-        /// Gets service key
+        /// Gets the contract BPU identifier the handler implements
         /// </summary>
-        public static string ServiceKey
+        public static IBpuIdentifier ServiceIdentifier
         {
             get
             {
-                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.DAL.BpuIdentifiers.InitializingUseCase);
+                return BPUA.Account.Contracts.DAL.BpuIdentifiers.InitializingUseCase;
             }
         }
         #endregion
@@ -27,7 +27,7 @@ namespace BPUA.Account.DAL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public InitializingUseCaseRequestHandler() : base(ServiceKey)
+        public InitializingUseCaseRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
         }
         #endregion

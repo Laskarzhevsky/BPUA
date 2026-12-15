@@ -19,7 +19,7 @@ namespace BPUA.Account.RequestRouteHandlers
         {
             get
             {
-                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.TransitionsNames.SWITCHING_TO_ACCOUNT_REGISTRATION, BPUA.Account.Contracts.SL.BpuIdentifiers.Initial);
+                return KeyCompiler.CompileRequestRouteKey(BPUA.Account.Contracts.SL.RequestNames.SWITCHING_TO_ACCOUNT_REGISTRATION, BPUA.Account.Contracts.SL.BpuIdentifiers.Initial);
             }
         }
         #endregion

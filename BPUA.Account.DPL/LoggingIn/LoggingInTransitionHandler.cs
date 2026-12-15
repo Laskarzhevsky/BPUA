@@ -8,17 +8,17 @@ namespace BPUA.Account.DPL
     /// Provides functionality of the transition handler for the "LoggingIn" transition of the account use case in the data processing logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class LoggingInTransitionHandler : BPUA.Framework.FA.DataProcessingLogic.DataProcessingLogicRequestHandler
+    public partial class LoggingInTransitionHandler : BPUA.Framework.FA.DataProcessingLogic.DataProcessingLogicRequestHandler, IBpuService
     {
         #region Identification
         /// <summary>
-        /// Gets service key
+        /// Gets the contract BPU identifier the handler implements
         /// </summary>
-        public static string ServiceKey
+        public static IBpuIdentifier ServiceIdentifier
         {
             get
             {
-                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.DPL.BpuIdentifiers.LoggingIn);
+                return BPUA.Account.Contracts.DPL.BpuIdentifiers.LoggingIn;
             }
         }
         #endregion
@@ -27,7 +27,7 @@ namespace BPUA.Account.DPL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public LoggingInTransitionHandler() : base(ServiceKey)
+        public LoggingInTransitionHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
         }
         #endregion

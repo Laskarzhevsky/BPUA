@@ -8,17 +8,17 @@ namespace BPUA.Account.DPL
     /// Provides functionality of the transition handler for the "SwitchingToPasswordReset" transition of the account use case in the data processing logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class SwitchingToPasswordResetRequestHandler : BPUA.Framework.FA.DataProcessingLogic.DataProcessingLogicRequestHandler
+    public partial class SwitchingToPasswordResetRequestHandler : BPUA.Framework.FA.DataProcessingLogic.DataProcessingLogicRequestHandler, IBpuService
     {
         #region Identification
         /// <summary>
-        /// Gets service key
+        /// Gets the contract BPU identifier the handler implements
         /// </summary>
-        public static string ServiceKey
+        public static IBpuIdentifier ServiceIdentifier
         {
             get
             {
-                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.DPL.BpuIdentifiers.SwitchingToPasswordReset);
+                return BPUA.Account.Contracts.DPL.BpuIdentifiers.SwitchingToPasswordReset;
             }
         }
         #endregion
@@ -27,7 +27,7 @@ namespace BPUA.Account.DPL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public SwitchingToPasswordResetRequestHandler() : base(ServiceKey)
+        public SwitchingToPasswordResetRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
         }
         #endregion

@@ -7,6 +7,21 @@
     {
         #region Public Methods
         /// <summary>
+        /// Compiles the key of a BPU service from its contract BPU identifier: the state handler key when the identifier names no transition, otherwise the request handler key
+        /// </summary>
+        /// <param name="bpuIdentifier">Contract BPU identifier</param>
+        /// <returns>Compiled service key</returns>
+        public static string CompileServiceKey(IBpuIdentifier bpuIdentifier)
+        {
+            if (string.IsNullOrEmpty(bpuIdentifier.TransitionName))
+            {
+                return CompileStateHandlerKey(bpuIdentifier);
+            }
+
+            return CompileRequestHandlerKey(bpuIdentifier);
+        }
+
+        /// <summary>
         /// Compiles request handler key
         /// </summary>
         /// <param name="domainName">Domain name</param>

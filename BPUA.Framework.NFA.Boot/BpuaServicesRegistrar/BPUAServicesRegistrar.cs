@@ -37,7 +37,13 @@ namespace BPUA.Framework.NFA.Boot
                     continue;
                 }
 
-                string? resolvedServiceKey = ServiceKeyResolver.TryToResolveServiceKey(type);
+                // A BPU service points to its contract BPU identifier; the identifier is checked against the assembly attributes
+                string? resolvedServiceKey = ServiceIdentifierResolver.TryToResolveServiceKey(type);
+                if (string.IsNullOrEmpty(resolvedServiceKey))
+                {
+                    resolvedServiceKey = ServiceKeyResolver.TryToResolveServiceKey(type);
+                }
+
                 if (string.IsNullOrEmpty(resolvedServiceKey))
                 {
                     string[]? resolvedServiceKeys = ServiceKeyResolver.TryToResolveServiceKeys(type);

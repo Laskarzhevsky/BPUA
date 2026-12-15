@@ -14,7 +14,7 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <ProjectReference Include="..\BPUA.Account.Contracts\BPUA.Account.Contracts.csproj" />
+    <ProjectReference Include="..\BPUA.Account.Contracts.BL\BPUA.Account.Contracts.BL.csproj" />
     <ProjectReference Include="..\BPUA.Framework.FA.BusinessLogic\BPUA.Framework.FA.BusinessLogic.csproj" />
   </ItemGroup>
 </Project>

@@ -8,17 +8,17 @@ namespace BPUA.Account.DAL
     /// Provides functionality of the transition handler for the "Registering" transition of the account use case in the data access logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class RegisteringRequestHandler : BPUA.Framework.FA.DataAccessLogic.DataAccessLogicRequestHandler
+    public partial class RegisteringRequestHandler : BPUA.Framework.FA.DataAccessLogic.DataAccessLogicRequestHandler, IBpuService
     {
         #region Identification
         /// <summary>
-        /// Gets service key
+        /// Gets the contract BPU identifier the handler implements
         /// </summary>
-        public static string ServiceKey
+        public static IBpuIdentifier ServiceIdentifier
         {
             get
             {
-                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.DAL.BpuIdentifiers.Registering);
+                return BPUA.Account.Contracts.DAL.BpuIdentifiers.Registering;
             }
         }
         #endregion
@@ -27,7 +27,7 @@ namespace BPUA.Account.DAL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public RegisteringRequestHandler() : base(ServiceKey)
+        public RegisteringRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
         }
         #endregion

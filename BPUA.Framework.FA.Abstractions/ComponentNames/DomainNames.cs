@@ -8,6 +8,6 @@
         /// <summary>
         /// Business Process Unit Architecture
         /// </summary>
-        public static string BPUA = "BPUA";
+        public const string BPUA = "BPUA";
     }
 }

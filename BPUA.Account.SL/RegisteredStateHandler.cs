@@ -7,17 +7,17 @@ namespace BPUA.Account.SL
     /// Provides functionality of the state handler for "Registered" state of the account use case in the state logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class RegisteredStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler
+    public partial class RegisteredStateHandler : BPUA.Framework.FA.StateLogic.StateLogicStateHandler, IBpuService
     {
         #region Identification
         /// <summary>
-        /// Gets service keys
+        /// Gets the contract BPU identifier the handler implements
         /// </summary>
-        public static string ServiceKey
+        public static IBpuIdentifier ServiceIdentifier
         {
             get
             {
-                return KeyCompiler.CompileStateHandlerKey(BPUA.Account.Contracts.SL.BpuIdentifiers.Registered);
+                return BPUA.Account.Contracts.SL.BpuIdentifiers.Registered;
             }
         }
         #endregion
@@ -26,7 +26,7 @@ namespace BPUA.Account.SL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public RegisteredStateHandler() : base(ServiceKey)
+        public RegisteredStateHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
         }
         #endregion

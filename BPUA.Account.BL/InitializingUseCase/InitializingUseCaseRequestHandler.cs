@@ -8,17 +8,17 @@ namespace BPUA.Account.BL
     /// Provides functionality of the transition handler for the "InitializingUseCase" transition of the account use case in the business logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class InitializingUseCaseRequestHandler : BPUA.Framework.FA.BusinessLogic.BusinessLogicRequestHandler
+    public partial class InitializingUseCaseRequestHandler : BPUA.Framework.FA.BusinessLogic.BusinessLogicRequestHandler, IBpuService
     {
         #region Identification
         /// <summary>
-        /// Gets service key
+        /// Gets the contract BPU identifier the handler implements
         /// </summary>
-        public static string ServiceKey
+        public static IBpuIdentifier ServiceIdentifier
         {
             get
             {
-                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.BL.BpuIdentifiers.InitializingUseCase);
+                return BPUA.Account.Contracts.BL.BpuIdentifiers.InitializingUseCase;
             }
         }
         #endregion
@@ -27,7 +27,7 @@ namespace BPUA.Account.BL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public InitializingUseCaseRequestHandler() : base(ServiceKey)
+        public InitializingUseCaseRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
         }
         #endregion

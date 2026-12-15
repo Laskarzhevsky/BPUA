@@ -8,17 +8,17 @@ namespace BPUA.Account.BL
     /// Provides functionality of the transition handler for the "SwitchingToAccountRegistration" transition of the account use case in the business logic application layer
     /// </summary>
     [RegisterAsBpuaService]
-    public partial class SwitchingToAccountRegistrationRequestHandler : BPUA.Framework.FA.BusinessLogic.BusinessLogicRequestHandler
+    public partial class SwitchingToAccountRegistrationRequestHandler : BPUA.Framework.FA.BusinessLogic.BusinessLogicRequestHandler, IBpuService
     {
         #region Identification
         /// <summary>
-        /// Gets service key
+        /// Gets the contract BPU identifier the handler implements
         /// </summary>
-        public static string ServiceKey
+        public static IBpuIdentifier ServiceIdentifier
         {
             get
             {
-                return KeyCompiler.CompileRequestHandlerKey(BPUA.Account.Contracts.BL.BpuIdentifiers.SwitchingToAccountRegistration);
+                return BPUA.Account.Contracts.BL.BpuIdentifiers.SwitchingToAccountRegistration;
             }
         }
         #endregion
@@ -27,7 +27,7 @@ namespace BPUA.Account.BL
         /// <summary>
         /// Default constructor
         /// </summary>
-        public SwitchingToAccountRegistrationRequestHandler() : base(ServiceKey)
+        public SwitchingToAccountRegistrationRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
         }
         #endregion
