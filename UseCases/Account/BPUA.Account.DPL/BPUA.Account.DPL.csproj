@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyDescriptionAttribute">
+      <_Parameter1>Data processing logic components of Account use case based on BPUA</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BPUA.Account.Contracts.DPL\BPUA.Account.Contracts.DPL.csproj" />
+    <ProjectReference Include="..\..\..\BPUA.Framework.FA.DataProcessingLogic\BPUA.Framework.FA.DataProcessingLogic.csproj" />
+  </ItemGroup>
+</Project>

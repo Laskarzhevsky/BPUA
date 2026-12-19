@@ -26,12 +26,12 @@ namespace BPUA.CodeGeneration.Tests
         [TestMethod]
         public void AccountCodeMatchesDiagram()
         {
-            string solutionFolder = FindSolutionFolder();
-            List<GeneratedFile> files = GenerateAccount(solutionFolder);
+            UseCaseFolder accountFolder = FindAccountFolder();
+            List<GeneratedFile> files = GenerateAccount(accountFolder);
 
-            List<string> problems = new GeneratedFilesWriter(solutionFolder).Check(files);
+            List<string> problems = new GeneratedFilesWriter(accountFolder.FullPath).Check(files);
 
-            Assert.IsEmpty(problems, "Regenerate with: dotnet run --project BPUA.CodeGeneration -- UseCaseDiagrams\\Account\\Generated\\Account.json ." + Environment.NewLine + string.Join(Environment.NewLine, problems));
+            Assert.IsEmpty(problems, "Regenerate with: dotnet run --project BPUA.CodeGeneration -- generate UseCases\\Account" + Environment.NewLine + string.Join(Environment.NewLine, problems));
         }
 
         /// <summary>
@@ -40,22 +40,61 @@ namespace BPUA.CodeGeneration.Tests
         [TestMethod]
         public void GeneratorProducesExpectedFileCounts()
         {
-            List<GeneratedFile> files = GenerateAccount(FindSolutionFolder());
+            List<GeneratedFile> files = GenerateAccount(FindAccountFolder());
 
             Assert.AreEqual(21, CountFiles(files, "BPUA.Account.RequestRouteHandlers\\Generated\\", "_SL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\Generated\\", "_BL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\Generated\\", "_DPL.cs"), "7 routed transitions x 3 hops");
             Assert.AreEqual(6, CountOccurrences(FindFile(files, "BPUA.Account.Contracts.SL\\Generated\\BpuIdentifiers.cs").Content, "public static IBpuIdentifier "), "one SL identifier per state");
             Assert.AreEqual(8, CountOccurrences(FindFile(files, "BPUA.Account.Contracts.DAL\\Generated\\BpuIdentifiers.cs").Content, "public static IBpuIdentifier "), "one DAL identifier per diagram transition plus the framework initialization transition");
             Assert.AreEqual(6, CountFiles(files, "BPUA.Account.SL\\Generated\\", "StateHandler.cs"), "one SL state handler per state");
+            Assert.AreEqual(10, CountFiles(files, "BPUA.Account.", ".csproj"), "base contract, four layer contracts, four layers and request routes");
+        }
+
+        /// <summary>
+        /// Every project file references the projects the BPUA rule requires: a layer its contract and framework layer, request routes
+        /// the contracts of every layer
+        /// </summary>
+        [TestMethod]
+        public void ProjectFilesReferenceTheirLayers()
+        {
+            List<GeneratedFile> files = GenerateAccount(FindAccountFolder());
+
+            string businessLogic = FindFile(files, "BPUA.Account.BL\\BPUA.Account.BL.csproj").Content;
+            Assert.Contains("<ProjectReference Include=\"..\\BPUA.Account.Contracts.BL\\BPUA.Account.Contracts.BL.csproj\" />", businessLogic);
+            Assert.Contains("<ProjectReference Include=\"..\\..\\..\\BPUA.Framework.FA.BusinessLogic\\BPUA.Framework.FA.BusinessLogic.csproj\" />", businessLogic);
+            Assert.DoesNotContain("<UseCaseName>", businessLogic, "the use case properties are stated once, in Directory.Build.props");
+
+            string routes = FindFile(files, "BPUA.Account.RequestRouteHandlers\\BPUA.Account.RequestRouteHandlers.csproj").Content;
+            Assert.Contains("..\\BPUA.Account.Contracts.SL\\", routes);
+            Assert.Contains("..\\BPUA.Account.Contracts.BL\\", routes);
+            Assert.Contains("..\\BPUA.Account.Contracts.DPL\\", routes);
+            Assert.Contains("..\\BPUA.Account.Contracts.DAL\\", routes);
+        }
+
+        /// <summary>
+        /// The Directory.Build.props of the use case folder states the shared build settings, the domain and the use case once for all
+        /// projects of the use case
+        /// </summary>
+        [TestMethod]
+        public void UseCasePropertiesAreStatedOnce()
+        {
+            List<GeneratedFile> files = GenerateAccount(FindAccountFolder());
+
+            string properties = FindFile(files, UseCaseFolder.PropertiesFileName).Content;
+            Assert.Contains("<Import Project=\"..\\..\\SharedBuildSettings.props\" />", properties);
+            Assert.Contains("<DomainName>BPUA</DomainName>", properties);
+            Assert.Contains("<UseCaseName>Account</UseCaseName>", properties);
+            Assert.Contains("<PluginFolderSubdir></PluginFolderSubdir>", properties);
         }
 
         /// <summary>
         /// The Generated folders hold only the files the generator owns, and the generator writes the developer's files only into the
-        /// ManuallyAdded folders
+        /// ManuallyAdded folders, apart from the project files, which sit in the project folder, and the Directory.Build.props of the
+        /// use case folder
         /// </summary>
         [TestMethod]
         public void OwnershipMatchesFolder()
         {
-            List<GeneratedFile> files = GenerateAccount(FindSolutionFolder());
+            List<GeneratedFile> files = GenerateAccount(FindAccountFolder());
 
             for (int i = 0; i < files.Count; i++)
             {
@@ -63,6 +102,14 @@ namespace BPUA.CodeGeneration.Tests
                 if (file.Ownership == GeneratedFileOwnership.Owned)
                 {
                     Assert.Contains("\\Generated\\", file.RelativePath);
+                }
+                else if (file.RelativePath == UseCaseFolder.PropertiesFileName)
+                {
+                    continue;
+                }
+                else if (file.RelativePath.EndsWith(".csproj", StringComparison.Ordinal))
+                {
+                    Assert.HasCount(2, file.RelativePath.Split('\\'), "a project file sits directly in its project folder");
                 }
                 else
                 {
@@ -115,7 +162,7 @@ namespace BPUA.CodeGeneration.Tests
         [TestMethod]
         public void OnlyBusinessLogicHandlerNamesTargetStates()
         {
-            List<GeneratedFile> files = GenerateAccount(FindSolutionFolder());
+            List<GeneratedFile> files = GenerateAccount(FindAccountFolder());
 
             string forkHandler = FindFile(files, "BPUA.Account.BL\\Generated\\LoggingIn\\LoggingInRequestHandler.cs").Content;
             Assert.Contains("AddTargetStateName(BPUA.Account.Contracts.StateNames.LOGGED_IN);", forkHandler);
@@ -141,7 +188,7 @@ namespace BPUA.CodeGeneration.Tests
         [TestMethod]
         public void ForkWithoutSourceStateIsReported()
         {
-            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(Path.Combine(FindSolutionFolder(), "UseCaseDiagrams", "Account", "Generated", "Account.json"));
+            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(FindAccountFolder().GetDiagramPath("Account"));
             BpuaDiagramTransition? loggingIn = null;
             for (int i = 0; i < diagram.Transitions.Count; i++)
             {
@@ -217,15 +264,15 @@ namespace BPUA.CodeGeneration.Tests
         /// <summary>
         /// Loads and validates the Account diagram and generates its files
         /// </summary>
-        /// <param name="solutionFolder">Solution folder</param>
+        /// <param name="accountFolder">Account use case folder</param>
         /// <returns>Generated files</returns>
-        static List<GeneratedFile> GenerateAccount(string solutionFolder)
+        static List<GeneratedFile> GenerateAccount(UseCaseFolder accountFolder)
         {
-            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(Path.Combine(solutionFolder, "UseCaseDiagrams", "Account", "Generated", "Account.json"));
+            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(accountFolder.GetDiagramPath("Account"));
             BpuaDiagramValidationResult validationResult = new BpuaDiagramValidator().Validate(diagram);
             Assert.IsTrue(validationResult.IsValid, "The Account diagram is not valid.");
 
-            return new UseCaseCodeGenerator(diagram).Generate();
+            return new UseCaseCodeGenerator(diagram, accountFolder.SolutionFolderRelativePath).Generate();
         }
 
         /// <summary>
@@ -289,23 +336,24 @@ namespace BPUA.CodeGeneration.Tests
         }
 
         /// <summary>
-        /// Finds the solution folder by walking up from the test output folder to the folder that holds UseCaseDiagrams
+        /// Finds the Account use case folder by walking up from the test output folder to the folder that holds UseCases\Account
         /// </summary>
-        /// <returns>Solution folder</returns>
-        internal static string FindSolutionFolder()
+        /// <returns>Account use case folder</returns>
+        internal static UseCaseFolder FindAccountFolder()
         {
             DirectoryInfo? folder = new DirectoryInfo(AppContext.BaseDirectory);
             while (folder != null)
             {
-                if (Directory.Exists(Path.Combine(folder.FullName, "UseCaseDiagrams")))
+                string accountFolder = Path.Combine(folder.FullName, "UseCases", "Account");
+                if (Directory.Exists(accountFolder))
                 {
-                    return folder.FullName;
+                    return new UseCaseFolder(accountFolder);
                 }
 
                 folder = folder.Parent;
             }
 
-            throw new InvalidOperationException("The UseCaseDiagrams folder was not found above " + AppContext.BaseDirectory);
+            throw new InvalidOperationException("The UseCases\\Account folder was not found above " + AppContext.BaseDirectory);
         }
         #endregion
     }

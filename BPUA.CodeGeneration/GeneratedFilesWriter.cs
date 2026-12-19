@@ -6,25 +6,25 @@ using System.Text;
 namespace BPUA.CodeGeneration
 {
     /// <summary>
-    /// Writes generated files into a solution folder, or checks that the solution folder already holds them
+    /// Writes generated files into a use case folder, or checks that the use case folder already holds them
     /// </summary>
     public sealed class GeneratedFilesWriter
     {
         #region Fields
         /// <summary>
-        /// The solution folder
+        /// The use case folder
         /// </summary>
-        readonly string _solutionFolder;
+        readonly string _useCaseFolder;
         #endregion
 
         #region Constructors
         /// <summary>
-        /// Creates a writer for a solution folder
+        /// Creates a writer for a use case folder
         /// </summary>
-        /// <param name="solutionFolder">Solution folder</param>
-        public GeneratedFilesWriter(string solutionFolder)
+        /// <param name="useCaseFolder">Use case folder</param>
+        public GeneratedFilesWriter(string useCaseFolder)
         {
-            _solutionFolder = solutionFolder;
+            _useCaseFolder = useCaseFolder;
         }
         #endregion
 
@@ -40,7 +40,7 @@ namespace BPUA.CodeGeneration
             for (int i = 0; i < files.Count; i++)
             {
                 GeneratedFile file = files[i];
-                string fullPath = Path.Combine(_solutionFolder, file.RelativePath);
+                string fullPath = Path.Combine(_useCaseFolder, file.RelativePath);
                 byte[] expectedBytes = GetBytes(file);
 
                 if (file.Ownership == GeneratedFileOwnership.CreatedOnce)
@@ -92,7 +92,7 @@ namespace BPUA.CodeGeneration
                     continue;
                 }
 
-                string fullPath = Path.Combine(_solutionFolder, file.RelativePath);
+                string fullPath = Path.Combine(_useCaseFolder, file.RelativePath);
                 if (!File.Exists(fullPath))
                 {
                     problems.Add("Missing: " + file.RelativePath);
@@ -127,7 +127,7 @@ namespace BPUA.CodeGeneration
             List<string> orphanedPaths = FindOrphanedFiles(files);
             for (int i = 0; i < orphanedPaths.Count; i++)
             {
-                File.Delete(Path.Combine(_solutionFolder, orphanedPaths[i]));
+                File.Delete(Path.Combine(_useCaseFolder, orphanedPaths[i]));
             }
 
             return orphanedPaths;
@@ -164,7 +164,7 @@ namespace BPUA.CodeGeneration
             List<string> orphanedPaths = new List<string>();
             for (int i = 0; i < generatedFolders.Count; i++)
             {
-                string fullFolder = Path.Combine(_solutionFolder, generatedFolders[i]);
+                string fullFolder = Path.Combine(_useCaseFolder, generatedFolders[i]);
                 if (!Directory.Exists(fullFolder))
                 {
                     continue;
@@ -173,7 +173,7 @@ namespace BPUA.CodeGeneration
                 string[] existingFiles = Directory.GetFiles(fullFolder, "*", SearchOption.AllDirectories);
                 for (int j = 0; j < existingFiles.Length; j++)
                 {
-                    string relativePath = Path.GetRelativePath(_solutionFolder, existingFiles[j]);
+                    string relativePath = Path.GetRelativePath(_useCaseFolder, existingFiles[j]);
                     if (!generatedPaths.Contains(relativePath))
                     {
                         orphanedPaths.Add(relativePath);
@@ -193,13 +193,13 @@ namespace BPUA.CodeGeneration
         /// <returns>Full path of the existing file, or null</returns>
         string? FindExistingFile(GeneratedFile file)
         {
-            string fullPath = Path.Combine(_solutionFolder, file.RelativePath);
+            string fullPath = Path.Combine(_useCaseFolder, file.RelativePath);
             if (File.Exists(fullPath))
             {
                 return fullPath;
             }
 
-            string projectFolder = Path.Combine(_solutionFolder, file.RelativePath.Split('\\')[0]);
+            string projectFolder = Path.Combine(_useCaseFolder, file.RelativePath.Split('\\')[0]);
             if (!Directory.Exists(projectFolder))
             {
                 return null;

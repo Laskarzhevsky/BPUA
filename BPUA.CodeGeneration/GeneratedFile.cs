@@ -9,7 +9,7 @@ namespace BPUA.CodeGeneration
         /// <summary>
         /// Creates a generated file
         /// </summary>
-        /// <param name="relativePath">Path relative to the solution folder, with backslashes</param>
+        /// <param name="relativePath">Path relative to the use case folder, with backslashes</param>
         /// <param name="content">File content with CRLF line endings</param>
         /// <param name="ownership">Whether the generator owns the file or only creates it once</param>
         /// <param name="withByteOrderMark">Whether the file starts with a UTF-8 byte order mark</param>

@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyDescriptionAttribute">
+      <_Parameter1>Request route handlers of Account use case based on BPUA</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BPUA.Account.Contracts.SL\BPUA.Account.Contracts.SL.csproj" />
+    <ProjectReference Include="..\BPUA.Account.Contracts.BL\BPUA.Account.Contracts.BL.csproj" />
+    <ProjectReference Include="..\BPUA.Account.Contracts.DPL\BPUA.Account.Contracts.DPL.csproj" />
+    <ProjectReference Include="..\BPUA.Account.Contracts.DAL\BPUA.Account.Contracts.DAL.csproj" />
+    <ProjectReference Include="..\..\..\BPUA.Framework.FA.Abstractions\BPUA.Framework.FA.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\BPUA.Framework.FA.ProcessComponents\BPUA.Framework.FA.ProcessComponents.csproj" />
+    <ProjectReference Include="..\..\..\BPUA.Framework.FA.Validation\BPUA.Framework.FA.Validation.csproj" />
+  </ItemGroup>
+</Project>

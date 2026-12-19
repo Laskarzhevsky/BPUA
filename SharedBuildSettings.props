@@ -16,7 +16,8 @@
   <!-- keep these globals -->
   <PropertyGroup>
     <DomainName Condition="'$(DomainName)' == ''">BPUA</DomainName>
-    <BPUAOutDir>..\..\..\Build\</BPUAOutDir>
+    <!-- Relative to this file, so that a project deploys to the same folder however deep it sits, for example in UseCases\Account -->
+    <BPUAOutDir>$(MSBuildThisFileDirectory)..\..\Build\</BPUAOutDir>
     <PluginFolderSubdir Condition="'$(PluginFolderSubdir)' == ''"></PluginFolderSubdir>
   </PropertyGroup>
 

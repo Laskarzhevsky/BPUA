@@ -18,9 +18,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BPUA.Account.Contracts\BPUA.Account.Contracts.csproj" />
-    <ProjectReference Include="..\BPUA.Account.Contracts.SL\BPUA.Account.Contracts.SL.csproj" />
-    <ProjectReference Include="..\BPUA.Account.SL\BPUA.Account.SL.csproj" />
+    <ProjectReference Include="..\UseCases\Account\BPUA.Account.Contracts\BPUA.Account.Contracts.csproj" />
+    <ProjectReference Include="..\UseCases\Account\BPUA.Account.Contracts.SL\BPUA.Account.Contracts.SL.csproj" />
+    <ProjectReference Include="..\UseCases\Account\BPUA.Account.SL\BPUA.Account.SL.csproj" />
     <ProjectReference Include="..\BPUA.Framework.Bridge.Orchestration\BPUA.Framework.Bridge.Orchestration.csproj" />
     <ProjectReference Include="..\BPUA.Framework.NFA.Boot\BPUA.Framework.NFA.Boot.csproj" />
     <ProjectReference Include="..\BPUA.Framework.Tests.Infrastructure\BPUA.Framework.Tests.Infrastructure.csproj" />

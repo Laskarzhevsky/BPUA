@@ -43,6 +43,12 @@ namespace BPUA.CodeGeneration
         readonly List<GeneratedFile> _files;
 
         /// <summary>
+        /// The path of the solution folder relative to the use case folder, for example ..\..; the framework projects and the shared
+        /// build settings are there
+        /// </summary>
+        readonly string _solutionFolderRelativePath;
+
+        /// <summary>
         /// The transitions of the use case as pipelines of layer handlers: the framework initialization transition and the transitions of the diagram
         /// </summary>
         readonly List<PipelineTransition> _transitions;
@@ -53,9 +59,11 @@ namespace BPUA.CodeGeneration
         /// Creates a generator for one use case diagram
         /// </summary>
         /// <param name="diagram">Use case diagram</param>
-        public UseCaseCodeGenerator(BpuaDiagram diagram)
+        /// <param name="solutionFolderRelativePath">Path of the solution folder relative to the use case folder, for example ..\..</param>
+        public UseCaseCodeGenerator(BpuaDiagram diagram, string solutionFolderRelativePath)
         {
             _diagram = diagram;
+            _solutionFolderRelativePath = solutionFolderRelativePath;
             _files = new List<GeneratedFile>();
             _transitions = new List<PipelineTransition>();
         }
@@ -78,6 +86,7 @@ namespace BPUA.CodeGeneration
             GenerateTransitionHandlers();
             GenerateStateHandlers();
             GenerateAssemblyAttributes();
+            GenerateProjectFiles();
 
             return _files;
         }
@@ -378,7 +387,7 @@ namespace BPUA.CodeGeneration
         /// <summary>
         /// Adds a generated file, normalizing its line endings to CRLF and ending it with a line break
         /// </summary>
-        /// <param name="relativePath">Path relative to the solution folder, with backslashes</param>
+        /// <param name="relativePath">Path relative to the use case folder, with backslashes</param>
         /// <param name="content">File content</param>
         /// <param name="ownership">Ownership</param>
         /// <param name="withByteOrderMark">Whether the file starts with a UTF-8 byte order mark</param>

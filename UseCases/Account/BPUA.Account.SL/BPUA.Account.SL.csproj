@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyDescriptionAttribute">
+      <_Parameter1>State logic components of Account use case based on BPUA</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BPUA.Account.Contracts.SL\BPUA.Account.Contracts.SL.csproj" />
+    <ProjectReference Include="..\..\..\BPUA.Framework.FA.StateLogic\BPUA.Framework.FA.StateLogic.csproj" />
+  </ItemGroup>
+</Project>

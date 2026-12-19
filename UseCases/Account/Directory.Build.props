@@ -1,0 +1,12 @@
+﻿<Project>
+  <Import Project="..\..\SharedBuildSettings.props" />
+
+  <!-- The use case all projects in this folder belong to -->
+  <PropertyGroup>
+    <DomainName>BPUA</DomainName>
+    <UseCaseName>Account</UseCaseName>
+
+    <!-- The subfolder of the plugin folder the use case is deployed to, for example Libraries\Setup\Administration; when empty, the use case is deployed to PluginFolder\BPUA.Account -->
+    <PluginFolderSubdir>Libraries\Setup\Administration</PluginFolderSubdir>
+  </PropertyGroup>
+</Project>

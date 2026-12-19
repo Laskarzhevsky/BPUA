@@ -34,13 +34,13 @@ namespace BPUA.CodeGeneration.Tests
         [TestMethod]
         public void AccountDiagramMatchesDrawing()
         {
-            string solutionFolder = AccountCodeGenerationTests.FindSolutionFolder();
-            BpuaDiagram diagram = new VisioDiagramImporter().Import(GetDrawingPath(solutionFolder), "BPUA");
+            UseCaseFolder accountFolder = AccountCodeGenerationTests.FindAccountFolder();
+            BpuaDiagram diagram = new VisioDiagramImporter().Import(accountFolder.GetDrawingPath(), accountFolder.ReadProperty("DomainName"));
 
             string expectedText = DiagramFileText.Create(diagram);
-            string actualText = File.ReadAllText(Path.Combine(solutionFolder, "UseCaseDiagrams", "Account", "Generated", "Account.json"));
+            string actualText = File.ReadAllText(accountFolder.GetDiagramPath("Account"));
 
-            Assert.AreEqual(expectedText, actualText, "Import again with: dotnet run --project BPUA.CodeGeneration -- import UseCaseDiagrams\\Account BPUA");
+            Assert.AreEqual(expectedText, actualText, "Import again with: dotnet run --project BPUA.CodeGeneration -- import UseCases\\Account");
         }
 
         /// <summary>
@@ -50,7 +50,7 @@ namespace BPUA.CodeGeneration.Tests
         [TestMethod]
         public void RolesAndForksAreReadFromShapes()
         {
-            BpuaDiagram diagram = new VisioDiagramImporter().Import(GetDrawingPath(AccountCodeGenerationTests.FindSolutionFolder()), "BPUA");
+            BpuaDiagram diagram = new VisioDiagramImporter().Import(AccountCodeGenerationTests.FindAccountFolder().GetDrawingPath(), "BPUA");
 
             Assert.AreEqual("Account", diagram.Metadata.UseCaseName);
             Assert.AreEqual(BpuaStateRole.Initial, FindState(diagram, "INITIAL").StateRole);
@@ -102,7 +102,7 @@ namespace BPUA.CodeGeneration.Tests
         static List<string> ImportChangedDrawing(string shapeId, string? connectCellToRemove, bool removeText)
         {
             MemoryStream drawing = new MemoryStream();
-            using (FileStream file = File.OpenRead(GetDrawingPath(AccountCodeGenerationTests.FindSolutionFolder())))
+            using (FileStream file = File.OpenRead(AccountCodeGenerationTests.FindAccountFolder().GetDrawingPath()))
             {
                 file.CopyTo(drawing);
             }
@@ -161,16 +161,6 @@ namespace BPUA.CodeGeneration.Tests
 
             Assert.Fail("The changed drawing was imported without problems.");
             return new List<string>();
-        }
-
-        /// <summary>
-        /// Gets the path of the Account drawing
-        /// </summary>
-        /// <param name="solutionFolder">Solution folder</param>
-        /// <returns>Drawing path</returns>
-        static string GetDrawingPath(string solutionFolder)
-        {
-            return Path.Combine(solutionFolder, "UseCaseDiagrams", "Account", "AccountUseCase.vsdx");
         }
 
         /// <summary>
