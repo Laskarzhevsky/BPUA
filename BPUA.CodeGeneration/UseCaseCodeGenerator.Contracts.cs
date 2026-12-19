@@ -1,4 +1,4 @@
-using BPUA.DiagramModel.Model;
+using BPUA.CodeGeneration.Model;
 
 using System;
 using System.Collections.Generic;
@@ -14,9 +14,9 @@ namespace BPUA.CodeGeneration
         /// </summary>
         void GenerateBaseContract()
         {
-            string project = ContractsNamespace;
+            string generatedFolder = ContractsNamespace + "\\" + GeneratedFolderName;
 
-            AddFile(project + "\\UseCaseName.cs", $$"""
+            AddFile(generatedFolder + "\\UseCaseName.cs", $$"""
 namespace {{ContractsNamespace}}
 {
     /// <summary>
@@ -33,7 +33,7 @@ namespace {{ContractsNamespace}}
 """, GeneratedFileOwnership.Owned, true);
 
             List<string> stateNames = new List<string>();
-            List<BpuaDiagramNode> states = GetStates();
+            List<BpuaDiagramState> states = GetStates();
             for (int i = 0; i < states.Count; i++)
             {
                 if (!IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.StateNames), states[i].Name))
@@ -51,8 +51,8 @@ namespace {{ContractsNamespace}}
                 }
             }
 
-            AddFile(project + "\\StateNames.cs", CreateNamesClass("StateNames", "state", stateNames), GeneratedFileOwnership.Owned, true);
-            AddFile(project + "\\TransitionsNames.cs", CreateNamesClass("TransitionsNames", "transition", transitionNames), GeneratedFileOwnership.Owned, true);
+            AddFile(generatedFolder + "\\StateNames.cs", CreateNamesClass("StateNames", "state", stateNames), GeneratedFileOwnership.Owned, true);
+            AddFile(generatedFolder + "\\TransitionsNames.cs", CreateNamesClass("TransitionsNames", "transition", transitionNames), GeneratedFileOwnership.Owned, true);
         }
 
         /// <summary>
@@ -109,25 +109,14 @@ namespace {{ContractsNamespace}}
             for (int i = 0; i < layers.Count; i++)
             {
                 string layerName = layers[i];
-                string project = ContractsNamespace + "." + layerName;
+                string generatedFolder = ContractsNamespace + "." + layerName + "\\" + GeneratedFolderName;
                 string layerNamespace = ContractsNamespace + "." + layerName;
 
-                AddFile(project + "\\BpuIdentifiers.cs", $$"""
-namespace {{layerNamespace}}
-{
-    /// <summary>
-    /// Defines the BPU identifiers of the {{GetLayerText(layerName)}} layer of the {{UseCaseText}} use case
-    /// </summary>
-    /// <remarks>One file per identifier lives in the BpuIdentifiers folder. Each {{layerName}} service points to its identifier through its static IBpuService.ServiceIdentifier property; the boot checks the identifier against the BpuaDomain, BpuaUseCase and BpuaApplicationLayer attributes of the service assembly.</remarks>
-    public static partial class BpuIdentifiers
-    {
-    }
-}
-""", GeneratedFileOwnership.Owned, true);
+                AddFile(generatedFolder + "\\BpuIdentifiers.cs", CreateBpuIdentifiersClass(layerName), GeneratedFileOwnership.Owned, true);
 
                 if (MakesRequests(layerName))
                 {
-                    AddFile(project + "\\RequestNames.cs", $$"""
+                    AddFile(generatedFolder + "\\RequestNames.cs", $$"""
 namespace {{layerNamespace}}
 {
     /// <summary>
@@ -148,52 +137,47 @@ namespace {{layerNamespace}}
 }
 """, GeneratedFileOwnership.Owned, true);
                 }
-
-                if (layerName == "SL")
-                {
-                    List<BpuaDiagramNode> states = GetStates();
-                    for (int j = 0; j < states.Count; j++)
-                    {
-                        string pascalName = NameConverter.ToPascalCase(states[j].Name);
-                        AddIdentifierFile(project, layerName, pascalName, "StateName = " + GetStateNameReference(states[j].Name));
-                    }
-                }
-                else
-                {
-                    List<PipelineTransition> transitions = GetTransitionsOfLayer(layerName);
-                    for (int j = 0; j < transitions.Count; j++)
-                    {
-                        string pascalName = NameConverter.ToPascalCase(transitions[j].Name);
-                        AddIdentifierFile(project, layerName, pascalName, "TransitionName = " + GetTransitionNameReference(transitions[j].Name));
-                    }
-                }
             }
         }
 
         /// <summary>
-        /// Adds the file of one BPU identifier
+        /// Creates the BPU identifiers of one application layer, sorted by name: one per state in SL, one per transition in the other layers
         /// </summary>
-        /// <param name="project">Layer contract project folder</param>
         /// <param name="layerName">Application layer name</param>
-        /// <param name="pascalName">Identifier name, for example Registering</param>
-        /// <param name="lastAssignment">The assignment of the state or transition name, without the target object</param>
-        void AddIdentifierFile(string project, string layerName, string pascalName, string lastAssignment)
+        /// <returns>File content</returns>
+        string CreateBpuIdentifiersClass(string layerName)
         {
-            AddFile(project + "\\BpuIdentifiers\\" + pascalName + ".cs", $$"""
-using BPUA.Framework.FA.Abstractions;
+            SortedDictionary<string, string> assignments = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            if (layerName == "SL")
+            {
+                List<BpuaDiagramState> states = GetStates();
+                for (int i = 0; i < states.Count; i++)
+                {
+                    assignments.Add(NameConverter.ToPascalCase(states[i].Name), "StateName = " + GetStateNameReference(states[i].Name));
+                }
+            }
+            else
+            {
+                List<PipelineTransition> transitions = GetTransitionsOfLayer(layerName);
+                for (int i = 0; i < transitions.Count; i++)
+                {
+                    assignments.Add(NameConverter.ToPascalCase(transitions[i].Name), "TransitionName = " + GetTransitionNameReference(transitions[i].Name));
+                }
+            }
 
-namespace {{ContractsNamespace}}.{{layerName}}
-{
-    /// <summary>
-    /// Defines {{pascalName}} BPU identifier
-    /// </summary>
-    public static partial class BpuIdentifiers
-    {
-        #region Public Properties
+            StringBuilder properties = new StringBuilder();
+            foreach (KeyValuePair<string, string> assignment in assignments)
+            {
+                if (properties.Length > 0)
+                {
+                    properties.Append("\n");
+                }
+
+                properties.Append($$"""
         /// <summary>
-        /// Gets {{pascalName}} BPU identifier
+        /// Gets {{assignment.Key}} BPU identifier
         /// </summary>
-        public static IBpuIdentifier {{pascalName}}
+        public static IBpuIdentifier {{assignment.Key}}
         {
             get
             {
@@ -202,15 +186,32 @@ namespace {{ContractsNamespace}}.{{layerName}}
                 bpuIdentifier.DomainName = {{DomainNameReference}};
                 bpuIdentifier.UseCaseName = {{ContractsNamespace}}.UseCaseName.{{UseCaseConstantName}};
                 bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.{{layerName}};
-                bpuIdentifier.{{lastAssignment}};
+                bpuIdentifier.{{assignment.Value}};
 
                 return bpuIdentifier;
             }
         }
+
+""");
+            }
+
+            return $$"""
+using BPUA.Framework.FA.Abstractions;
+
+namespace {{ContractsNamespace}}.{{layerName}}
+{
+    /// <summary>
+    /// Defines the BPU identifiers of the {{GetLayerText(layerName)}} layer of the {{UseCaseText}} use case
+    /// </summary>
+    /// <remarks>Each {{layerName}} service points to its identifier through its static IBpuService.ServiceIdentifier property; the boot checks the identifier against the BpuaDomain, BpuaUseCase and BpuaApplicationLayer attributes of the service assembly. Identifiers the diagram does not define are added in a part of the class in the ManuallyAdded folder.</remarks>
+    public static partial class BpuIdentifiers
+    {
+        #region Public Properties
+{{properties.ToString().TrimEnd('\r', '\n')}}
         #endregion
     }
 }
-""", GeneratedFileOwnership.Owned, true);
+""";
         }
         #endregion
     }

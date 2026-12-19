@@ -1,4 +1,4 @@
-using BPUA.DiagramModel.Model;
+using BPUA.CodeGeneration.Model;
 
 using System.Collections.Generic;
 using System.Text;
@@ -46,7 +46,7 @@ namespace BPUA.CodeGeneration
                         }
                     }
 
-                    AddFile(project + "\\" + pascalName + "\\" + handlerClassName + ".cs", $$"""
+                    AddFile(project + "\\" + GeneratedFolderName + "\\" + pascalName + "\\" + handlerClassName + ".cs", $$"""
 using BPUA.Framework.FA.Abstractions;
 
 using System.Threading.Tasks;
@@ -100,7 +100,7 @@ namespace {{layerNamespace}}
                         activityStatement = "await Task.CompletedTask;";
                     }
 
-                    AddFile(project + "\\" + pascalName + "\\Activities\\" + pascalName + ".cs", $$"""
+                    AddFile(project + "\\" + ManuallyAddedFolderName + "\\" + pascalName + "\\" + pascalName + ".cs", $$"""
 using {{ContractsNamespace}}.{{layerName}};
 
 using System.Threading.Tasks;
@@ -152,20 +152,20 @@ namespace {{layerNamespace}}
 
         #region State Handlers
         /// <summary>
-        /// Generates a starting version of the state handler of every state. A state handler decides which transition to request, which
-        /// is behaviour, so the file is written only once.
+        /// Generates the identification part of the state handler of every state, one per state of the diagram. Which transition a state
+        /// handler requests is behaviour, written by the developer in a part of the class in the ManuallyAdded folder when the state has any.
         /// </summary>
         void GenerateStateHandlers()
         {
-            List<BpuaDiagramNode> states = GetStates();
+            List<BpuaDiagramState> states = GetStates();
             for (int i = 0; i < states.Count; i++)
             {
-                BpuaDiagramNode state = states[i];
+                BpuaDiagramState state = states[i];
                 string pascalName = NameConverter.ToPascalCase(state.Name);
                 string handlerClassName = GetStateHandlerClassName(state);
                 string project = RootNamespace + ".SL";
 
-                AddFile(project + "\\" + handlerClassName + ".cs", $$"""
+                AddFile(project + "\\" + GeneratedFolderName + "\\" + handlerClassName + ".cs", $$"""
 using BPUA.Framework.FA.Abstractions;
 
 namespace {{RootNamespace}}.SL
@@ -199,7 +199,7 @@ namespace {{RootNamespace}}.SL
         #endregion
     }
 }
-""", GeneratedFileOwnership.CreatedOnce, true);
+""", GeneratedFileOwnership.Owned, true);
             }
         }
         #endregion
@@ -214,7 +214,7 @@ namespace {{RootNamespace}}.SL
             for (int i = 0; i < layers.Count; i++)
             {
                 string layerName = layers[i];
-                AddFile(RootNamespace + "." + layerName + "\\Properties\\RegisterAsBPUAServiceAssembly.cs", $$"""
+                AddFile(RootNamespace + "." + layerName + "\\" + GeneratedFolderName + "\\RegisterAsBPUAServiceAssembly.cs", $$"""
 using BPUA.Framework.FA.Abstractions;
 
 [assembly: LoadBPUAAssembly]
@@ -225,7 +225,7 @@ using BPUA.Framework.FA.Abstractions;
 """, GeneratedFileOwnership.Owned, true);
             }
 
-            AddFile(RootNamespace + ".RequestRouteHandlers\\Properties\\RegisterAsBPUARouteHandlerAssembly.cs", """
+            AddFile(RootNamespace + ".RequestRouteHandlers\\" + GeneratedFolderName + "\\RegisterAsBPUARouteHandlerAssembly.cs", """
 using BPUA.Framework.FA.Abstractions;
 
 [assembly: LoadBPUAAssembly]

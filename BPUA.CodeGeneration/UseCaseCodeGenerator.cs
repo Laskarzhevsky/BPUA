@@ -1,6 +1,5 @@
-using BPUA.DiagramModel.Enums;
-using BPUA.DiagramModel.Extensions;
-using BPUA.DiagramModel.Model;
+using BPUA.CodeGeneration.Enums;
+using BPUA.CodeGeneration.Model;
 
 using System;
 using System.Collections.Generic;
@@ -22,6 +21,16 @@ namespace BPUA.CodeGeneration
         /// The application layers in the order a request travels through them
         /// </summary>
         static readonly string[] LayerOrder = new string[] { "SL", "BL", "DPL", "DAL" };
+
+        /// <summary>
+        /// The folder of every project that holds the files the generator owns; nobody edits them and the generator deletes the ones it no longer produces
+        /// </summary>
+        public const string GeneratedFolderName = "Generated";
+
+        /// <summary>
+        /// The folder of every project that holds the developer's files; the generator only writes a starting version of a missing activity there
+        /// </summary>
+        public const string ManuallyAddedFolderName = "ManuallyAdded";
 
         /// <summary>
         /// The diagram the code is generated from
@@ -82,7 +91,7 @@ namespace BPUA.CodeGeneration
         {
             get
             {
-                return _diagram.Metadata.RootNamespace;
+                return _diagram.Metadata.DomainName + "." + _diagram.Metadata.UseCaseName;
             }
         }
 
@@ -154,9 +163,9 @@ namespace BPUA.CodeGeneration
         /// <summary>
         /// Gets the name of the state handler class of a state
         /// </summary>
-        /// <param name="state">State node</param>
+        /// <param name="state">State</param>
         /// <returns>The state name followed by StateHandler</returns>
-        static string GetStateHandlerClassName(BpuaDiagramNode state)
+        static string GetStateHandlerClassName(BpuaDiagramState state)
         {
             return NameConverter.ToPascalCase(state.Name) + "StateHandler";
         }
@@ -219,22 +228,12 @@ namespace BPUA.CodeGeneration
 
         #region Diagram Queries
         /// <summary>
-        /// Gets the state nodes of the diagram
+        /// Gets the states of the diagram
         /// </summary>
-        /// <returns>State nodes</returns>
-        List<BpuaDiagramNode> GetStates()
+        /// <returns>States</returns>
+        List<BpuaDiagramState> GetStates()
         {
-            List<BpuaDiagramNode> states = new List<BpuaDiagramNode>();
-            for (int i = 0; i < _diagram.Nodes.Count; i++)
-            {
-                BpuaDiagramNode node = _diagram.Nodes[i];
-                if (node.NodeType == BpuaDiagramNodeType.State)
-                {
-                    states.Add(node);
-                }
-            }
-
-            return states;
+            return _diagram.States;
         }
 
         /// <summary>
@@ -256,13 +255,13 @@ namespace BPUA.CodeGeneration
                 BpuaDiagramTransition transition = _diagram.Transitions[i];
 
                 List<string> destinationStateNames = new List<string>();
-                for (int j = 0; j < transition.ToNodeIds.Count; j++)
+                for (int j = 0; j < transition.ToStateNames.Count; j++)
                 {
-                    destinationStateNames.Add(GetStateNode(transition.ToNodeIds[j], transition.Name).Name);
+                    destinationStateNames.Add(GetState(transition.ToStateNames[j], transition.Name).Name);
                 }
 
                 List<string> layers = new List<string>(LayerOrder);
-                _transitions.Add(new PipelineTransition(transition.Name, layers, GetStateNode(transition.FromNodeId, transition.Name).Name, destinationStateNames, true));
+                _transitions.Add(new PipelineTransition(transition.Name, layers, GetState(transition.FromStateName, transition.Name).Name, destinationStateNames, true));
             }
         }
 
@@ -332,20 +331,23 @@ namespace BPUA.CodeGeneration
         }
 
         /// <summary>
-        /// Gets a state node of a transition
+        /// Gets a state of a transition
         /// </summary>
-        /// <param name="nodeId">Node id</param>
+        /// <param name="stateName">State name</param>
         /// <param name="transitionName">Transition name, for the error message</param>
-        /// <returns>State node</returns>
-        BpuaDiagramNode GetStateNode(string nodeId, string transitionName)
+        /// <returns>State</returns>
+        BpuaDiagramState GetState(string stateName, string transitionName)
         {
-            BpuaDiagramNode node = _diagram.FindNodeById(nodeId);
-            if (node == null)
+            for (int i = 0; i < _diagram.States.Count; i++)
             {
-                throw new InvalidOperationException($"Transition {transitionName} refers to the missing state '{nodeId}'.");
+                BpuaDiagramState state = _diagram.States[i];
+                if (state.Name == stateName)
+                {
+                    return state;
+                }
             }
 
-            return node;
+            throw new InvalidOperationException($"Transition {transitionName} refers to the missing state '{stateName}'.");
         }
 
         /// <summary>

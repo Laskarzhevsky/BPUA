@@ -4,13 +4,12 @@
     <Project Path="BPUA.Host.Application/BPUA.Host.Application.csproj" />
   </Folder>
   <Folder Name="/CodeGeneration/">
-    <File Path="UseCaseDiagrams/Account.json" />
+    <File Path="UseCaseDiagrams/Account/AccountUseCase.vsdx" />
+    <File Path="UseCaseDiagrams/Account/Generated/Account.json" />
     <Project Path="BPUA.CodeGeneration/BPUA.CodeGeneration.csproj" />
-    <Project Path="BPUA.DiagramModel/BPUA.DiagramModel.csproj" />
   </Folder>
   <Folder Name="/CodeGenerationTests/">
     <Project Path="BPUA.CodeGeneration.Tests/BPUA.CodeGeneration.Tests.csproj" />
-    <Project Path="BPUA.DiagramModel.Tests/BPUA.DiagramModel.Tests.csproj" />
   </Folder>
   <Folder Name="/Framework/" />
   <Folder Name="/Framework/Bridge/">

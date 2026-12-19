@@ -1,7 +1,7 @@
 using BPUA.CodeGeneration;
-using BPUA.DiagramModel.Model;
-using BPUA.DiagramModel.Serialization;
-using BPUA.DiagramModel.Validation;
+using BPUA.CodeGeneration.Model;
+using BPUA.CodeGeneration.Serialization;
+using BPUA.CodeGeneration.Validation;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -31,7 +31,7 @@ namespace BPUA.CodeGeneration.Tests
 
             List<string> problems = new GeneratedFilesWriter(solutionFolder).Check(files);
 
-            Assert.IsEmpty(problems, "Regenerate with: dotnet run --project BPUA.CodeGeneration -- UseCaseDiagrams\\Account.json ." + Environment.NewLine + string.Join(Environment.NewLine, problems));
+            Assert.IsEmpty(problems, "Regenerate with: dotnet run --project BPUA.CodeGeneration -- UseCaseDiagrams\\Account\\Generated\\Account.json ." + Environment.NewLine + string.Join(Environment.NewLine, problems));
         }
 
         /// <summary>
@@ -42,9 +42,70 @@ namespace BPUA.CodeGeneration.Tests
         {
             List<GeneratedFile> files = GenerateAccount(FindSolutionFolder());
 
-            Assert.AreEqual(21, CountFiles(files, "BPUA.Account.RequestRouteHandlers\\", "_SL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\", "_BL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\", "_DPL.cs"), "7 routed transitions x 3 hops");
-            Assert.AreEqual(6, CountFiles(files, "BPUA.Account.Contracts.SL\\BpuIdentifiers\\", ".cs"), "one SL identifier per state");
-            Assert.AreEqual(8, CountFiles(files, "BPUA.Account.Contracts.DAL\\BpuIdentifiers\\", ".cs"), "one DAL identifier per diagram transition plus the framework initialization transition");
+            Assert.AreEqual(21, CountFiles(files, "BPUA.Account.RequestRouteHandlers\\Generated\\", "_SL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\Generated\\", "_BL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\Generated\\", "_DPL.cs"), "7 routed transitions x 3 hops");
+            Assert.AreEqual(6, CountOccurrences(FindFile(files, "BPUA.Account.Contracts.SL\\Generated\\BpuIdentifiers.cs").Content, "public static IBpuIdentifier "), "one SL identifier per state");
+            Assert.AreEqual(8, CountOccurrences(FindFile(files, "BPUA.Account.Contracts.DAL\\Generated\\BpuIdentifiers.cs").Content, "public static IBpuIdentifier "), "one DAL identifier per diagram transition plus the framework initialization transition");
+            Assert.AreEqual(6, CountFiles(files, "BPUA.Account.SL\\Generated\\", "StateHandler.cs"), "one SL state handler per state");
+        }
+
+        /// <summary>
+        /// The Generated folders hold only the files the generator owns, and the generator writes the developer's files only into the
+        /// ManuallyAdded folders
+        /// </summary>
+        [TestMethod]
+        public void OwnershipMatchesFolder()
+        {
+            List<GeneratedFile> files = GenerateAccount(FindSolutionFolder());
+
+            for (int i = 0; i < files.Count; i++)
+            {
+                GeneratedFile file = files[i];
+                if (file.Ownership == GeneratedFileOwnership.Owned)
+                {
+                    Assert.Contains("\\Generated\\", file.RelativePath);
+                }
+                else
+                {
+                    Assert.Contains("\\ManuallyAdded\\", file.RelativePath);
+                }
+            }
+        }
+
+        /// <summary>
+        /// A file in a Generated folder that the generator no longer produces is deleted; files outside the Generated folders are left alone
+        /// </summary>
+        [TestMethod]
+        public void OrphanedGeneratedFileIsDeleted()
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "BpuaCodeGeneration" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                string orphanedFile = Path.Combine(folder, "Project", "Generated", "Removed_SL.cs");
+                string manualFile = Path.Combine(folder, "Project", "ManuallyAdded", "Removed.cs");
+                Directory.CreateDirectory(Path.GetDirectoryName(orphanedFile)!);
+                Directory.CreateDirectory(Path.GetDirectoryName(manualFile)!);
+                File.WriteAllText(orphanedFile, "generated earlier");
+                File.WriteAllText(manualFile, "hand written");
+
+                List<GeneratedFile> files = new List<GeneratedFile>();
+                files.Add(new GeneratedFile("Project\\Generated\\Kept_SL.cs", "generated\r\n", GeneratedFileOwnership.Owned, true));
+
+                GeneratedFilesWriter writer = new GeneratedFilesWriter(folder);
+                writer.Write(files);
+                List<string> problems = writer.Check(files);
+                List<string> deletedPaths = writer.DeleteOrphanedFiles(files);
+
+                Assert.HasCount(1, problems);
+                Assert.AreEqual("Not generated: Project\\Generated\\Removed_SL.cs", problems[0]);
+                Assert.HasCount(1, deletedPaths);
+                Assert.IsFalse(File.Exists(orphanedFile));
+                Assert.IsTrue(File.Exists(manualFile));
+                Assert.IsEmpty(writer.Check(files));
+            }
+            finally
+            {
+                Directory.Delete(folder, true);
+            }
         }
 
         /// <summary>
@@ -56,11 +117,11 @@ namespace BPUA.CodeGeneration.Tests
         {
             List<GeneratedFile> files = GenerateAccount(FindSolutionFolder());
 
-            string forkHandler = FindFile(files, "BPUA.Account.BL\\LoggingIn\\LoggingInRequestHandler.cs").Content;
+            string forkHandler = FindFile(files, "BPUA.Account.BL\\Generated\\LoggingIn\\LoggingInRequestHandler.cs").Content;
             Assert.Contains("AddTargetStateName(BPUA.Account.Contracts.StateNames.LOGGED_IN);", forkHandler);
             Assert.Contains("AddTargetStateName(BPUA.Framework.FA.Abstractions.StateNames.INITIAL);", forkHandler);
 
-            string navigationHandler = FindFile(files, "BPUA.Account.BL\\SwitchingToPasswordReset\\SwitchingToPasswordResetRequestHandler.cs").Content;
+            string navigationHandler = FindFile(files, "BPUA.Account.BL\\Generated\\SwitchingToPasswordReset\\SwitchingToPasswordResetRequestHandler.cs").Content;
             Assert.Contains("AddTargetStateName(BPUA.Account.Contracts.StateNames.WAITING_FOR_PASSWORD_RESET);", navigationHandler);
             Assert.DoesNotContain("StateNames.INITIAL", navigationHandler);
 
@@ -80,11 +141,19 @@ namespace BPUA.CodeGeneration.Tests
         [TestMethod]
         public void ForkWithoutSourceStateIsReported()
         {
-            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(Path.Combine(FindSolutionFolder(), "UseCaseDiagrams", "Account.json"));
-            BpuaDiagramTransition loggingIn = diagram.Transitions[0];
-            Assert.AreEqual("LOGGING_IN", loggingIn.Name);
-            loggingIn.ToNodeIds.Remove("state-initial");
-            loggingIn.ToNodeIds.Add("state-registered");
+            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(Path.Combine(FindSolutionFolder(), "UseCaseDiagrams", "Account", "Generated", "Account.json"));
+            BpuaDiagramTransition? loggingIn = null;
+            for (int i = 0; i < diagram.Transitions.Count; i++)
+            {
+                if (diagram.Transitions[i].Name == "LOGGING_IN")
+                {
+                    loggingIn = diagram.Transitions[i];
+                }
+            }
+
+            Assert.IsNotNull(loggingIn);
+            loggingIn.ToStateNames.Remove("INITIAL");
+            loggingIn.ToStateNames.Add("REGISTERED");
 
             BpuaDiagramValidationResult validationResult = new BpuaDiagramValidator().Validate(diagram);
 
@@ -152,7 +221,7 @@ namespace BPUA.CodeGeneration.Tests
         /// <returns>Generated files</returns>
         static List<GeneratedFile> GenerateAccount(string solutionFolder)
         {
-            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(Path.Combine(solutionFolder, "UseCaseDiagrams", "Account.json"));
+            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(Path.Combine(solutionFolder, "UseCaseDiagrams", "Account", "Generated", "Account.json"));
             BpuaDiagramValidationResult validationResult = new BpuaDiagramValidator().Validate(diagram);
             Assert.IsTrue(validationResult.IsValid, "The Account diagram is not valid.");
 
@@ -201,10 +270,29 @@ namespace BPUA.CodeGeneration.Tests
         }
 
         /// <summary>
+        /// Counts the occurrences of a text in a file content
+        /// </summary>
+        /// <param name="content">File content</param>
+        /// <param name="text">Text to count</param>
+        /// <returns>Number of occurrences</returns>
+        static int CountOccurrences(string content, string text)
+        {
+            int count = 0;
+            int index = content.IndexOf(text, StringComparison.Ordinal);
+            while (index >= 0)
+            {
+                count++;
+                index = content.IndexOf(text, index + text.Length, StringComparison.Ordinal);
+            }
+
+            return count;
+        }
+
+        /// <summary>
         /// Finds the solution folder by walking up from the test output folder to the folder that holds UseCaseDiagrams
         /// </summary>
         /// <returns>Solution folder</returns>
-        static string FindSolutionFolder()
+        internal static string FindSolutionFolder()
         {
             DirectoryInfo? folder = new DirectoryInfo(AppContext.BaseDirectory);
             while (folder != null)

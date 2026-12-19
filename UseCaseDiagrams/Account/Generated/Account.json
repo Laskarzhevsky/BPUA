@@ -1,0 +1,88 @@
+{
+  "Metadata": {
+    "DomainName": "BPUA",
+    "UseCaseName": "Account",
+    "Description": "Imported from AccountUseCase.vsdx. Change the drawing and import it again instead of editing this file."
+  },
+  "States": [
+    {
+      "Name": "INITIAL",
+      "StateRole": "Initial"
+    },
+    {
+      "Name": "LOGGED_IN",
+      "StateRole": "Exit"
+    },
+    {
+      "Name": "REGISTERED",
+      "StateRole": "Exit"
+    },
+    {
+      "Name": "WAITING_FOR_ACCOUNT_REGISTRATION",
+      "StateRole": "Regular"
+    },
+    {
+      "Name": "WAITING_FOR_PASSWORD_CHANGE",
+      "StateRole": "Regular"
+    },
+    {
+      "Name": "WAITING_FOR_PASSWORD_RESET",
+      "StateRole": "Regular"
+    }
+  ],
+  "Transitions": [
+    {
+      "Name": "CHANGING_PASSWORD",
+      "FromStateName": "WAITING_FOR_PASSWORD_CHANGE",
+      "ToStateNames": [
+        "WAITING_FOR_PASSWORD_CHANGE",
+        "INITIAL"
+      ]
+    },
+    {
+      "Name": "LOGGING_IN",
+      "FromStateName": "INITIAL",
+      "ToStateNames": [
+        "INITIAL",
+        "LOGGED_IN"
+      ]
+    },
+    {
+      "Name": "REGISTERING",
+      "FromStateName": "WAITING_FOR_ACCOUNT_REGISTRATION",
+      "ToStateNames": [
+        "WAITING_FOR_ACCOUNT_REGISTRATION",
+        "REGISTERED"
+      ]
+    },
+    {
+      "Name": "RESETTING_PASSWORD",
+      "FromStateName": "WAITING_FOR_PASSWORD_RESET",
+      "ToStateNames": [
+        "WAITING_FOR_PASSWORD_RESET",
+        "INITIAL"
+      ]
+    },
+    {
+      "Name": "SWITCHING_TO_ACCOUNT_REGISTRATION",
+      "FromStateName": "INITIAL",
+      "ToStateNames": [
+        "WAITING_FOR_ACCOUNT_REGISTRATION"
+      ]
+    },
+    {
+      "Name": "SWITCHING_TO_PASSWORD_CHANGE",
+      "FromStateName": "INITIAL",
+      "ToStateNames": [
+        "WAITING_FOR_PASSWORD_CHANGE"
+      ]
+    },
+    {
+      "Name": "SWITCHING_TO_PASSWORD_RESET",
+      "FromStateName": "INITIAL",
+      "ToStateNames": [
+        "WAITING_FOR_PASSWORD_RESET"
+      ]
+    }
+  ]
+}

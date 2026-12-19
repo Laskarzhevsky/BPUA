@@ -107,14 +107,87 @@ namespace BPUA.CodeGeneration
                 }
             }
 
+            List<string> orphanedPaths = FindOrphanedFiles(files);
+            for (int i = 0; i < orphanedPaths.Count; i++)
+            {
+                problems.Add("Not generated: " + orphanedPaths[i]);
+            }
+
             return problems;
+        }
+
+        /// <summary>
+        /// Deletes the files in the Generated folders that the generator no longer produces, for example after a transition was removed
+        /// from the diagram. Only Generated folders are touched, because nobody else writes there.
+        /// </summary>
+        /// <param name="files">Generated files</param>
+        /// <returns>Relative paths of the deleted files</returns>
+        public List<string> DeleteOrphanedFiles(List<GeneratedFile> files)
+        {
+            List<string> orphanedPaths = FindOrphanedFiles(files);
+            for (int i = 0; i < orphanedPaths.Count; i++)
+            {
+                File.Delete(Path.Combine(_solutionFolder, orphanedPaths[i]));
+            }
+
+            return orphanedPaths;
         }
         #endregion
 
         #region Methods
         /// <summary>
-        /// Finds an existing created-once file: by its path, or by its name anywhere in its project folder, because the developer may
-        /// have moved it, for example into a folder of its own next to its activities
+        /// Finds the files in the Generated folders of the generated projects that are not among the generated files
+        /// </summary>
+        /// <param name="files">Generated files</param>
+        /// <returns>Relative paths of the orphaned files</returns>
+        List<string> FindOrphanedFiles(List<GeneratedFile> files)
+        {
+            string marker = "\\" + UseCaseCodeGenerator.GeneratedFolderName + "\\";
+            HashSet<string> generatedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            List<string> generatedFolders = new List<string>();
+            for (int i = 0; i < files.Count; i++)
+            {
+                string relativePath = files[i].RelativePath;
+                generatedPaths.Add(relativePath);
+
+                int markerIndex = relativePath.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+                if (markerIndex > 0)
+                {
+                    string generatedFolder = relativePath.Substring(0, markerIndex + marker.Length - 1);
+                    if (!generatedFolders.Contains(generatedFolder))
+                    {
+                        generatedFolders.Add(generatedFolder);
+                    }
+                }
+            }
+
+            List<string> orphanedPaths = new List<string>();
+            for (int i = 0; i < generatedFolders.Count; i++)
+            {
+                string fullFolder = Path.Combine(_solutionFolder, generatedFolders[i]);
+                if (!Directory.Exists(fullFolder))
+                {
+                    continue;
+                }
+
+                string[] existingFiles = Directory.GetFiles(fullFolder, "*", SearchOption.AllDirectories);
+                for (int j = 0; j < existingFiles.Length; j++)
+                {
+                    string relativePath = Path.GetRelativePath(_solutionFolder, existingFiles[j]);
+                    if (!generatedPaths.Contains(relativePath))
+                    {
+                        orphanedPaths.Add(relativePath);
+                    }
+                }
+            }
+
+            orphanedPaths.Sort(StringComparer.OrdinalIgnoreCase);
+            return orphanedPaths;
+        }
+
+        /// <summary>
+        /// Finds an existing created-once file: by its path, or by its name anywhere in its project folder outside the Generated folder,
+        /// because the developer may have moved it
         /// </summary>
         /// <param name="file">Generated file</param>
         /// <returns>Full path of the existing file, or null</returns>
@@ -137,7 +210,8 @@ namespace BPUA.CodeGeneration
             {
                 string candidate = candidates[i];
                 bool isBuildOutput = candidate.Contains("\\bin\\", StringComparison.OrdinalIgnoreCase) || candidate.Contains("\\obj\\", StringComparison.OrdinalIgnoreCase);
-                if (!isBuildOutput)
+                bool isGenerated = candidate.Contains("\\" + UseCaseCodeGenerator.GeneratedFolderName + "\\", StringComparison.OrdinalIgnoreCase);
+                if (!isBuildOutput && !isGenerated)
                 {
                     return candidate;
                 }
