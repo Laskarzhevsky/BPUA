@@ -29,6 +29,7 @@ namespace BPUA.Account.BL
         /// </summary>
         public SwitchingToPasswordResetRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
+            AddTargetStateName(BPUA.Account.Contracts.StateNames.WAITING_FOR_PASSWORD_RESET);
         }
         #endregion
 

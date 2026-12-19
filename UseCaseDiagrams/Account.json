@@ -4,9 +4,8 @@
     "DiagramName": "Account Use Case",
     "DomainName": "BPUA",
     "UseCaseName": "Account",
-    "DefaultApplicationLayerName": "SL",
     "RootNamespace": "BPUA.Account",
-    "Description": "The Account use case of the BPUA infrastructure solution; the source of the generated contracts, identifiers, routes and handler skeletons. The picture is AccountUseCase.png.",
+    "Description": "The Account use case of the BPUA infrastructure solution. The picture is AccountUseCase.png.",
     "Version": "1.0"
   },
   "Nodes": [
@@ -16,7 +15,6 @@
       "DisplayText": "<< Initial State >>",
       "NodeType": "State",
       "StateRole": "Initial",
-      "ApplicationLayerName": "SL",
       "X": 300,
       "Y": 245,
       "Width": 50,
@@ -28,7 +26,6 @@
       "DisplayText": "LOGGED_IN",
       "NodeType": "State",
       "StateRole": "Exit",
-      "ApplicationLayerName": "SL",
       "X": 0,
       "Y": 240
     },
@@ -38,7 +35,6 @@
       "DisplayText": "WAITING_FOR_PASSWORD_CHANGE",
       "NodeType": "State",
       "StateRole": "Regular",
-      "ApplicationLayerName": "SL",
       "X": 430,
       "Y": 240
     },
@@ -48,7 +44,6 @@
       "DisplayText": "WAITING_FOR_PASSWORD_RESET",
       "NodeType": "State",
       "StateRole": "Regular",
-      "ApplicationLayerName": "SL",
       "X": 430,
       "Y": 385
     },
@@ -58,7 +53,6 @@
       "DisplayText": "WAITING_FOR_ACCOUNT_REGISTRATION",
       "NodeType": "State",
       "StateRole": "Regular",
-      "ApplicationLayerName": "SL",
       "X": 170,
       "Y": 595
     },
@@ -68,82 +62,59 @@
       "DisplayText": "REGISTERED",
       "NodeType": "State",
       "StateRole": "Exit",
-      "ApplicationLayerName": "SL",
       "X": 850,
       "Y": 595
     }
   ],
   "Transitions": [
     {
-      "Id": "transition-initializing-use-case",
-      "Name": "INITIALIZING_USE_CASE",
-      "TransitionType": "Initialization",
-      "ApplicationLayerNames": [ "BL", "DPL", "DAL" ],
-      "Description": "The framework activates each layer of the use case by calling this transition directly, so it has no source state and no routes."
-    },
-    {
       "Id": "transition-logging-in",
       "Name": "LOGGING_IN",
       "FromNodeId": "state-initial",
-      "ToNodeId": "state-logged-in",
-      "TransitionType": "Business",
-      "ApplicationLayerNames": [ "SL", "BL", "DPL", "DAL" ],
-      "DataContractName": "IAccount",
-      "HandlerClassName": "LoggingInTransitionHandler"
+      "ToNodeIds": [ "state-logged-in", "state-initial" ],
+      "TransitionType": "Business"
     },
     {
       "Id": "transition-switching-to-password-change",
       "Name": "SWITCHING_TO_PASSWORD_CHANGE",
       "FromNodeId": "state-initial",
-      "ToNodeId": "state-waiting-for-password-change",
-      "TransitionType": "Navigation",
-      "ApplicationLayerNames": [ "SL", "BL", "DPL", "DAL" ],
-      "DataContractName": "IAccount"
+      "ToNodeIds": [ "state-waiting-for-password-change" ],
+      "TransitionType": "Navigation"
     },
     {
       "Id": "transition-changing-password",
       "Name": "CHANGING_PASSWORD",
       "FromNodeId": "state-waiting-for-password-change",
-      "ToNodeId": "state-logged-in",
-      "TransitionType": "Business",
-      "ApplicationLayerNames": [ "SL", "BL", "DPL", "DAL" ],
-      "DataContractName": "IAccount"
+      "ToNodeIds": [ "state-waiting-for-password-change", "state-initial" ],
+      "TransitionType": "Business"
     },
     {
       "Id": "transition-switching-to-password-reset",
       "Name": "SWITCHING_TO_PASSWORD_RESET",
       "FromNodeId": "state-initial",
-      "ToNodeId": "state-waiting-for-password-reset",
-      "TransitionType": "Navigation",
-      "ApplicationLayerNames": [ "SL", "BL", "DPL", "DAL" ],
-      "DataContractName": "IAccount"
+      "ToNodeIds": [ "state-waiting-for-password-reset" ],
+      "TransitionType": "Navigation"
     },
     {
       "Id": "transition-resetting-password",
       "Name": "RESETTING_PASSWORD",
       "FromNodeId": "state-waiting-for-password-reset",
-      "ToNodeId": "state-logged-in",
-      "TransitionType": "Business",
-      "ApplicationLayerNames": [ "SL", "BL", "DPL", "DAL" ],
-      "DataContractName": "IAccount"
+      "ToNodeIds": [ "state-waiting-for-password-reset", "state-initial" ],
+      "TransitionType": "Business"
     },
     {
       "Id": "transition-switching-to-account-registration",
       "Name": "SWITCHING_TO_ACCOUNT_REGISTRATION",
       "FromNodeId": "state-initial",
-      "ToNodeId": "state-waiting-for-account-registration",
-      "TransitionType": "Navigation",
-      "ApplicationLayerNames": [ "SL", "BL", "DPL", "DAL" ],
-      "DataContractName": "IAccount"
+      "ToNodeIds": [ "state-waiting-for-account-registration" ],
+      "TransitionType": "Navigation"
     },
     {
       "Id": "transition-registering",
       "Name": "REGISTERING",
       "FromNodeId": "state-waiting-for-account-registration",
-      "ToNodeId": "state-registered",
-      "TransitionType": "Business",
-      "ApplicationLayerNames": [ "SL", "BL", "DPL", "DAL" ],
-      "DataContractName": "IAccount"
+      "ToNodeIds": [ "state-waiting-for-account-registration", "state-registered" ],
+      "TransitionType": "Business"
     }
   ]
 }

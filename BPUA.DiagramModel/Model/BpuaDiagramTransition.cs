@@ -16,10 +16,8 @@ namespace BPUA.DiagramModel.Model
             Name = string.Empty;
             DisplayText = string.Empty;
             FromNodeId = string.Empty;
-            ToNodeId = string.Empty;
+            ToNodeIds = new List<string>();
             ApplicationLayerName = string.Empty;
-            ApplicationLayerNames = new List<string>();
-            DataContractName = string.Empty;
             TransitionClassName = string.Empty;
             HandlerClassName = string.Empty;
             GuardName = string.Empty;
@@ -44,7 +42,12 @@ namespace BPUA.DiagramModel.Model
 
         public string FromNodeId { get; set; }
 
-        public string ToNodeId { get; set; }
+        /// <summary>
+        /// Gets or sets the ids of the states the transition may end in. A transition with one destination always ends there.
+        /// A transition with several destinations is a fork: business logic chooses the destination, and until business logic
+        /// decides otherwise the process stays in the source state.
+        /// </summary>
+        public List<string> ToNodeIds { get; set; }
 
         #endregion
 
@@ -53,18 +56,6 @@ namespace BPUA.DiagramModel.Model
         public BpuaTransitionType TransitionType { get; set; }
 
         public string ApplicationLayerName { get; set; }
-
-        /// <summary>
-        /// Gets or sets the column of application layers the transition passes through, in order, for example SL, BL, DPL, DAL.
-        /// Each layer gets a transition handler; each pair of neighbouring layers gets a request route.
-        /// When the column starts with SL, the source state of the transition requests it.
-        /// </summary>
-        public List<string> ApplicationLayerNames { get; set; }
-
-        /// <summary>
-        /// Gets or sets the name of the data contract the transition carries, for example IAccount
-        /// </summary>
-        public string DataContractName { get; set; }
 
         public string TransitionClassName { get; set; }
 

@@ -29,6 +29,7 @@ namespace BPUA.Account.BL
         /// </summary>
         public SwitchingToAccountRegistrationRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
+            AddTargetStateName(BPUA.Account.Contracts.StateNames.WAITING_FOR_ACCOUNT_REGISTRATION);
         }
         #endregion
 

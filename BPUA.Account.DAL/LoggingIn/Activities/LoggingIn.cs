@@ -7,7 +7,7 @@ namespace BPUA.Account.DAL
     /// <summary>
     /// Provides functionality of the transition handler for the "LoggingIn" transition of the account use case in the data access logic application layer
     /// </summary>
-    public partial class LoggingInTransitionHandler
+    public partial class LoggingInRequestHandler
     {
         #region Private Methods
         /// <summary>

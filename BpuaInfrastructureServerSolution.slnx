@@ -32,11 +32,11 @@
     <Project Path="BPUA.Framework.NFA.Boot/BPUA.Framework.NFA.Boot.csproj" />
   </Folder>
   <Folder Name="/FrameworkTests/">
-    <Project Path="BPUA.Account.Tests/BPUA.Account.Tests.csproj" Id="fce09d30-ac62-4207-a34c-dfe8d21c914b" />
     <Project Path="BPUA.Application.BootTests/BPUA.Application.BootTests.csproj" />
     <Project Path="BPUA.Framework.Tests.Infrastructure/BPUA.Framework.Tests.Infrastructure.csproj" Id="d1726330-baea-49c8-8108-248a9f4f3529" />
   </Folder>
-  <Folder Name="/FrameworkTests/BPUAApplicationBootTestsDependencies/">
+  <Folder Name="/HostedApplicationLayers/" />
+  <Folder Name="/HostedApplicationLayers/Account/">
     <Project Path="BPUA.Account.BL/BPUA.Account.BL.csproj" />
     <Project Path="BPUA.Account.Contracts.BL/BPUA.Account.Contracts.BL.csproj" />
     <Project Path="BPUA.Account.Contracts.DAL/BPUA.Account.Contracts.DAL.csproj" />
@@ -47,6 +47,9 @@
     <Project Path="BPUA.Account.DPL/BPUA.Account.DPL.csproj" />
     <Project Path="BPUA.Account.RequestRouteHandlers/BPUA.Account.RequestRouteHandlers.csproj" Id="a7ebd7ff-e868-46e5-9f1f-a3b433975197" />
     <Project Path="BPUA.Account.SL/BPUA.Account.SL.csproj" />
+  </Folder>
+  <Folder Name="/HostedApplicationLayersTests/">
+    <Project Path="BPUA.Account.Tests/BPUA.Account.Tests.csproj" Id="fce09d30-ac62-4207-a34c-dfe8d21c914b" />
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path="SharedBuildSettings.props" />

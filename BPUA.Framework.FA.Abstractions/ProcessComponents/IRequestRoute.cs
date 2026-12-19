@@ -51,14 +51,6 @@ namespace BPUA.Framework.FA.Abstractions
         {
             get; set;
         }
-
-        /// <summary>
-        /// Gets target state names
-        /// </summary>
-        IReadOnlyList<string> TargetStateNames
-        {
-            get;
-        }
         #endregion
 
         #region Methods

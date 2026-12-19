@@ -29,6 +29,8 @@ namespace BPUA.Account.BL
         /// </summary>
         public ChangingPasswordRequestHandler() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
         {
+            AddTargetStateName(BPUA.Account.Contracts.StateNames.WAITING_FOR_PASSWORD_CHANGE);
+            AddTargetStateName(BPUA.Framework.FA.Abstractions.StateNames.INITIAL);
         }
         #endregion
 

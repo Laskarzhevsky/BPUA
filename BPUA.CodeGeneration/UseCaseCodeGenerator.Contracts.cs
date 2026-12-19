@@ -43,11 +43,11 @@ namespace {{ContractsNamespace}}
             }
 
             List<string> transitionNames = new List<string>();
-            for (int i = 0; i < _diagram.Transitions.Count; i++)
+            for (int i = 0; i < _transitions.Count; i++)
             {
-                if (!IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.TransitionsNames), _diagram.Transitions[i].Name))
+                if (!IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.TransitionsNames), _transitions[i].Name))
                 {
-                    transitionNames.Add(_diagram.Transitions[i].Name);
+                    transitionNames.Add(_transitions[i].Name);
                 }
             }
 
@@ -155,28 +155,16 @@ namespace {{layerNamespace}}
                     for (int j = 0; j < states.Count; j++)
                     {
                         string pascalName = NameConverter.ToPascalCase(states[j].Name);
-                        string stateNamesClass = ContractsNamespace + ".StateNames";
-                        if (IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.StateNames), states[j].Name))
-                        {
-                            stateNamesClass = "BPUA.Framework.FA.Abstractions.StateNames";
-                        }
-
-                        AddIdentifierFile(project, layerName, pascalName, "StateName = " + stateNamesClass + "." + states[j].Name);
+                        AddIdentifierFile(project, layerName, pascalName, "StateName = " + GetStateNameReference(states[j].Name));
                     }
                 }
                 else
                 {
-                    List<BpuaDiagramTransition> transitions = GetTransitionsOfLayer(layerName);
+                    List<PipelineTransition> transitions = GetTransitionsOfLayer(layerName);
                     for (int j = 0; j < transitions.Count; j++)
                     {
                         string pascalName = NameConverter.ToPascalCase(transitions[j].Name);
-                        string transitionsNamesClass = ContractsNamespace + ".TransitionsNames";
-                        if (IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.TransitionsNames), transitions[j].Name))
-                        {
-                            transitionsNamesClass = "BPUA.Framework.FA.Abstractions.TransitionsNames";
-                        }
-
-                        AddIdentifierFile(project, layerName, pascalName, "TransitionName = " + transitionsNamesClass + "." + transitions[j].Name);
+                        AddIdentifierFile(project, layerName, pascalName, "TransitionName = " + GetTransitionNameReference(transitions[j].Name));
                     }
                 }
             }

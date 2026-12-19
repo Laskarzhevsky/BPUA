@@ -32,6 +32,11 @@ namespace BPUA.CodeGeneration
         /// The generated files
         /// </summary>
         readonly List<GeneratedFile> _files;
+
+        /// <summary>
+        /// The transitions of the use case as pipelines of layer handlers: the framework initialization transition and the transitions of the diagram
+        /// </summary>
+        readonly List<PipelineTransition> _transitions;
         #endregion
 
         #region Constructors
@@ -43,6 +48,7 @@ namespace BPUA.CodeGeneration
         {
             _diagram = diagram;
             _files = new List<GeneratedFile>();
+            _transitions = new List<PipelineTransition>();
         }
         #endregion
 
@@ -55,6 +61,7 @@ namespace BPUA.CodeGeneration
         {
             _files.Clear();
             CheckSupportedDiagram();
+            BuildPipelineTransitions();
 
             GenerateBaseContract();
             GenerateLayerContracts();
@@ -135,33 +142,53 @@ namespace BPUA.CodeGeneration
         }
 
         /// <summary>
-        /// Gets the name of the class that names a transition handler of a transition
+        /// Gets the name of the request handler class of a transition, the same in every layer
         /// </summary>
         /// <param name="transition">Transition</param>
-        /// <returns>Handler class name, by default the transition name followed by RequestHandler</returns>
-        static string GetTransitionHandlerClassName(BpuaDiagramTransition transition)
+        /// <returns>The transition name followed by RequestHandler</returns>
+        static string GetTransitionHandlerClassName(PipelineTransition transition)
         {
-            if (string.IsNullOrWhiteSpace(transition.HandlerClassName))
-            {
-                return NameConverter.ToPascalCase(transition.Name) + "RequestHandler";
-            }
-
-            return transition.HandlerClassName;
+            return NameConverter.ToPascalCase(transition.Name) + "RequestHandler";
         }
 
         /// <summary>
         /// Gets the name of the state handler class of a state
         /// </summary>
         /// <param name="state">State node</param>
-        /// <returns>Handler class name, by default the state name followed by StateHandler</returns>
+        /// <returns>The state name followed by StateHandler</returns>
         static string GetStateHandlerClassName(BpuaDiagramNode state)
         {
-            if (string.IsNullOrWhiteSpace(state.HandlerClassName))
+            return NameConverter.ToPascalCase(state.Name) + "StateHandler";
+        }
+
+        /// <summary>
+        /// Gets the reference to the constant of a state name: framework states, such as INITIAL, are defined by the framework
+        /// </summary>
+        /// <param name="stateName">State constant name</param>
+        /// <returns>Full reference, for example BPUA.Account.Contracts.StateNames.LOGGED_IN</returns>
+        string GetStateNameReference(string stateName)
+        {
+            if (IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.StateNames), stateName))
             {
-                return NameConverter.ToPascalCase(state.Name) + "StateHandler";
+                return "BPUA.Framework.FA.Abstractions.StateNames." + stateName;
             }
 
-            return state.HandlerClassName;
+            return ContractsNamespace + ".StateNames." + stateName;
+        }
+
+        /// <summary>
+        /// Gets the reference to the constant of a transition name: framework transitions, such as INITIALIZING_USE_CASE, are defined by the framework
+        /// </summary>
+        /// <param name="transitionName">Transition constant name</param>
+        /// <returns>Full reference, for example BPUA.Account.Contracts.TransitionsNames.LOGGING_IN</returns>
+        string GetTransitionNameReference(string transitionName)
+        {
+            if (IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.TransitionsNames), transitionName))
+            {
+                return "BPUA.Framework.FA.Abstractions.TransitionsNames." + transitionName;
+            }
+
+            return ContractsNamespace + ".TransitionsNames." + transitionName;
         }
 
         /// <summary>
@@ -211,17 +238,46 @@ namespace BPUA.CodeGeneration
         }
 
         /// <summary>
+        /// Builds the pipeline of every transition by the BPUA rule: the framework initialization transition passes BL, DPL and DAL and
+        /// is called directly; every transition of the diagram passes SL, BL, DPL and DAL and is routed from its source state
+        /// </summary>
+        void BuildPipelineTransitions()
+        {
+            _transitions.Clear();
+
+            List<string> initializationLayers = new List<string>();
+            initializationLayers.Add("BL");
+            initializationLayers.Add("DPL");
+            initializationLayers.Add("DAL");
+            _transitions.Add(new PipelineTransition(nameof(BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_USE_CASE), initializationLayers, string.Empty, new List<string>(), false));
+
+            for (int i = 0; i < _diagram.Transitions.Count; i++)
+            {
+                BpuaDiagramTransition transition = _diagram.Transitions[i];
+
+                List<string> destinationStateNames = new List<string>();
+                for (int j = 0; j < transition.ToNodeIds.Count; j++)
+                {
+                    destinationStateNames.Add(GetStateNode(transition.ToNodeIds[j], transition.Name).Name);
+                }
+
+                List<string> layers = new List<string>(LayerOrder);
+                _transitions.Add(new PipelineTransition(transition.Name, layers, GetStateNode(transition.FromNodeId, transition.Name).Name, destinationStateNames, true));
+            }
+        }
+
+        /// <summary>
         /// Gets the transitions that pass through an application layer
         /// </summary>
         /// <param name="layerName">Application layer name</param>
         /// <returns>Transitions</returns>
-        List<BpuaDiagramTransition> GetTransitionsOfLayer(string layerName)
+        List<PipelineTransition> GetTransitionsOfLayer(string layerName)
         {
-            List<BpuaDiagramTransition> transitions = new List<BpuaDiagramTransition>();
-            for (int i = 0; i < _diagram.Transitions.Count; i++)
+            List<PipelineTransition> transitions = new List<PipelineTransition>();
+            for (int i = 0; i < _transitions.Count; i++)
             {
-                BpuaDiagramTransition transition = _diagram.Transitions[i];
-                if (transition.ApplicationLayerNames.Contains(layerName))
+                PipelineTransition transition = _transitions[i];
+                if (transition.LayerNames.Contains(layerName))
                 {
                     transitions.Add(transition);
                 }
@@ -262,46 +318,31 @@ namespace BPUA.CodeGeneration
         /// <returns>True when the layer makes requests</returns>
         bool MakesRequests(string layerName)
         {
-            List<BpuaDiagramTransition> transitions = GetTransitionsOfLayer(layerName);
+            List<PipelineTransition> transitions = GetTransitionsOfLayer(layerName);
             for (int i = 0; i < transitions.Count; i++)
             {
-                List<string> column = transitions[i].ApplicationLayerNames;
-                if (column.IndexOf(layerName) < column.Count - 1)
+                PipelineTransition transition = transitions[i];
+                if (transition.IsRouted && transition.LayerNames.IndexOf(layerName) < transition.LayerNames.Count - 1)
                 {
                     return true;
                 }
             }
 
-            return layerName == "SL" && GetTransitionsOfLayer("SL").Count > 0;
+            return false;
         }
 
         /// <summary>
-        /// Determines whether a transition gets request routes. An initialization transition gets none: the framework activates a use
-        /// case by calling the initialization transition handler of each layer directly.
+        /// Gets a state node of a transition
         /// </summary>
-        /// <param name="transition">Transition</param>
-        /// <returns>True when the transition has a route for each hop of its column</returns>
-        static bool HasRequestRoutes(BpuaDiagramTransition transition)
+        /// <param name="nodeId">Node id</param>
+        /// <param name="transitionName">Transition name, for the error message</param>
+        /// <returns>State node</returns>
+        BpuaDiagramNode GetStateNode(string nodeId, string transitionName)
         {
-            if (transition.TransitionType == BpuaTransitionType.Initialization)
-            {
-                return false;
-            }
-
-            return transition.ApplicationLayerNames.Count > 1;
-        }
-
-        /// <summary>
-        /// Gets the source state of a transition
-        /// </summary>
-        /// <param name="transition">Transition</param>
-        /// <returns>Source state node</returns>
-        BpuaDiagramNode GetSourceState(BpuaDiagramTransition transition)
-        {
-            BpuaDiagramNode node = _diagram.FindNodeById(transition.FromNodeId);
+            BpuaDiagramNode node = _diagram.FindNodeById(nodeId);
             if (node == null)
             {
-                throw new InvalidOperationException($"Transition {transition.Name} has no source state.");
+                throw new InvalidOperationException($"Transition {transitionName} refers to the missing state '{nodeId}'.");
             }
 
             return node;
@@ -327,15 +368,6 @@ namespace BPUA.CodeGeneration
             if (!IsFrameworkName(typeof(BPUA.Framework.FA.Abstractions.DomainNames), _diagram.Metadata.DomainName))
             {
                 throw new NotSupportedException($"The domain '{_diagram.Metadata.DomainName}' is not defined by BPUA.Framework.FA.Abstractions.DomainNames; other domains are not supported yet.");
-            }
-
-            for (int i = 0; i < _diagram.Transitions.Count; i++)
-            {
-                BpuaDiagramTransition transition = _diagram.Transitions[i];
-                if (HasRequestRoutes(transition) && string.IsNullOrWhiteSpace(transition.DataContractName))
-                {
-                    throw new NotSupportedException($"Transition {transition.Name} has request routes but no data contract name.");
-                }
             }
         }
         #endregion

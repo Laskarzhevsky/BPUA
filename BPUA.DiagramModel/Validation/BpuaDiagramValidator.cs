@@ -203,10 +203,8 @@ namespace BPUA.DiagramModel.Validation
                     }
                 }
 
-                ValidateApplicationLayerNames(transition, result);
-
                 // The framework activates a use case by calling the initialization transition of each layer directly, so it has no source or target state
-                bool isUnboundInitialization = transition.TransitionType == BpuaTransitionType.Initialization && string.IsNullOrWhiteSpace(transition.FromNodeId) == true && string.IsNullOrWhiteSpace(transition.ToNodeId) == true;
+                bool isUnboundInitialization = transition.TransitionType == BpuaTransitionType.Initialization && string.IsNullOrWhiteSpace(transition.FromNodeId) == true && (transition.ToNodeIds == null || transition.ToNodeIds.Count == 0);
                 if (isUnboundInitialization == true)
                 {
                     index = index + 1;
@@ -225,17 +223,7 @@ namespace BPUA.DiagramModel.Validation
                     }
                 }
 
-                if (string.IsNullOrWhiteSpace(transition.ToNodeId) == true)
-                {
-                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_TO_MISSING", "Transition target node id is missing.", transition.Id);
-                }
-                else
-                {
-                    if (nodeIds.ContainsKey(transition.ToNodeId) == false)
-                    {
-                        result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_TO_NOT_FOUND", "Transition target node does not exist.", transition.Id);
-                    }
-                }
+                ValidateDestinations(transition, nodeIds, result);
 
                 if (transition.TransitionType == BpuaTransitionType.Unknown)
                 {
@@ -247,48 +235,45 @@ namespace BPUA.DiagramModel.Validation
         }
 
         /// <summary>
-        /// Checks that the column of application layers of a transition names known layers in the order SL, BL, DPL, DAL without gaps
+        /// Checks the destination states of a transition: at least one, each existing and named once. A fork, which has several
+        /// destinations, stays in its source state until business logic decides otherwise, so the source state should be one of them.
         /// </summary>
         /// <param name="transition">Transition</param>
+        /// <param name="nodeIds">Ids of the diagram nodes</param>
         /// <param name="result">Validation result</param>
-        private void ValidateApplicationLayerNames(BpuaDiagramTransition transition, BpuaDiagramValidationResult result)
+        private void ValidateDestinations(BpuaDiagramTransition transition, Dictionary<string, int> nodeIds, BpuaDiagramValidationResult result)
         {
-            if (transition.ApplicationLayerNames == null || transition.ApplicationLayerNames.Count == 0)
+            if (transition.ToNodeIds == null || transition.ToNodeIds.Count == 0)
             {
+                result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_TO_MISSING", "Transition target node id is missing.", transition.Id);
                 return;
             }
 
-            List<string> layerOrder = new List<string>();
-            layerOrder.Add("SL");
-            layerOrder.Add("BL");
-            layerOrder.Add("DPL");
-            layerOrder.Add("DAL");
-
-            int previousPosition = -1;
+            List<string> checkedNodeIds = new List<string>();
             int index = 0;
-            while (index < transition.ApplicationLayerNames.Count)
+            while (index < transition.ToNodeIds.Count)
             {
-                string layerName = transition.ApplicationLayerNames[index];
-                int position = layerOrder.IndexOf(layerName);
-                if (position < 0)
+                string toNodeId = transition.ToNodeIds[index];
+                if (string.IsNullOrWhiteSpace(toNodeId) == true)
                 {
-                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_LAYER_UNKNOWN", "Transition names an unknown application layer '" + layerName + "'.", transition.Id);
-                    return;
+                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_TO_MISSING", "Transition target node id is missing.", transition.Id);
+                }
+                else if (nodeIds.ContainsKey(toNodeId) == false)
+                {
+                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_TO_NOT_FOUND", "Transition target node does not exist.", transition.Id);
+                }
+                else if (checkedNodeIds.Contains(toNodeId) == true)
+                {
+                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_TO_DUPLICATE", "Transition names the same target node twice.", transition.Id);
                 }
 
-                if (previousPosition >= 0 && position != previousPosition + 1)
-                {
-                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_LAYER_ORDER", "Transition layers must follow the order SL, BL, DPL, DAL without gaps.", transition.Id);
-                    return;
-                }
-
-                previousPosition = position;
+                checkedNodeIds.Add(toNodeId);
                 index = index + 1;
             }
 
-            if (transition.ApplicationLayerNames[0] == "SL" && string.IsNullOrWhiteSpace(transition.FromNodeId) == true)
+            if (transition.ToNodeIds.Count > 1 && transition.ToNodeIds.Contains(transition.FromNodeId) == false)
             {
-                result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_SL_WITHOUT_SOURCE", "A transition that starts in SL must have a source state, which requests it.", transition.Id);
+                result.AddMessage(BpuaValidationSeverity.Warning, "FORK_WITHOUT_SOURCE_STATE", "The fork does not list its source state among its destinations, although it stays there until business logic decides.", transition.Id);
             }
         }
 

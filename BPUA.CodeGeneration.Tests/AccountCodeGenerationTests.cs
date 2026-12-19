@@ -44,7 +44,61 @@ namespace BPUA.CodeGeneration.Tests
 
             Assert.AreEqual(21, CountFiles(files, "BPUA.Account.RequestRouteHandlers\\", "_SL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\", "_BL.cs") + CountFiles(files, "BPUA.Account.RequestRouteHandlers\\", "_DPL.cs"), "7 routed transitions x 3 hops");
             Assert.AreEqual(6, CountFiles(files, "BPUA.Account.Contracts.SL\\BpuIdentifiers\\", ".cs"), "one SL identifier per state");
-            Assert.AreEqual(8, CountFiles(files, "BPUA.Account.Contracts.DAL\\BpuIdentifiers\\", ".cs"), "one DAL identifier per transition");
+            Assert.AreEqual(8, CountFiles(files, "BPUA.Account.Contracts.DAL\\BpuIdentifiers\\", ".cs"), "one DAL identifier per diagram transition plus the framework initialization transition");
+        }
+
+        /// <summary>
+        /// Only the business logic handler names the target states, because business logic alone decides them: a fork names all its
+        /// destinations, an ordinary transition its one destination; routes and the other layers name none
+        /// </summary>
+        [TestMethod]
+        public void OnlyBusinessLogicHandlerNamesTargetStates()
+        {
+            List<GeneratedFile> files = GenerateAccount(FindSolutionFolder());
+
+            string forkHandler = FindFile(files, "BPUA.Account.BL\\LoggingIn\\LoggingInRequestHandler.cs").Content;
+            Assert.Contains("AddTargetStateName(BPUA.Account.Contracts.StateNames.LOGGED_IN);", forkHandler);
+            Assert.Contains("AddTargetStateName(BPUA.Framework.FA.Abstractions.StateNames.INITIAL);", forkHandler);
+
+            string navigationHandler = FindFile(files, "BPUA.Account.BL\\SwitchingToPasswordReset\\SwitchingToPasswordResetRequestHandler.cs").Content;
+            Assert.Contains("AddTargetStateName(BPUA.Account.Contracts.StateNames.WAITING_FOR_PASSWORD_RESET);", navigationHandler);
+            Assert.DoesNotContain("StateNames.INITIAL", navigationHandler);
+
+            for (int i = 0; i < files.Count; i++)
+            {
+                bool isBusinessLogicHandler = files[i].RelativePath.StartsWith("BPUA.Account.BL\\", StringComparison.Ordinal);
+                if (!isBusinessLogicHandler)
+                {
+                    Assert.DoesNotContain("AddTargetStateName", files[i].Content, files[i].RelativePath);
+                }
+            }
+        }
+
+        /// <summary>
+        /// A fork stays in its source state until business logic decides, so the validator warns when the source state is not a destination
+        /// </summary>
+        [TestMethod]
+        public void ForkWithoutSourceStateIsReported()
+        {
+            BpuaDiagram diagram = new BpuaDiagramSerializer().LoadFromFile(Path.Combine(FindSolutionFolder(), "UseCaseDiagrams", "Account.json"));
+            BpuaDiagramTransition loggingIn = diagram.Transitions[0];
+            Assert.AreEqual("LOGGING_IN", loggingIn.Name);
+            loggingIn.ToNodeIds.Remove("state-initial");
+            loggingIn.ToNodeIds.Add("state-registered");
+
+            BpuaDiagramValidationResult validationResult = new BpuaDiagramValidator().Validate(diagram);
+
+            bool warned = false;
+            for (int i = 0; i < validationResult.Messages.Count; i++)
+            {
+                if (validationResult.Messages[i].Code == "FORK_WITHOUT_SOURCE_STATE")
+                {
+                    warned = true;
+                }
+            }
+
+            Assert.IsTrue(warned);
+            Assert.IsTrue(validationResult.IsValid, "The warning does not make the diagram invalid.");
         }
 
         /// <summary>
@@ -103,6 +157,25 @@ namespace BPUA.CodeGeneration.Tests
             Assert.IsTrue(validationResult.IsValid, "The Account diagram is not valid.");
 
             return new UseCaseCodeGenerator(diagram).Generate();
+        }
+
+        /// <summary>
+        /// Finds a generated file by its relative path
+        /// </summary>
+        /// <param name="files">Generated files</param>
+        /// <param name="relativePath">Relative path</param>
+        /// <returns>Generated file</returns>
+        static GeneratedFile FindFile(List<GeneratedFile> files, string relativePath)
+        {
+            for (int i = 0; i < files.Count; i++)
+            {
+                if (files[i].RelativePath == relativePath)
+                {
+                    return files[i];
+                }
+            }
+
+            throw new AssertFailedException("The file " + relativePath + " was not generated.");
         }
 
         /// <summary>

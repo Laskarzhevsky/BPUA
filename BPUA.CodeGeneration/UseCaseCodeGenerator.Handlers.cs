@@ -1,6 +1,7 @@
 using BPUA.DiagramModel.Model;
 
 using System.Collections.Generic;
+using System.Text;
 
 namespace BPUA.CodeGeneration
 {
@@ -10,14 +11,15 @@ namespace BPUA.CodeGeneration
         /// <summary>
         /// Generates the transition handlers of the BL, DPL and DAL layers. The handler file, which holds the identification and calls
         /// the activity, is owned by the generator. The activity file holds the behaviour and is written only once: a layer followed by
-        /// another layer passes the request on, the last layer of the column does nothing yet.
+        /// another layer passes the request on, the last layer of the pipeline does nothing yet. Until business logic decides, a fork
+        /// stays in its source state.
         /// </summary>
         void GenerateTransitionHandlers()
         {
-            for (int i = 0; i < _diagram.Transitions.Count; i++)
+            for (int i = 0; i < _transitions.Count; i++)
             {
-                BpuaDiagramTransition transition = _diagram.Transitions[i];
-                List<string> column = transition.ApplicationLayerNames;
+                PipelineTransition transition = _transitions[i];
+                List<string> column = transition.LayerNames;
                 string pascalName = NameConverter.ToPascalCase(transition.Name);
                 string handlerClassName = GetTransitionHandlerClassName(transition);
 
@@ -33,6 +35,16 @@ namespace BPUA.CodeGeneration
                     string project = RootNamespace + "." + layerName;
                     string layerNamespace = RootNamespace + "." + layerName;
                     string summary = $"Provides functionality of the transition handler for the \"{pascalName}\" transition of the {UseCaseText} use case in the {GetLayerText(layerName)} application layer";
+
+                    // Business logic is the only layer that decides the target state, so only its handler names the states it may choose
+                    StringBuilder targetStateNames = new StringBuilder();
+                    if (layerName == "BL")
+                    {
+                        for (int k = 0; k < transition.DestinationStateNames.Count; k++)
+                        {
+                            targetStateNames.Append("\n            AddTargetStateName(" + GetStateNameReference(transition.DestinationStateNames[k]) + ");");
+                        }
+                    }
 
                     AddFile(project + "\\" + pascalName + "\\" + handlerClassName + ".cs", $$"""
 using BPUA.Framework.FA.Abstractions;
@@ -65,7 +77,7 @@ namespace {{layerNamespace}}
         /// Default constructor
         /// </summary>
         public {{handlerClassName}}() : base(KeyCompiler.CompileServiceKey(ServiceIdentifier))
-        {
+        {{{targetStateNames}}
         }
         #endregion
 

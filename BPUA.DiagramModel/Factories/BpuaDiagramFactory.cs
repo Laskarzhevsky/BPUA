@@ -57,7 +57,7 @@ namespace BPUA.DiagramModel.Factories
             transition.Name = name;
             transition.DisplayText = name;
             transition.FromNodeId = fromNodeId;
-            transition.ToNodeId = toNodeId;
+            transition.ToNodeIds.Add(toNodeId);
             transition.TransitionType = transitionType;
             return transition;
         }

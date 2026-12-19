@@ -19,11 +19,6 @@ namespace BPUA.Framework.FA.ProcessComponents
         /// AllowedCallerTypeFullNames property data filed
         /// </summary>
         private readonly List<string> _allowedCallerBpuIdentifiers;
-
-        /// <summary>
-        /// AllowedCallerTypeFullNames property data filed
-        /// </summary>
-        private readonly List<string> _targetStateNames;
         #endregion
 
         #region Constructors
@@ -36,7 +31,6 @@ namespace BPUA.Framework.FA.ProcessComponents
             BpuIdentifier = new BpuIdentifier(requestHandlerKey);
 
             _allowedCallerBpuIdentifiers = new List<string>();
-            _targetStateNames = new List<string>();
 
             AddRequestDataContextValidationRules();
             AddResponseDataContextValidationRules();
@@ -102,18 +96,6 @@ namespace BPUA.Framework.FA.ProcessComponents
         {
             get; set;
         } = new DistinctList<IValidationRule>();
-
-        /// <summary>
-        /// Gets target state names
-        /// IRequestRoute interface implementation
-        /// </summary>
-        public IReadOnlyList<string> TargetStateNames
-        {
-            get
-            {
-                return _targetStateNames;
-            }
-        }
         #endregion
 
         #region Public Methods
@@ -190,15 +172,6 @@ namespace BPUA.Framework.FA.ProcessComponents
         /// </summary>
         protected virtual void AddResponseDataContextValidationRules()
         {
-        }
-
-        /// <summary>
-        /// Adds target state name
-        /// </summary>
-        /// <param name="targetStateName">Target state name</param>
-        protected void AddTargetStateName(string targetStateName)
-        {
-            _targetStateNames.Add(targetStateName);
         }
 
         /// <summary>

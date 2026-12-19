@@ -48,6 +48,7 @@ namespace BPUA.InfrastructureServer.RequestRouteHandlers
         /// </summary>
         protected override void AddResponseDataContextValidationRules()
         {
+            ResponseDataContextValidationRules.Add(new SkipDataSetValidation());
         }
         #endregion
     }

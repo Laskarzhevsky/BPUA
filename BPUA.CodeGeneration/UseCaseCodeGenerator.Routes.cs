@@ -1,5 +1,3 @@
-using BPUA.DiagramModel.Model;
-
 using System.Collections.Generic;
 
 namespace BPUA.CodeGeneration
@@ -8,21 +6,21 @@ namespace BPUA.CodeGeneration
     {
         #region Request Routes
         /// <summary>
-        /// Generates one request route per hop of every transition: the caller is the layer the request leaves, the target is the next
-        /// layer of the transition's column. In SL the caller is the source state of the transition.
+        /// Generates one request route per hop of every routed transition: the caller is the layer the request leaves, the target is the
+        /// next layer of the pipeline. In SL the caller is the source state of the transition.
         /// </summary>
         void GenerateRequestRoutes()
         {
             string project = RootNamespace + ".RequestRouteHandlers";
-            for (int i = 0; i < _diagram.Transitions.Count; i++)
+            for (int i = 0; i < _transitions.Count; i++)
             {
-                BpuaDiagramTransition transition = _diagram.Transitions[i];
-                if (!HasRequestRoutes(transition))
+                PipelineTransition transition = _transitions[i];
+                if (!transition.IsRouted)
                 {
                     continue;
                 }
 
-                List<string> column = transition.ApplicationLayerNames;
+                List<string> column = transition.LayerNames;
                 string pascalName = NameConverter.ToPascalCase(transition.Name);
 
                 for (int j = 0; j < column.Count - 1; j++)
@@ -34,14 +32,13 @@ namespace BPUA.CodeGeneration
                     string callerIdentifierName = pascalName;
                     if (callerLayerName == "SL")
                     {
-                        callerIdentifierName = NameConverter.ToPascalCase(GetSourceState(transition).Name);
+                        callerIdentifierName = NameConverter.ToPascalCase(transition.SourceStateName);
                     }
 
                     AddFile(project + "\\" + className + ".cs", $$"""
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.FA.ProcessComponents;
 using BPUA.Framework.FA.Validation;
-using {{ContractsNamespace}};
 
 namespace {{project}}
 {
@@ -80,7 +77,7 @@ namespace {{project}}
         /// </summary>
         protected override void AddRequestDataContextValidationRules()
         {
-            RequestDataContextValidationRules.Add(new SkipDataSetValidation(typeof({{transition.DataContractName}}).Name, ComponentIdentifier));
+            RequestDataContextValidationRules.Add(new SkipDataSetValidation());
         }
 
         /// <summary>
@@ -88,6 +85,7 @@ namespace {{project}}
         /// </summary>
         protected override void AddResponseDataContextValidationRules()
         {
+            ResponseDataContextValidationRules.Add(new SkipDataSetValidation());
         }
         #endregion
     }

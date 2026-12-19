@@ -3,6 +3,7 @@ using BPUA.Framework.FA.ProcessComponents;
 
 using PocoDataSet.IData;
 
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace BPUA.Framework.FA.BusinessLogic
@@ -12,6 +13,13 @@ namespace BPUA.Framework.FA.BusinessLogic
     /// </summary>
     public abstract class BusinessLogicRequestHandler : RequestHandler, IBusinessLogicRequestHandler
     {
+        #region Data Fields
+        /// <summary>
+        /// TargetStateNames property data field
+        /// </summary>
+        private readonly List<string> _targetStateNames = new List<string>();
+        #endregion
+
         #region Constructors
         /// <summary>
         /// Default constructor
@@ -26,6 +34,31 @@ namespace BPUA.Framework.FA.BusinessLogic
         /// <param name="requestHandlerKey">Request handler key</param>
         public BusinessLogicRequestHandler(string requestHandlerKey) : base(requestHandlerKey)
         {
+        }
+        #endregion
+
+        #region Public Properties
+        /// <summary>
+        /// Gets the names of the states the transition may end in
+        /// IBusinessLogicRequestHandler interface implementation
+        /// </summary>
+        public IReadOnlyList<string> TargetStateNames
+        {
+            get
+            {
+                return _targetStateNames;
+            }
+        }
+        #endregion
+
+        #region Protected Methods
+        /// <summary>
+        /// Adds the name of a state the transition may end in
+        /// </summary>
+        /// <param name="targetStateName">Target state name</param>
+        protected void AddTargetStateName(string targetStateName)
+        {
+            _targetStateNames.Add(targetStateName);
         }
         #endregion
 

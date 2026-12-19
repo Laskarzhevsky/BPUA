@@ -1,7 +1,6 @@
 using BPUA.Framework.FA.Abstractions;
 using BPUA.Framework.FA.ProcessComponents;
 using BPUA.Framework.FA.Validation;
-using BPUA.Account.Contracts;
 
 namespace BPUA.Account.RequestRouteHandlers
 {
@@ -40,7 +39,7 @@ namespace BPUA.Account.RequestRouteHandlers
         /// </summary>
         protected override void AddRequestDataContextValidationRules()
         {
-            RequestDataContextValidationRules.Add(new SkipDataSetValidation(typeof(IAccount).Name, ComponentIdentifier));
+            RequestDataContextValidationRules.Add(new SkipDataSetValidation());
         }
 
         /// <summary>
@@ -48,6 +47,7 @@ namespace BPUA.Account.RequestRouteHandlers
         /// </summary>
         protected override void AddResponseDataContextValidationRules()
         {
+            ResponseDataContextValidationRules.Add(new SkipDataSetValidation());
         }
         #endregion
     }
