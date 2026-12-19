@@ -3,6 +3,15 @@
   <Folder Name="/Applications/BpuaHost/">
     <Project Path="BPUA.Host.Application/BPUA.Host.Application.csproj" />
   </Folder>
+  <Folder Name="/CodeGeneration/">
+    <File Path="UseCaseDiagrams/Account.json" />
+    <Project Path="BPUA.CodeGeneration/BPUA.CodeGeneration.csproj" />
+    <Project Path="BPUA.DiagramModel/BPUA.DiagramModel.csproj" />
+  </Folder>
+  <Folder Name="/CodeGenerationTests/">
+    <Project Path="BPUA.CodeGeneration.Tests/BPUA.CodeGeneration.Tests.csproj" />
+    <Project Path="BPUA.DiagramModel.Tests/BPUA.DiagramModel.Tests.csproj" />
+  </Folder>
   <Folder Name="/Framework/" />
   <Folder Name="/Framework/Bridge/">
     <Project Path="BPUA.Framework.Bridge.Orchestration/BPUA.Framework.Bridge.Orchestration.csproj" />
@@ -28,15 +37,15 @@
     <Project Path="BPUA.Framework.Tests.Infrastructure/BPUA.Framework.Tests.Infrastructure.csproj" Id="d1726330-baea-49c8-8108-248a9f4f3529" />
   </Folder>
   <Folder Name="/FrameworkTests/BPUAApplicationBootTestsDependencies/">
-    <Project Path="BPUA.Account.Contracts/BPUA.Account.Contracts.csproj" />
-    <Project Path="BPUA.Account.Contracts.SL/BPUA.Account.Contracts.SL.csproj" />
-    <Project Path="BPUA.Account.Contracts.BL/BPUA.Account.Contracts.BL.csproj" />
-    <Project Path="BPUA.Account.Contracts.DPL/BPUA.Account.Contracts.DPL.csproj" />
-    <Project Path="BPUA.Account.Contracts.DAL/BPUA.Account.Contracts.DAL.csproj" />
-    <Project Path="BPUA.Account.RequestRouteHandlers/BPUA.Account.RequestRouteHandlers.csproj" Id="a7ebd7ff-e868-46e5-9f1f-a3b433975197" />
     <Project Path="BPUA.Account.BL/BPUA.Account.BL.csproj" />
+    <Project Path="BPUA.Account.Contracts.BL/BPUA.Account.Contracts.BL.csproj" />
+    <Project Path="BPUA.Account.Contracts.DAL/BPUA.Account.Contracts.DAL.csproj" />
+    <Project Path="BPUA.Account.Contracts.DPL/BPUA.Account.Contracts.DPL.csproj" />
+    <Project Path="BPUA.Account.Contracts.SL/BPUA.Account.Contracts.SL.csproj" />
+    <Project Path="BPUA.Account.Contracts/BPUA.Account.Contracts.csproj" />
     <Project Path="BPUA.Account.DAL/BPUA.Account.DAL.csproj" />
     <Project Path="BPUA.Account.DPL/BPUA.Account.DPL.csproj" />
+    <Project Path="BPUA.Account.RequestRouteHandlers/BPUA.Account.RequestRouteHandlers.csproj" Id="a7ebd7ff-e868-46e5-9f1f-a3b433975197" />
     <Project Path="BPUA.Account.SL/BPUA.Account.SL.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">

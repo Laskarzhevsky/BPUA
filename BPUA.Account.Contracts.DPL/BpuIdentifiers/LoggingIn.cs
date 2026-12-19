@@ -21,7 +21,7 @@ namespace BPUA.Account.Contracts.DPL
                 bpuIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
                 bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.DPL;
                 bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.LOGGING_IN;
-                
+
                 return bpuIdentifier;
             }
         }

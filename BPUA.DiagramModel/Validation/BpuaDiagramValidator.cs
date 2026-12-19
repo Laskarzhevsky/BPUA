@@ -203,6 +203,16 @@ namespace BPUA.DiagramModel.Validation
                     }
                 }
 
+                ValidateApplicationLayerNames(transition, result);
+
+                // The framework activates a use case by calling the initialization transition of each layer directly, so it has no source or target state
+                bool isUnboundInitialization = transition.TransitionType == BpuaTransitionType.Initialization && string.IsNullOrWhiteSpace(transition.FromNodeId) == true && string.IsNullOrWhiteSpace(transition.ToNodeId) == true;
+                if (isUnboundInitialization == true)
+                {
+                    index = index + 1;
+                    continue;
+                }
+
                 if (string.IsNullOrWhiteSpace(transition.FromNodeId) == true)
                 {
                     result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_FROM_MISSING", "Transition source node id is missing.", transition.Id);
@@ -233,6 +243,52 @@ namespace BPUA.DiagramModel.Validation
                 }
 
                 index = index + 1;
+            }
+        }
+
+        /// <summary>
+        /// Checks that the column of application layers of a transition names known layers in the order SL, BL, DPL, DAL without gaps
+        /// </summary>
+        /// <param name="transition">Transition</param>
+        /// <param name="result">Validation result</param>
+        private void ValidateApplicationLayerNames(BpuaDiagramTransition transition, BpuaDiagramValidationResult result)
+        {
+            if (transition.ApplicationLayerNames == null || transition.ApplicationLayerNames.Count == 0)
+            {
+                return;
+            }
+
+            List<string> layerOrder = new List<string>();
+            layerOrder.Add("SL");
+            layerOrder.Add("BL");
+            layerOrder.Add("DPL");
+            layerOrder.Add("DAL");
+
+            int previousPosition = -1;
+            int index = 0;
+            while (index < transition.ApplicationLayerNames.Count)
+            {
+                string layerName = transition.ApplicationLayerNames[index];
+                int position = layerOrder.IndexOf(layerName);
+                if (position < 0)
+                {
+                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_LAYER_UNKNOWN", "Transition names an unknown application layer '" + layerName + "'.", transition.Id);
+                    return;
+                }
+
+                if (previousPosition >= 0 && position != previousPosition + 1)
+                {
+                    result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_LAYER_ORDER", "Transition layers must follow the order SL, BL, DPL, DAL without gaps.", transition.Id);
+                    return;
+                }
+
+                previousPosition = position;
+                index = index + 1;
+            }
+
+            if (transition.ApplicationLayerNames[0] == "SL" && string.IsNullOrWhiteSpace(transition.FromNodeId) == true)
+            {
+                result.AddMessage(BpuaValidationSeverity.Error, "TRANSITION_SL_WITHOUT_SOURCE", "A transition that starts in SL must have a source state, which requests it.", transition.Id);
             }
         }
 

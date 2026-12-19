@@ -20,8 +20,8 @@ namespace BPUA.Account.Contracts.BL
                 bpuIdentifier.DomainName = BPUA.Framework.FA.Abstractions.DomainNames.BPUA;
                 bpuIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
                 bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.BL;
-                bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.INITIALIZING_USE_CASE;
-                
+                bpuIdentifier.TransitionName = BPUA.Framework.FA.Abstractions.TransitionsNames.INITIALIZING_USE_CASE;
+
                 return bpuIdentifier;
             }
         }

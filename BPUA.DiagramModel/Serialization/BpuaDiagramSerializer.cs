@@ -22,6 +22,9 @@ namespace BPUA.DiagramModel.Serialization
             _options = new JsonSerializerOptions();
             _options.WriteIndented = true;
             _options.PropertyNameCaseInsensitive = true;
+
+            // Enums are written by name so that a diagram file reads well in a code review; numbers are still accepted when reading
+            _options.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
         }
 
         #endregion

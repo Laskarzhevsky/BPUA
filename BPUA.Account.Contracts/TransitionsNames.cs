@@ -31,12 +31,12 @@
         public static string SWITCHING_TO_ACCOUNT_REGISTRATION = "SwitchingToAccountRegistration";
 
         /// <summary>
-        /// Definnes switching to password change transition name
+        /// Defines switching to password change transition name
         /// </summary>
         public static string SWITCHING_TO_PASSWORD_CHANGE = "SwitchingToPasswordChange";
 
         /// <summary>
-        /// Definnes switching to password reset transition name
+        /// Defines switching to password reset transition name
         /// </summary>
         public static string SWITCHING_TO_PASSWORD_RESET = "SwitchingToPasswordReset";
     }

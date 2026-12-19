@@ -6,7 +6,7 @@
     public class StateNames : BPUA.Framework.FA.Abstractions.StateNames
     {
         /// <summary>
-        /// Defines Logged In state name
+        /// Defines logged in state name
         /// </summary>
         public static string LOGGED_IN = "LoggedIn";
 

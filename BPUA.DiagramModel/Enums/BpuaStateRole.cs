@@ -7,6 +7,11 @@ namespace BPUA.DiagramModel.Enums
     {
         Regular = 0,
         Entry = 1,
-        Exit = 2
+        Exit = 2,
+
+        /// <summary>
+        /// The initial pseudo state of the use case, drawn as a filled circle; its name is the framework state name INITIAL
+        /// </summary>
+        Initial = 3
     }
 }

@@ -4,9 +4,10 @@ using BPUA.DiagramModel.Factories;
 using BPUA.DiagramModel.Model;
 using BPUA.DiagramModel.Serialization;
 using BPUA.DiagramModel.Validation;
+
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 using System.IO;
-using Xunit;
-using Xunit.Abstractions;
 
 namespace BPUA.DiagramModel.Tests.SampleDiagrams
 {
@@ -15,26 +16,34 @@ namespace BPUA.DiagramModel.Tests.SampleDiagrams
     /// create a use case diagram model in code, validate it, save it to JSON,
     /// load it back, and validate the loaded model again.
     /// </summary>
+    [TestClass]
     public sealed class AccountUseCaseDiagramTests
     {
         #region Fields
 
-        private readonly ITestOutputHelper _output;
+        /// <summary>
+        /// Test context used to write messages to the test output
+        /// </summary>
+        private readonly TestContext _testContext;
 
         #endregion
 
         #region Constructors
 
-        public AccountUseCaseDiagramTests(ITestOutputHelper output)
+        /// <summary>
+        /// Creates the test class with the test context MSTest injects
+        /// </summary>
+        /// <param name="testContext">Test context</param>
+        public AccountUseCaseDiagramTests(TestContext testContext)
         {
-            _output = output;
+            _testContext = testContext;
         }
 
         #endregion
 
         #region Tests
 
-        [Fact]
+        [TestMethod]
         public void AccountUseCaseDiagram_CanBeCreatedValidatedSavedAndLoaded()
         {
             BpuaDiagram diagram = CreateAccountUseCaseDiagram();
@@ -43,7 +52,7 @@ namespace BPUA.DiagramModel.Tests.SampleDiagrams
             BpuaDiagramValidationResult validationResult = validator.Validate(diagram);
 
             WriteValidationMessages(validationResult);
-            Assert.True(validationResult.IsValid);
+            Assert.IsTrue(validationResult.IsValid);
 
             string outputFolderPath = Path.Combine(AppContextBaseDirectory(), "GeneratedDiagrams");
             Directory.CreateDirectory(outputFolderPath);
@@ -53,31 +62,31 @@ namespace BPUA.DiagramModel.Tests.SampleDiagrams
             BpuaDiagramSerializer serializer = new BpuaDiagramSerializer();
             serializer.SaveToFile(diagram, jsonFilePath);
 
-            Assert.True(File.Exists(jsonFilePath));
+            Assert.IsTrue(File.Exists(jsonFilePath));
 
             string json = File.ReadAllText(jsonFilePath);
-            Assert.False(string.IsNullOrWhiteSpace(json));
+            Assert.IsFalse(string.IsNullOrWhiteSpace(json));
             Assert.Contains("Account Use Case", json);
             Assert.Contains("WAITING_FOR_LOGIN", json);
             Assert.Contains("LOGGING_IN", json);
 
             BpuaDiagram loadedDiagram = serializer.LoadFromFile(jsonFilePath);
-            Assert.NotNull(loadedDiagram);
-            Assert.NotNull(loadedDiagram.Metadata);
-            Assert.NotNull(loadedDiagram.Nodes);
-            Assert.NotNull(loadedDiagram.Transitions);
+            Assert.IsNotNull(loadedDiagram);
+            Assert.IsNotNull(loadedDiagram.Metadata);
+            Assert.IsNotNull(loadedDiagram.Nodes);
+            Assert.IsNotNull(loadedDiagram.Transitions);
 
-            Assert.Equal("HR", loadedDiagram.Metadata.DomainName);
-            Assert.Equal("Account", loadedDiagram.Metadata.UseCaseName);
-            Assert.Equal(4, loadedDiagram.Nodes.Count);
-            Assert.Equal(3, loadedDiagram.Transitions.Count);
+            Assert.AreEqual("HR", loadedDiagram.Metadata.DomainName);
+            Assert.AreEqual("Account", loadedDiagram.Metadata.UseCaseName);
+            Assert.HasCount(4, loadedDiagram.Nodes);
+            Assert.HasCount(3, loadedDiagram.Transitions);
 
             BpuaDiagramValidationResult loadedValidationResult = validator.Validate(loadedDiagram);
             WriteValidationMessages(loadedValidationResult);
-            Assert.True(loadedValidationResult.IsValid);
+            Assert.IsTrue(loadedValidationResult.IsValid);
 
-            _output.WriteLine("Diagram JSON file was created at:");
-            _output.WriteLine(jsonFilePath);
+            _testContext.WriteLine("Diagram JSON file was created at:");
+            _testContext.WriteLine(jsonFilePath);
         }
 
         #endregion
@@ -157,7 +166,7 @@ namespace BPUA.DiagramModel.Tests.SampleDiagrams
         {
             if (validationResult == null)
             {
-                _output.WriteLine("Validation result is null.");
+                _testContext.WriteLine("Validation result is null.");
                 return;
             }
 
@@ -167,7 +176,7 @@ namespace BPUA.DiagramModel.Tests.SampleDiagrams
                 BpuaDiagramValidationMessage message = validationResult.Messages[index];
                 if (message != null)
                 {
-                    _output.WriteLine(message.Severity + " " + message.Code + " " + message.Message);
+                    _testContext.WriteLine(message.Severity + " " + message.Code + " " + message.Message);
                 }
 
                 index = index + 1;

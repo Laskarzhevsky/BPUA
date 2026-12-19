@@ -18,6 +18,8 @@ namespace BPUA.DiagramModel.Model
             FromNodeId = string.Empty;
             ToNodeId = string.Empty;
             ApplicationLayerName = string.Empty;
+            ApplicationLayerNames = new List<string>();
+            DataContractName = string.Empty;
             TransitionClassName = string.Empty;
             HandlerClassName = string.Empty;
             GuardName = string.Empty;
@@ -51,6 +53,18 @@ namespace BPUA.DiagramModel.Model
         public BpuaTransitionType TransitionType { get; set; }
 
         public string ApplicationLayerName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the column of application layers the transition passes through, in order, for example SL, BL, DPL, DAL.
+        /// Each layer gets a transition handler; each pair of neighbouring layers gets a request route.
+        /// When the column starts with SL, the source state of the transition requests it.
+        /// </summary>
+        public List<string> ApplicationLayerNames { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the data contract the transition carries, for example IAccount
+        /// </summary>
+        public string DataContractName { get; set; }
 
         public string TransitionClassName { get; set; }
 

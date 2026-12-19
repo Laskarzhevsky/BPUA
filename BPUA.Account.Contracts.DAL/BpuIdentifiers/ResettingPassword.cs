@@ -21,7 +21,7 @@ namespace BPUA.Account.Contracts.DAL
                 bpuIdentifier.UseCaseName = BPUA.Account.Contracts.UseCaseName.ACCOUNT;
                 bpuIdentifier.ApplicationLayerName = BPUA.Framework.FA.Abstractions.ApplicationLayersNames.DAL;
                 bpuIdentifier.TransitionName = BPUA.Account.Contracts.TransitionsNames.RESETTING_PASSWORD;
-                
+
                 return bpuIdentifier;
             }
         }
